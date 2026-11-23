@@ -42,7 +42,7 @@ Player access permissions for **Resource Packs** are **strictly limited to gamep
    * b. Modifying train liveries and models.
    * c. Modifying audio files and configurations.
 
-### 5. Restrictions on Player-Provided Resource Packs (Newly Added)
+### 5. Restrictions on Player-Provided Resource Packs
 
 In order to maintain server copyright compliance, performance stability, and content balance, players **must not** privately use any resource packs (including but not limited to texture packs, shaders, model packs, etc.) on the KR Minecraft server without **authorization from the management team**.
 
