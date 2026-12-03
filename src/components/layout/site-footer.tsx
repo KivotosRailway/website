@@ -22,17 +22,21 @@ const socialLinks = [
   { label: "Xiaohongshu", icon: "/icon/social/xiaohongshu.svg", width: 28, height: 10, href: "https://www.xiaohongshu.com/user/profile/655396cf0000000008003eea" },
 ] as const;
 
-function isIcpVisibleHost(hostname: string) {
-  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]" || hostname.endsWith(".kivotos.cc");
+function getIcpDomain(hostname: string) {
+  if (hostname === "kivotos.net.cn" || hostname.endsWith(".kivotos.net.cn")) return "net-cn";
+  if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]" || hostname.endsWith(".kivotos.cc")) return "cc";
+  return null;
 }
 
 const subscribeToHost = () => () => {};
-const getIcpVisibility = () => typeof window !== "undefined" && isIcpVisibleHost(window.location.hostname);
-const getServerIcpVisibility = () => false;
+const getIcpDomainSnapshot = () => typeof window === "undefined" ? null : getIcpDomain(window.location.hostname);
+const getServerIcpDomainSnapshot = () => null;
+const ccIcpNumber = "桂ICP备2025054269号-5";
+const netCnIcpNumber = "桂ICP备2025054269号-7";
 
 export function SiteFooter() {
   const [locale, setLocale] = useState<Locale>(useRouteLocale());
-  const showIcp = useSyncExternalStore(subscribeToHost, getIcpVisibility, getServerIcpVisibility);
+  const icpDomain = useSyncExternalStore(subscribeToHost, getIcpDomainSnapshot, getServerIcpDomainSnapshot);
 
   useEffect(() => {
     const syncLocale = (nextLocale: Locale) => setLocale(nextLocale);
@@ -58,6 +62,7 @@ export function SiteFooter() {
   }, []);
 
   const messages = getLocaleMessages(locale);
+  const icpNumber = icpDomain === "net-cn" ? netCnIcpNumber : icpDomain === "cc" ? ccIcpNumber : null;
 
   return (
     <footer className="site-footer">
@@ -118,14 +123,14 @@ export function SiteFooter() {
           <p className="site-footer-description">{messages.footer.description}</p>
           <div className="site-footer-copyright-row">
             <span>{messages.footer.copyright}</span>
-            {showIcp && (
+            {icpNumber && (
               <a
                 className="site-footer-icp"
                 href="https://beian.miit.gov.cn/"
                 target="_blank"
                 rel="noreferrer"
               >
-                {messages.footer.icp}
+                {icpNumber}
               </a>
             )}
           </div>
