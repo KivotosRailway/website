@@ -1,9 +1,24 @@
 import { expect, test } from "@playwright/test";
+import { locales, withLocale } from "../../src/lib/i18n";
 import { siteOrigin } from "../../src/lib/seo";
 
 test.beforeEach(async ({ page }) => {
   // Keep UI tests deterministic and independent of external image hosts.
   await page.route(/^https?:\/\/(?!127\.0\.0\.1:4173)/, (route) => route.abort());
+});
+
+test("service preview is localized, clearly marked and usable on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const locale of locales) {
+    const path = withLocale("/status", locale);
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator(`footer a[href="${path}"]`)).toHaveText(await page.locator("h1").innerText());
+    await expect(page.locator("main aside")).toContainText(/示例|範例|examples|表示例/);
+    await page.locator("summary").last().click();
+    await expect(page.locator("details[open] p")).toContainText("12");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  }
 });
 
 test("exported HTML has correct languages, canonical URLs and social metadata before JavaScript", async ({ request }) => {

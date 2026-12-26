@@ -14,7 +14,7 @@ const footerColumnHrefs = [
   ["mailto:connect@kivotos.cc", "mailto:infringement@kivotos.cc"],
 ] as const;
 
-const footerLegalHrefs = ["https://wiki.kivotosrailway.com", "https://url.kivotos.cc/status", "/links"] as const;
+const footerLegalHrefs = ["https://wiki.kivotosrailway.com", "/status", "/links"] as const;
 
 const socialLinks = [
   { label: "Bilibili", icon: "/icon/social/bilibili.svg", width: 28, height: 25, href: "https://space.bilibili.com/14823193" },
