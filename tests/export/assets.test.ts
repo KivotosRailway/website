@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
-import { locales, withLocale } from "../../src/lib/i18n";
+import { pathToFileURL } from "node:url";
+import { localeLanguageTags, locales, withLocale } from "../../src/lib/i18n";
 
 async function files(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -34,6 +35,26 @@ test("exported HTML/CSS references no missing static assets", async () => {
     catch { missing.push(asset); }
   }
   assert.deepEqual(missing, []);
+});
+
+test("EdgeOne serves the exported localized 404 body without redirecting", async () => {
+  for (const locale of locales) {
+    const handler = pathToFileURL(path.resolve("edge-functions", locale, "[[missing]].js"));
+    const { onRequestGet, onRequestHead } = await import(handler.href);
+    const response = onRequestGet();
+    const head = onRequestHead();
+    for (const result of [response, head]) {
+      assert.equal(result.status, 404);
+      assert.equal(result.headers.get("location"), null);
+      assert.equal(result.headers.get("content-type"), "text/html; charset=utf-8");
+      assert.equal(result.headers.get("content-language"), localeLanguageTags[locale]);
+    }
+    assert.equal(head.body, null);
+    const html = await response.text();
+    assert.match(html, /data-status="404"/);
+    assert.ok(html.includes(`<html lang="${localeLanguageTags[locale]}"`));
+    assert.equal(html, await readFile(path.join("out", locale, "404.html"), "utf8"));
+  }
 });
 
 test("the exported guides contain local maps, photos and working links in each language", async () => {

@@ -1,4 +1,4 @@
-import { copyFile, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isLocale, localeLanguageTags, locales } from "../src/lib/i18n";
 
@@ -41,5 +41,20 @@ async function finalize(directory: string): Promise<number> {
 
 console.log(`[finalize-export] Set document languages and pre-paint themes in ${await finalize(output)} HTML files.`);
 for (const locale of locales) {
-  await copyFile(path.join(output, locale, "404", "index.html"), path.join(output, locale, "404.html"));
+  const html = await readFile(path.join(output, locale, "404", "index.html"), "utf8");
+  await writeFile(path.join(output, locale, "404.html"), html);
+
+  const directory = path.resolve("edge-functions", locale);
+  const headers = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Language": localeLanguageTags[locale],
+    "Cache-Control": "no-store",
+  };
+  await mkdir(directory, { recursive: true });
+  await writeFile(path.join(directory, "[[missing]].js"), [
+    `const options = ${JSON.stringify({ status: 404, headers })};`,
+    `export function onRequestGet() { return new Response(${JSON.stringify(html)}, options); }`,
+    "export function onRequestHead() { return new Response(null, options); }",
+    "",
+  ].join("\n"));
 }
