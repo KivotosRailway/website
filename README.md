@@ -53,6 +53,10 @@ public/            图片、图标与其他静态资源
 
 SEO 默认主域名为 `https://www.kivotos.cc`，可在构建时通过 `NEXT_PUBLIC_SITE_URL` 设置主域名（不带路径）。所有页面的 canonical、hreflang、Open Graph 和 sitemap 共用此配置。`jp` 是公开路由，HTML 的 `lang` 和 hreflang 使用 `ja`。
 
-`pnpm build` 在 Next.js 静态导出后执行 `scripts/finalize-export.mts`，按路径设置 HTML 初始语言，并在 head 尾部加入同步主题初始化脚本，使保存的主题在正文首次绘制前生效。这不在 React 树中插入脚本，也不改变 SPA 路由。请使用完整构建命令；`next dev` 不执行导出后处理，首屏主题验证以构建产物为准。
+`pnpm build` 在 Next.js 静态导出后执行 `scripts/finalize-export.mts`，按路径设置 HTML 初始语言，并在 head 尾部加入同步主题初始化脚本，使保存的主题在正文首次绘制前生效；根页面 `index.html` 还会注入语言初始化脚本，在正文绘制前按 URL、已保存偏好或浏览器语言跳转到对应的公开语言路径。这不在 React 树中插入脚本，也不改变 SPA 路由。请使用完整构建命令；`next dev` 不执行导出后处理，首屏主题验证以构建产物为准。
 
-资源检查明确记录现有 8 张缺失新闻缓存图，以及 20240917 新闻的相对封面路径（四种语言均存在），输出诊断信息；这些图片修复不在本轮范围内，任何新增缺失资源都会使检查失败。修复图片后应移除 `tests/export/assets.test.ts` 中的对应记录。
+新闻图片存放在 `public/media/news/`。已失效图床的历史图片直接使用本地路径。新增远程图片后运行 `corepack pnpm cache-images`，将生成的图片和 `src/lib/image-map.generated.ts` 一起提交。下载或处理失败时命令返回非零状态，保留原映射。已有缓存可离线复用，构建不需要访问图床。
+
+新下载的静态 PNG/JPEG 会转换为 WebP，普通图长边最多 1600 像素，长边超过 4096 像素的大图最多保留 5120 像素以便阅读线路图。单张下载上限 32 MiB，缓存文件上限 8 MiB。`corepack pnpm test` 检查封面、正文配图和 Markdown 渲染；`corepack pnpm test:export` 检查导出 HTML/CSS 的本地资源及新闻页外链图片。
+
+历史语言路径的永久重定向同时维护在 `edgeone.json`（EdgeOne）与 `public/_redirects`（Cloudflare，构建时复制到 `out/_redirects`）中，两者需保持一致。

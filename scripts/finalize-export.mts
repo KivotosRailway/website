@@ -4,6 +4,7 @@ import { isLocale, localeLanguageTags } from "../src/lib/i18n";
 
 const output = path.resolve("out");
 const bootstrap = (await readFile("public/init-theme.js", "utf8")).trim();
+const localeBootstrap = (await readFile("public/init-locale.js", "utf8")).trim();
 
 async function finalize(directory: string): Promise<number> {
   let count = 0;
@@ -19,10 +20,17 @@ async function finalize(directory: string): Promise<number> {
     }
     // Static-host boundary: no scripts in React layouts and no extra root layouts
     // (which would turn language switching into document navigation).
-    const finalized = html
+    // Only the legacy unprefixed root redirects before paint; applying this to
+    // the shared 404.html would rewrite unknown URLs into localized ones.
+    const isRootIndex = path.relative(output, file) === "index.html";
+    let finalized = html
       .replace(/(<html\b[^>]*\blang=")[^"]*"/, `$1${language}"`)
       .replace(/<script id="kr-theme-init">[\s\S]*?<\/script>/g, "")
+      .replace(/<script id="kr-locale-init">[\s\S]*?<\/script>/g, "")
       .replace("</head>", `<script id="kr-theme-init">${bootstrap}</script></head>`);
+    if (isRootIndex) {
+      finalized = finalized.replace("</head>", `<script id="kr-locale-init">${localeBootstrap}</script></head>`);
+    }
     await writeFile(file, finalized);
     count += 1;
   }

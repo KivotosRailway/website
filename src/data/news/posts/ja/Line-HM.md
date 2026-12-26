@@ -4,7 +4,7 @@ date: 2024-07-25 22:00:00
 tags:
 category:
   - ルート紹介
-cover: https://image.kivotosrailway.com/file/0d159da8974119b35964a.png
+cover: /media/news/0d159da8974119b35964a.webp
 ---
 路線紹介の第1回はサーバー四天王の一つ、ハイランダー本線（旧青森本線）を特集します！
 ![](https://assets.kivotos.cc/image/2025/05/01/6813876b2f852.png)

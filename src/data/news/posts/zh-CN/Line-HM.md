@@ -2,12 +2,12 @@
 title: 【线路介绍】海兰德铁道 海兰德本线
 date: 2024-07-25 22:00:00
 updated: 2024-08-07 16:30:00
-tag:
+tags:
   - 海兰德铁道
   - 海兰德本线
 category:
   - 线路介绍
-cover: https://image.kivotosrailway.com/file/0d159da8974119b35964a.png
+cover: /media/news/0d159da8974119b35964a.webp
 ---
 第一期的线路介绍，我们将聚焦于开服四天王之一的————海兰德本线（原青森本线）!
 ![](https://assets.kivotos.cc/image/2025/05/01/6813876b2f852.png)

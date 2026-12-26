@@ -4,7 +4,7 @@ date: 2024-07-25 22:00:00
 tags:
 category:
   - Route introduction
-cover: https://image.kivotosrailway.com/file/0d159da8974119b35964a.png
+cover: /media/news/0d159da8974119b35964a.webp
 ---
 In the first issue of route introduction, we will focus on one of the Four Heavenly Kings of the server - Highlander Main Line (formerly Aomori Main Line)!
 ![](https://assets.kivotos.cc/image/2025/05/01/6813876b2f852.png)

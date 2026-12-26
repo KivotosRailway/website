@@ -4,7 +4,7 @@ date: 2024-07-06 21:00:00
 tags:
 category:
   - A must-see for first time visitors
-cover: https://assets.kivotos.cc/image/2025/05/01/681397ba4e763.png
+cover: /media/news/default-news-cover.webp
 ---
 The following introduces the entertainment project of our Kivotos Railway Company——Minecraft server!
 
@@ -24,10 +24,12 @@ Each route will be introduced separately! For details, please see the “Route I
 ### Jacobin Club
 The Jacobin Club is the administrative organization of this server, and its subordinates include the Ministry of Transport, the Ministry of Urban Development, and the Jacobin Railway Club.
 The Jacobin Railway Club belongs to the Jiaotong Department and manages various railway companies.
-![Jacobin Railway Club Logo](https://image.kivotosrailway.com/file/666f4a4f90712268f55d0.png)
+![Jacobin Railway Club Logo](/media/news/666f4a4f90712268f55d0.webp)
 ### MAKI GROUP
 The parent company of Maki Electric Railway, Eastern Railway (eRAIL) and Tunnel Rail Transit (each operates independently), with its headquarters in Maki Park (next to the Hakuryu River).
-![MAKI GROUP Logo](https://s21.ax1x.com/2024/12/19/pAO8xoT.png)## Some views
+![MAKI GROUP Logo](https://s21.ax1x.com/2024/12/19/pAO8xoT.png)
+
+## Some views
 ### Shrine
 Built by Mutsuki233, this shrine is located in the Hokkaido region and has hosted New Year events.
 It can be reached by taking Comet Express Line C and Wanlinghai Loop Line~

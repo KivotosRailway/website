@@ -4,7 +4,7 @@ date: 2024-07-06 21:00:00
 tags:
 category:
   - 初めての方必見
-cover: https://assets.kivotos.cc/image/2025/05/01/681397ba4e763.png
+cover: /media/news/default-news-cover.webp
 ---
 以下は、キヴォトス鉄道会社のエンターテイメント プロジェクトである Minecraft サーバーを紹介します。
 
@@ -24,10 +24,12 @@ cover: https://assets.kivotos.cc/image/2025/05/01/681397ba4e763.png
 ### ジャコバンクラブ
 ジャコバンクラブはこのサーバーの管理組織であり、その配下には運輸省、都市開発省、ジャコバン鉄道クラブが含まれます。
 ジャコビン鉄道クラブは交通省に所属し、さまざまな鉄道会社を管理しています。
-![ジャコバン鉄道クラブのロゴ](https://image.kivotosrailway.com/file/666f4a4f90712268f55d0.png)
+![ジャコバン鉄道クラブのロゴ](/media/news/666f4a4f90712268f55d0.webp)
 ###マキグループ
 巻電気鉄道、東部鉄道（eRAIL）、トンネル鉄道交通（それぞれ独立して運営）の親会社で、本社は巻公園（白竜川の隣）にあります。
-!【MAKI GROUPロゴ】(https://s21.ax1x.com/2024/12/19/pAO8xoT.png)## いくつかのビュー
+![MAKI GROUPロゴ](https://s21.ax1x.com/2024/12/19/pAO8xoT.png)
+
+## いくつかのビュー
 ### 神社
 Mutsuki233 によって建てられたこの神社は北海道地方にあり、新年のイベントが開催されています。
 Comet Express C線と万陵海環状線を利用してアクセスできます~

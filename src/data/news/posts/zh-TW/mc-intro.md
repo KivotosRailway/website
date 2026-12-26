@@ -4,7 +4,7 @@ date: 2024-07-06 21:00:00
 tags:
 category:
   - 初來必看
-cover: https://assets.kivotos.cc/image/2025/05/01/681397ba4e763.png
+cover: /media/news/default-news-cover.webp
 ---
 下面介紹我們基沃託斯鐵道公團的娛樂項目————Minecraft服務器！
 
@@ -24,7 +24,7 @@ cover: https://assets.kivotos.cc/image/2025/05/01/681397ba4e763.png
 ### 雅各賓俱樂部
 雅各賓俱樂部是本服的行政機構，下屬有蕉通部、城建部、雅各賓鐵道俱樂部等。
 雅各賓鐵道俱樂部歸屬蕉通部，管理各鐵路公司。
-![雅各賓鐵道俱樂部Logo](https://image.kivotosrailway.com/file/666f4a4f90712268f55d0.png)
+![雅各賓鐵道俱樂部Logo](/media/news/666f4a4f90712268f55d0.webp)
 ### MAKI GROUP
 真紀電鐵、東方鐵道（eRAIL）和地道軌道交通的母公司（各自獨立運作），總部在真紀園區（白龍江邊）。
 ![MAKI GROUP Logo](https://s21.ax1x.com/2024/12/19/pAO8xoT.png)

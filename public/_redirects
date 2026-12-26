@@ -1,0 +1,23 @@
+# Mirrors the legacy language redirects in edgeone.json for Cloudflare.
+/zh-CN /zh-Hans/ 301
+/zh-CN/* /zh-Hans/:splat 301
+/zh-cn /zh-Hans/ 301
+/zh-cn/* /zh-Hans/:splat 301
+/zh-SG /zh-Hans/ 301
+/zh-SG/* /zh-Hans/:splat 301
+/zh-sg /zh-Hans/ 301
+/zh-sg/* /zh-Hans/:splat 301
+/zh-TW /zh-Hant/ 301
+/zh-TW/* /zh-Hant/:splat 301
+/zh-tw /zh-Hant/ 301
+/zh-tw/* /zh-Hant/:splat 301
+/zh-HK /zh-Hant/ 301
+/zh-HK/* /zh-Hant/:splat 301
+/zh-hk /zh-Hant/ 301
+/zh-hk/* /zh-Hant/:splat 301
+/zh-MO /zh-Hant/ 301
+/zh-MO/* /zh-Hant/:splat 301
+/zh-mo /zh-Hant/ 301
+/zh-mo/* /zh-Hant/:splat 301
+/ja /jp/ 301
+/ja/* /jp/:splat 301

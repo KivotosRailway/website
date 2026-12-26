@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
+import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
-import { createNewsReader } from "../../src/data/news";
-import { isLocale, localeLanguageTags, withLocale } from "../../src/lib/i18n";
+import { createNewsReader, parseFrontmatter } from "../../src/data/news";
+import { getAiTranslationNotice, getFallbackNotice, isLocale, localeLanguageTags, locales, translations, withLocale } from "../../src/lib/i18n";
+import { toDateTimeAttribute } from "../../src/lib/format";
+import { imageMap } from "../../src/lib/image-map.generated";
 import { languageAlternates, pageMetadata } from "../../src/lib/seo";
 import { markdownToHtml } from "../../src/lib/markdown";
 
@@ -51,4 +54,60 @@ test("locale URLs retain query/hash and SEO language tags do not change public r
 test("markdown images load lazily without changing their source", () => {
   const html = markdownToHtml("![Station](https://example.com/station.png)");
   assert.match(html, /<img loading="lazy" decoding="async" src="https:\/\/example\.com\/station\.png" alt="Station">/);
+});
+
+test("empty frontmatter lists stay arrays instead of empty strings", () => {
+  const empty = parseFrontmatter("---\ntitle: Test\ntags:\ncategory:\n  - 动态\n---\nBody");
+  assert.deepEqual(empty.tags, []);
+  assert.deepEqual(empty.category, ["动态"]);
+  const inline = parseFrontmatter("---\ntitle: Test\ntags: a\ncategory: news\n---\nBody");
+  assert.equal(inline.tags, "a");
+  assert.equal(inline.category, "news");
+});
+
+test("news dates expose valid HTML time values", () => {
+  assert.equal(toDateTimeAttribute("2024-07-06 21:00:00"), "2024-07-06T21:00:00");
+  assert.equal(toDateTimeAttribute("2024-07-06T21:00:00Z"), "2024-07-06T21:00:00Z");
+  assert.equal(toDateTimeAttribute("未注明日期"), undefined);
+  assert.equal(toDateTimeAttribute("2026年08月12日"), undefined);
+});
+
+test("news covers and Markdown images resolve to existing local files", async () => {
+  const root = path.resolve("src/data/news/posts");
+  const images = new Set<string>();
+  for (const directory of await readdir(root)) {
+    for (const file of await readdir(path.join(root, directory))) {
+      if (!file.endsWith(".md")) continue;
+      const article = path.join(root, directory, file);
+      const text = await readFile(article, "utf8");
+      assert.doesNotMatch(text, /image\.kivotosrailway\.com\/file\/|image-unavailable\.webp/, article);
+      const cover = parseFrontmatter(text).cover;
+      if (cover) images.add(imageMap[cover] ?? cover);
+      const html = markdownToHtml(text);
+      const rendered = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)];
+      const expected = [...text.matchAll(/![\[【][^\r\n]*?[\]】]\(/g)];
+      assert.equal(rendered.length, expected.length, article);
+      for (const match of rendered) {
+        assert.match(match[1], /^\/media\/news\//, article);
+        images.add(match[1]);
+      }
+    }
+  }
+  for (const image of images) {
+    assert.match(image, /^\/media\/news\/[A-Za-z0-9._-]+$/);
+    await access(path.join("public", image));
+  }
+});
+
+test("translation notices cover every locale and all catalogs share common keys", () => {
+  for (const locale of locales) {
+    assert.ok(getAiTranslationNotice(locale).length > 0);
+    assert.ok(getFallbackNotice(locale).length > 0);
+  }
+  assert.match(getAiTranslationNotice("zh-Hans"), /AI/);
+  assert.doesNotMatch(getAiTranslationNotice("zh-Hans"), /[ぁ-ん]/);
+  const expectedKeys = Object.keys(translations["zh-Hans"].common).sort();
+  for (const locale of locales) {
+    assert.deepEqual(Object.keys(translations[locale].common).sort(), expectedKeys);
+  }
 });

@@ -4,7 +4,7 @@ date: 2024-07-25 22:00:00
 tags:
 category:
   - 線路介紹
-cover: https://image.kivotosrailway.com/file/0d159da8974119b35964a.png
+cover: /media/news/0d159da8974119b35964a.webp
 ---
 第一期的線路介紹，我們將聚焦於開服四天王之一的————海蘭德本線（原青森本線）!
 ![](https://assets.kivotos.cc/image/2025/05/01/6813876b2f852.png)

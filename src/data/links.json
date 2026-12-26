@@ -2,36 +2,76 @@
   "sections": [
     {
       "id": "services",
-      "title": { "zh-Hans": "服务提供", "zh-Hant": "服務提供", "en": "Service providers", "jp": "サービス提供" },
+      "title": {
+        "zh-Hans": "服务提供",
+        "zh-Hant": "服務提供",
+        "en": "Service providers",
+        "jp": "サービス提供"
+      },
       "links": [
         {
           "name": "德威云",
           "description": "Minecraft 服务器提供方",
-          "logo": "https://www.deviy.cn/upload/logo.png",
+          "logo": "/links/devicloud-logo.png",
           "url": "https://www.deviy.cn/",
-          "i18n": { "description": { "en": "Minecraft server provider", "jp": "Minecraft サーバー提供元" } }
+          "i18n": {
+            "description": {
+              "en": "Minecraft server provider",
+              "jp": "Minecraft サーバー提供元",
+              "zh-Hant": "Minecraft 伺服器提供方"
+            }
+          }
         },
         {
           "name": "腾讯云",
           "description": "CDN、对象存储提供方",
           "logo": "/links/tencentcloud.ico",
           "url": "https://cloud.tencent.com/",
-          "i18n": { "description": { "en": "CDN and object storage provider", "jp": "CDN・オブジェクトストレージ提供元" } }
+          "i18n": {
+            "description": {
+              "en": "CDN and object storage provider",
+              "jp": "CDN・オブジェクトストレージ提供元",
+              "zh-Hant": "CDN、物件儲存提供方"
+            }
+          }
         },
         {
           "name": "蓝色秋生",
           "description": "网页服务提供方，对象存储、CDN 维护方",
           "logo": "/links/blueakio.svg",
           "url": "https://www.blueakio.com/",
-          "i18n": { "description": { "en": "Web service, object storage, and CDN provider", "jp": "ウェブサービス、オブジェクトストレージ、CDN の提供元" } }
+          "i18n": {
+            "description": {
+              "en": "Web service, object storage, and CDN provider",
+              "jp": "ウェブサービス、オブジェクトストレージ、CDN の提供元",
+              "zh-Hant": "網頁服務提供方，物件儲存、CDN 維護方"
+            }
+          }
         }
       ]
     },
     {
       "id": "friends",
-      "title": { "zh-Hans": "朋友们", "zh-Hant": "朋友們", "en": "Friends", "jp": "友だち" },
+      "title": {
+        "zh-Hans": "朋友们",
+        "zh-Hant": "朋友們",
+        "en": "Friends",
+        "jp": "友だち"
+      },
       "links": [
-        { "name": "御坂秋生の小窝", "description": "不努力就只能听到别人的好消息", "logo": "https://webstatic.blueakio.com/dynamic/user/NiuBoss123.jpg", "url": "https://www.akio.top/" }
+        {
+          "name": "御坂秋生の小窝",
+          "description": "不努力就只能听到别人的好消息",
+          "logo": "/icon/avatar/misaka-akio.webp",
+          "url": "https://www.akio.top/",
+          "i18n": {
+            "description": {
+              "zh-Hant": "不努力就只能聽到別人的好消息",
+              "en": "If you do not work hard, you will only hear good news about others.",
+              "jp": "努力しなければ、他人の良い知らせを聞くだけになる。"
+            }
+          }
+        }
       ]
     }
   ]

@@ -114,14 +114,24 @@ export function getLocaleMessages(locale: Locale) {
   return translations[locale];
 }
 
+const aiTranslationNotices: Record<Locale, string> = {
+  "zh-Hans": "此内容由 AI 翻译而成，如有任何歧义，以原文版本为准。",
+  "zh-Hant": "此文章由 AI 從簡體中文翻譯而成，如有任何歧義，以簡體中文版本為準。",
+  en: "This text was translated from Simplified Chinese using AI; in the event of any discrepancies, the Simplified Chinese version prevails.",
+  jp: "このテキストは簡体字中国語から AI により翻訳されています。相違がある場合は、簡体字中国語版を優先します。",
+};
+
+const fallbackNotices: Record<Locale, string> = {
+  "zh-Hans": "此内容尚未提供译文，当前显示原文。",
+  "zh-Hant": "此內容尚未翻譯為繁體中文，目前顯示簡體中文原文。",
+  en: "This content has not been translated into English yet. Showing the Simplified Chinese original.",
+  jp: "このコンテンツはまだ日本語に翻訳されていません。簡体字中国語の原文を表示しています。",
+};
+
 export function getAiTranslationNotice(locale: Locale) {
-  if (locale === "zh-Hant") {
-    return "此文章由 AI 從簡體中文翻譯而成，如有任何歧義，以簡體中文版本為準。";
-  }
+  return aiTranslationNotices[locale];
+}
 
-  if (locale === "en") {
-    return "This text was translated from Simplified Chinese using AI; in the event of any discrepancies, the Simplified Chinese version prevails.";
-  }
-
-  return "このテキストは簡体字中国語から AI により翻訳されています。相違がある場合は、簡体字中国語版を優先します。";
+export function getFallbackNotice(locale: Locale) {
+  return fallbackNotices[locale];
 }

@@ -8,6 +8,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { withLocale, getLocaleMessages, localeLabels, locales, localeShortLabels, type Locale } from "@/lib/i18n";
 
+const navHrefs = ["/", "/news", "/railway", "/city", "/about"] as const;
+
 export function SiteHeader() {
   const locale = useRouteLocale();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,15 +39,15 @@ export function SiteHeader() {
         />
       </Link>
       <nav className={`site-navigation${menuOpen ? " is-open" : ""}`} aria-label={localeLabels[locale]}>
-        {messages.header.nav.map((label, index) => {
-          const href = ["/", "/news", "/railway", "/city", "/about"][index] ?? "/";
-          return (
+        {navHrefs.map((href, index) => {
+          const label = messages.header.nav[index];
+          return label ? (
             <Link key={href} href={withLocale(href, locale)} onClick={() => setMenuOpen(false)}>
               {label}
             </Link>
-          );
+          ) : null;
         })}
-        <div className="site-mobile-locale" aria-label="语言选择">
+        <div className="site-mobile-locale" aria-label={messages.common.selectLanguage}>
           {locales.map((item) => (
             <button
               key={item}
@@ -64,7 +66,7 @@ export function SiteHeader() {
         </div>
       </nav>
       <div className="site-header-actions">
-        <div className="site-locale" aria-label="语言选择">
+        <div className="site-locale" aria-label={messages.common.selectLanguage}>
           {locales.map((item) => (
             <button
               key={item}
@@ -84,7 +86,7 @@ export function SiteHeader() {
         <button
           className="site-menu-button"
           type="button"
-          aria-label="打开导航"
+          aria-label={menuOpen ? messages.common.closeNavigation : messages.common.openNavigation}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((current) => !current)}
         >

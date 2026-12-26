@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { NewsSummary } from "@/data/news";
+import { toDateTimeAttribute } from "@/lib/format";
 import { getInitialLocale, withLocale, getLocaleMessages, type Locale } from "@/lib/i18n";
 
 const ITEMS_PER_PAGE = 12;
@@ -14,6 +15,7 @@ export function NewsList({ news }: { news: NewsSummary[] }) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [locale, setLocale] = useState<Locale>(useRouteLocale());
   const [currentPage, setCurrentPage] = useState(1);
+  const [listView, setListView] = useState(false);
   const messages = getLocaleMessages(locale);
 
   useEffect(() => {
@@ -63,7 +65,7 @@ export function NewsList({ news }: { news: NewsSummary[] }) {
 
   return (
     <>
-      <div className="news-toolbar" aria-label="新闻筛选和布局控制">
+      <div className="news-toolbar" aria-label={messages.common.newsToolbar}>
         <div className="news-toolbar-actions">
           <button
             type="button"
@@ -84,24 +86,37 @@ export function NewsList({ news }: { news: NewsSummary[] }) {
           ))}
         </div>
         <div className="news-toolbar-right">
-          <button type="button" className="news-view-toggle" aria-label={messages.common.listView}>☰</button>
+          <button
+            type="button"
+            className="news-view-toggle"
+            aria-label={listView ? messages.common.gridView : messages.common.listView}
+            aria-pressed={listView}
+            title={listView ? messages.common.gridView : messages.common.listView}
+            onClick={() => setListView((current) => !current)}
+          >
+            {listView ? "▦" : "☰"}
+          </button>
         </div>
       </div>
 
-      <div className="news-list-grid">
-        {paginatedNews.map((item) => (
-          <article key={item.id} className="news-list-card">
-            <Link href={withLocale(item.href, locale)} className="news-list-link" prefetch={false}>
-              <div className="news-list-cover"><Image src={item.cover} alt="" fill sizes="(max-width: 768px) 100vw, 560px" loading="lazy" unoptimized /></div>
-              <div className="news-list-meta">
-                <span className="news-list-tag">{item.category}</span>
-                <h3>{item.title}</h3>
-                <time dateTime={item.date}>{item.date}</time>
-              </div>
-            </Link>
-          </article>
-        ))}
-      </div>
+      {paginatedNews.length === 0 ? (
+        <p className="news-empty">{activeCategory ? messages.common.noMatchingNews : messages.common.emptyNews}</p>
+      ) : (
+        <div className={`news-list-grid${listView ? " news-list-grid--list" : ""}`}>
+          {paginatedNews.map((item) => (
+            <article key={item.id} className="news-list-card">
+              <Link href={withLocale(item.href, locale)} className="news-list-link" prefetch={false}>
+                <div className="news-list-cover"><Image src={item.cover} alt="" fill sizes="(max-width: 768px) 100vw, 560px" loading="lazy" unoptimized /></div>
+                <div className="news-list-meta">
+                  <span className="news-list-tag">{item.category}</span>
+                  <h3>{item.title}</h3>
+                  <time dateTime={toDateTimeAttribute(item.date)}>{item.date}</time>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
+      )}
 
       {totalPages > 1 && (
         <div className="news-pagination">
@@ -110,7 +125,7 @@ export function NewsList({ news }: { news: NewsSummary[] }) {
             className="news-pagination-button"
             onClick={handlePrevious}
             disabled={currentPage === 1}
-            aria-label="上一页"
+            aria-label={messages.common.previousPage}
           >
             ←
           </button>
@@ -121,7 +136,7 @@ export function NewsList({ news }: { news: NewsSummary[] }) {
               type="button"
               className={`news-pagination-button${currentPage === page ? " active" : ""}`}
               onClick={() => handlePageClick(page)}
-              aria-label={`第 ${page} 页`}
+              aria-label={messages.common.pageNumber.replace("{page}", String(page))}
               aria-current={currentPage === page ? "page" : undefined}
             >
               {page}
@@ -133,7 +148,7 @@ export function NewsList({ news }: { news: NewsSummary[] }) {
             className="news-pagination-button"
             onClick={handleNext}
             disabled={currentPage === totalPages}
-            aria-label="下一页"
+            aria-label={messages.common.nextPage}
           >
             →
           </button>

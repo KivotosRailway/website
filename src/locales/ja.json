@@ -1,6 +1,6 @@
 {
   "header": {
-    "nav": ["ホーム", "ニュース", "鉄道", "城市", "について"],
+    "nav": ["ホーム", "ニュース", "鉄道", "都市", "について"],
     "locale": "JP"
   },
   "home": {
@@ -22,8 +22,23 @@
     "shareQq": "QQで共有",
     "all": "すべて",
     "listView": "リスト表示",
+    "gridView": "グリッド表示",
     "pagePosition": "ページの位置",
     "backToNews": "ニュース一覧へ戻る",
+    "selectLanguage": "言語を選択",
+    "openNavigation": "ナビゲーションを開く",
+    "closeNavigation": "ナビゲーションを閉じる",
+    "newsToolbar": "ニュースの絞り込みと表示切替",
+    "previousPage": "前のページ",
+    "nextPage": "次のページ",
+    "pageNumber": "{page} ページ",
+    "emptyNews": "ニュースはまだありません",
+    "noMatchingNews": "該当するニュースはありません",
+    "archived": "アーカイブ済み",
+    "visit": "訪問",
+    "aiTranslatedContent": "AI 翻訳コンテンツ",
+    "originalContent": "原文コンテンツ",
+    "copyFailed": "コピーに失敗しました。アドレスを手動でコピーしてください。",
     "theme": "テーマ",
     "useDarkTheme": "ダークモードに切り替える",
     "useLightTheme": "ライトモードに切り替える",

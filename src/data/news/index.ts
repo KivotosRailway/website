@@ -30,7 +30,7 @@ type NewsFrontmatter = {
   date?: string;
   cover?: string;
   category?: string | string[];
-  tags?: string[];
+  tags?: string | string[];
   slug?: string;
 };
 
@@ -60,8 +60,19 @@ export function parseFrontmatter(markdown: string): NewsFrontmatter {
     const value = line.slice(separatorIndex + 1).trim().replace(/^['\"]|['\"]$/g, "");
 
     if (key) {
-      listKey = value === "" && (key === "tags" || key === "category") ? key : null;
-      result[key] = value;
+      if (key === "tags" || key === "category") {
+        // An empty value starts a YAML list; keep empty lists as [] rather than "".
+        if (value === "") {
+          result[key] = [];
+          listKey = key;
+        } else {
+          result[key] = value;
+          listKey = null;
+        }
+      } else {
+        listKey = null;
+        result[key] = value;
+      }
     }
   }
 
@@ -72,13 +83,27 @@ function stripFrontmatter(markdown: string): string {
   return markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "").trim();
 }
 
-const DEFAULT_NEWS_COVER = "https://assets.kivotos.cc/image/2025/05/01/681397ba4e763.png";
+const DEFAULT_NEWS_COVER = "/media/news/default-news-cover.webp";
+
+const defaultNewsDate: Record<Locale, string> = {
+  "zh-Hans": "未注明日期",
+  "zh-Hant": "未註明日期",
+  en: "Date unknown",
+  jp: "日付不明",
+};
+
+const defaultNewsCategory: Record<Locale, string> = {
+  "zh-Hans": "未分类",
+  "zh-Hant": "未分類",
+  en: "Uncategorized",
+  jp: "未分類",
+};
 
 function normalizeNewsItem(fileName: string, raw: NewsFrontmatter, body: string, locale: Locale): NewsItem | null {
   const title = raw.title?.trim();
-  const date = raw.date?.trim() || "未注明日期";
-  const category = (Array.isArray(raw.category) ? raw.category[0] : raw.category)?.trim() || "未分类";
-  const tags = raw.tags ?? [];
+  const date = raw.date?.trim() || defaultNewsDate[locale];
+  const category = (Array.isArray(raw.category) ? raw.category[0] : raw.category)?.trim() || defaultNewsCategory[locale];
+  const tags = Array.isArray(raw.tags) ? raw.tags : typeof raw.tags === "string" && raw.tags.trim() ? [raw.tags.trim()] : [];
   const coverSource = raw.cover?.trim() || DEFAULT_NEWS_COVER;
   const cover = imageMap[coverSource] ?? coverSource;
   const slug = raw.slug?.trim() || fileName.replace(/\.md$/i, "");

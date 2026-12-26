@@ -3,7 +3,7 @@ title: 介绍一下我们的MC服务器~
 date: 2024-07-06 21:00:00
 category:
   - 初来必看
-cover: https://assets.kivotos.cc/image/2025/05/01/681397ba4e763.png
+cover: /media/news/default-news-cover.webp
 ---
 下面介绍我们基沃托斯铁道公团的娱乐项目————Minecraft服务器！
 
@@ -23,7 +23,7 @@ cover: https://assets.kivotos.cc/image/2025/05/01/681397ba4e763.png
 ### 雅各宾俱乐部
 雅各宾俱乐部是本服的行政机构，下属有蕉通部、城建部、雅各宾铁道俱乐部等。
 雅各宾铁道俱乐部归属蕉通部，管理各铁路公司。
-![雅各宾铁道俱乐部Logo](https://image.kivotosrailway.com/file/666f4a4f90712268f55d0.png)
+![雅各宾铁道俱乐部Logo](/media/news/666f4a4f90712268f55d0.webp)
 ### MAKI GROUP
 真纪电铁、东方铁道（eRAIL）和地道轨道交通的母公司（各自独立运作），总部在真纪园区（白龙江边）。
 ![MAKI GROUP Logo](https://s21.ax1x.com/2024/12/19/pAO8xoT.png)

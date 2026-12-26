@@ -1,10 +1,12 @@
-import { getAiTranslationNotice, getLocaleMessages, type Locale } from "@/lib/i18n";
+import { getAiTranslationNotice, getFallbackNotice, getLocaleMessages, type Locale } from "@/lib/i18n";
 import type { PolicyDocument } from "@/data/policy";
 import { PageLocation } from "@/components/layout/page-location";
 import { PageTitleHero } from "@/components/layout/page-title-hero";
 
 export function PolicyPageContent({ document, locale }: { document: PolicyDocument; locale: Locale }) {
-  const isTranslated = document.contentLocale !== "zh-Hans";
+  const isFallbackOriginal = locale !== "zh-Hans" && document.contentLocale === "zh-Hans";
+  const isAiTranslated = locale !== "zh-Hans" && document.contentLocale !== "zh-Hans";
+  const notice = isFallbackOriginal ? getFallbackNotice(locale) : isAiTranslated ? getAiTranslationNotice(locale) : null;
   const messages = getLocaleMessages(locale);
 
   return (
@@ -12,9 +14,12 @@ export function PolicyPageContent({ document, locale }: { document: PolicyDocume
       <main className="title-page policy-page">
         <PageTitleHero title={document.title} image="/policy-hero.webp" />
         <article className="policy-card">
-          {isTranslated && (
-            <div className="news-detail-ai-banner" aria-label="AI translated content">
-              {getAiTranslationNotice(locale)}
+          {notice && (
+            <div
+              className="news-detail-ai-banner"
+              aria-label={isFallbackOriginal ? messages.common.originalContent : messages.common.aiTranslatedContent}
+            >
+              {notice}
             </div>
           )}
           <div className="policy-body" dangerouslySetInnerHTML={{ __html: document.html }} />

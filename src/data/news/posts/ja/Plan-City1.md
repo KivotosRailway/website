@@ -15,6 +15,6 @@ cover: https://assets.kivotos.cc/image/2025/01/07/677d312c60fdc.png
 ## D.U.ホワイトバード地区
 大陸の北東部に位置し、特定のゲームのアーキテクチャを復元することに専念しています。
 ![D.U.白鳥地区範囲・地域課](https://assets.kivotos.cc/image/2025/03/30/67e926e5b3419.png)
-![D.U.白鳥地区道路計画】(https://assets.kivotos.cc/image/2025/03/30/67e926ba5e39a.png)
+![D.U.白鳥地区道路計画](https://assets.kivotos.cc/image/2025/03/30/67e926ba5e39a.png)
 D.U.白鳥地区にもそれに対応した鉄道交通計画がある
 ![D.U.白鳥地区鉄道交通計画（参考のみ）](https://assets.kivotos.cc/image/2025/03/30/67e923c350c39.png)

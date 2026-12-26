@@ -20,7 +20,7 @@ function localized(value: string, translations: LocalizedText | undefined, local
   return translations?.[locale] ?? value;
 }
 
-function FriendlyLinkCard({ link, locale, visitLabel }: { link: LinkEntry; locale: Locale; visitLabel: string }) {
+function FriendlyLinkCard({ link, locale, visitLabel, archivedLabel }: { link: LinkEntry; locale: Locale; visitLabel: string; archivedLabel: string }) {
   const name = localized(link.name, link.i18n?.name, locale);
   const description = localized(link.description, link.i18n?.description, locale);
   const content = (
@@ -35,7 +35,7 @@ function FriendlyLinkCard({ link, locale, visitLabel }: { link: LinkEntry; local
         </span>
         <span className="friendly-link-card-description">{description}</span>
       </span>
-      {link.archived && <span className="friendly-link-card-archive">已归档</span>}
+      {link.archived && <span className="friendly-link-card-archive">{archivedLabel}</span>}
     </>
   );
 
@@ -48,7 +48,6 @@ function FriendlyLinkCard({ link, locale, visitLabel }: { link: LinkEntry; local
 
 export function FriendlyLinksPage({ locale }: { locale: Locale }) {
   const messages = getLocaleMessages(locale);
-  const visitLabels: Record<Locale, string> = { "zh-Hans": "访问", "zh-Hant": "造訪", en: "Visit", jp: "訪問" };
 
   return (
     <>
@@ -59,7 +58,7 @@ export function FriendlyLinksPage({ locale }: { locale: Locale }) {
             <section className="friendly-links-section" key={section.id} aria-labelledby={`friendly-links-${section.id}`}>
               <h2 id={`friendly-links-${section.id}`}>{section.title[locale]}</h2>
               <div className="friendly-links-grid">
-                {section.links.map((link, index) => <FriendlyLinkCard key={`${section.id}-${link.name}-${index}`} link={link} locale={locale} visitLabel={visitLabels[locale]} />)}
+                {section.links.map((link, index) => <FriendlyLinkCard key={`${section.id}-${link.name}-${index}`} link={link} locale={locale} visitLabel={messages.common.visit} archivedLabel={messages.common.archived} />)}
               </div>
             </section>
           ))}

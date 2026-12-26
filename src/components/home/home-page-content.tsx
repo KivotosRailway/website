@@ -3,6 +3,7 @@ import { PageActionCards } from "@/components/layout/page-action-cards";
 import Link from "next/link";
 import Image from "next/image";
 import type { NewsSummary } from "@/data/news";
+import { toDateTimeAttribute } from "@/lib/format";
 import { withLocale, getLocaleMessages, type Locale } from "@/lib/i18n";
 
 const homeFeatureCopy: Record<Locale, {
@@ -40,7 +41,7 @@ export function HomePageContent({ news, locale }: { news: NewsSummary[]; locale:
           <p className="hero-kicker">{t.home.kicker}</p>
           <h1 id="hero-title">{t.home.title[0]}<br />{t.home.title[1]}</h1>
           <p>{t.home.subtitle}</p>
-          <a className="hero-link" href="#about">{t.home.cta} <span>→</span></a>
+          <a className="hero-link" href="#latest">{t.home.cta} <span>→</span></a>
         </div>
       </section>
 
@@ -72,7 +73,7 @@ export function HomePageContent({ news, locale }: { news: NewsSummary[]; locale:
         <div className="home-collage-tile home-collage-tall" />
       </section>
 
-      <section className="home-news" id="about" aria-labelledby="latest-news-title">
+      <section className="home-news" id="latest" aria-labelledby="latest-news-title">
         <div className="news-header">
           <h2 id="latest-news-title">{t.home.latest}</h2>
           <Link href={withLocale("/news", locale)} className="news-more-link">
@@ -86,7 +87,7 @@ export function HomePageContent({ news, locale }: { news: NewsSummary[]; locale:
               <Link href={withLocale(post.href, locale)} className="news-card-link" aria-label={post.title} prefetch={false}>
                 <div className="news-visual"><Image src={post.cover} alt="" fill sizes="(max-width: 768px) 100vw, 380px" loading="lazy" unoptimized /></div>
                 <h3>{post.title}</h3>
-                <time dateTime={post.date}>{post.date}</time>
+                <time dateTime={toDateTimeAttribute(post.date)}>{post.date}</time>
               </Link>
             </article>
           ))}

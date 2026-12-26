@@ -24,7 +24,7 @@ const socialLinks = [
 
 function getIcpDomain(hostname: string) {
   if (hostname === "kivotos.net.cn" || hostname.endsWith(".kivotos.net.cn")) return "net-cn";
-  if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]" || hostname.endsWith(".kivotos.cc")) return "cc";
+  if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]" || hostname === "kivotos.cc" || hostname.endsWith(".kivotos.cc")) return "cc";
   return null;
 }
 
@@ -68,7 +68,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-top">
-          <div className="site-footer-socials" aria-label="socials">
+          <div className="site-footer-socials" aria-label={messages.footer.follow}>
             <span className="site-footer-title">{messages.footer.follow}</span>
             <div className="site-footer-icons">
               {socialLinks.map((social) => (
@@ -88,7 +88,9 @@ export function SiteFooter() {
                 <h3>{group.title}</h3>
                 <ul>
                   {group.links.map((link, linkIndex) => {
-                    const href = withLocale(footerColumnHrefs[groupIndex][linkIndex], locale);
+                    const rawHref = footerColumnHrefs[groupIndex]?.[linkIndex];
+                    if (!rawHref) return null;
+                    const href = withLocale(rawHref, locale);
                     return <li key={`column-${groupIndex}-link-${linkIndex}`}>
                       {href.startsWith("/") ? <Link href={href}>{link}</Link> : <a href={href}>{link}</a>}
                     </li>;
@@ -114,7 +116,9 @@ export function SiteFooter() {
         <div className="site-footer-meta">
           <div className="site-footer-legal-row">
             {messages.footer.legal.map((item, itemIndex) => {
-              const href = withLocale(footerLegalHrefs[itemIndex], locale);
+              const rawHref = footerLegalHrefs[itemIndex];
+              if (!rawHref) return null;
+              const href = withLocale(rawHref, locale);
               return href.startsWith("/")
                 ? <Link key={`legal-${itemIndex}`} href={href}>{item}</Link>
                 : <a key={`legal-${itemIndex}`} href={href}>{item}</a>;
