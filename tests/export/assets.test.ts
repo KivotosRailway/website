@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
+import { locales, withLocale } from "../../src/lib/i18n";
 
 async function files(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -19,6 +20,7 @@ test("exported HTML/CSS references no missing static assets", async () => {
     const base = new URL(path.relative(output, file).replaceAll(path.sep, "/"), "https://export.invalid/");
     if (base.pathname.includes("/news/")) {
       assert.doesNotMatch(text, /<img\b[^>]*\bsrc=["'](?:https?:)?\/\//i, file);
+      assert.doesNotMatch(text, /(?:<p>|\n)#{1,6}[^#\s]/, file);
     }
     for (const match of text.matchAll(/(?:\bsrc=["']|url\(["']?)([^\s"'<>)]*)/g)) {
       if (!match[1]) continue;
@@ -32,4 +34,31 @@ test("exported HTML/CSS references no missing static assets", async () => {
     catch { missing.push(asset); }
   }
   assert.deepEqual(missing, []);
+});
+
+test("the exported guides contain local maps, photos and working links in each language", async () => {
+  for (const locale of locales) {
+    for (const page of ["railway", "city", "join-us"]) {
+      const html = await readFile(path.join("out", locale, page, "index.html"), "utf8");
+      const content = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+      assert.ok(content && content.includes("<h2"), `${locale}/${page}`);
+      const links = [...content.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]);
+      const media = links.filter((href) => href.startsWith("/media/news/"));
+      assert.equal(media.length, page === "city" ? 4 : page === "railway" ? 1 : 0);
+      for (const href of media) await access(path.join("out", href));
+      if (page === "railway") {
+        for (const code of ["KS", "HM", "UW"]) assert.ok(links.includes(withLocale(`/news/Line-${code}`, locale)));
+      } else {
+        assert.ok(links.includes(withLocale("/news/mc-intro", locale)));
+      }
+      if (page === "join-us") {
+        assert.ok(content.includes("781202356"));
+        assert.equal(links.filter((href) => href.includes("/policy/")).length, 4);
+      }
+      for (const href of links.filter((href) => href.endsWith("/"))) {
+        assert.ok(href.startsWith(withLocale("/", locale)), href);
+        await access(path.join("out", href, "index.html"));
+      }
+    }
+  }
 });

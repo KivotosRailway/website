@@ -4,8 +4,8 @@ import { useRouteLocale } from "@/components/layout/locale-context";
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { applyLocale, getInitialLocale, withLocale, getLocaleMessages, type Locale } from "@/lib/i18n";
+import { useSyncExternalStore } from "react";
+import { withLocale, getLocaleMessages } from "@/lib/i18n";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 const footerColumnHrefs = [
@@ -35,31 +35,8 @@ const ccIcpNumber = "桂ICP备2025054269号-5";
 const netCnIcpNumber = "桂ICP备2025054269号-7";
 
 export function SiteFooter() {
-  const [locale, setLocale] = useState<Locale>(useRouteLocale());
+  const locale = useRouteLocale();
   const icpDomain = useSyncExternalStore(subscribeToHost, getIcpDomainSnapshot, getServerIcpDomainSnapshot);
-
-  useEffect(() => {
-    const syncLocale = (nextLocale: Locale) => setLocale(nextLocale);
-    const handleLocaleChange = (event: Event) => {
-      const nextLocale = (event as CustomEvent<{ locale?: Locale }>).detail?.locale ?? getInitialLocale();
-      syncLocale(nextLocale);
-    };
-
-    const handleStorage = () => {
-      syncLocale(getInitialLocale());
-    };
-
-    const currentLocale = getInitialLocale();
-    syncLocale(currentLocale);
-    applyLocale(currentLocale);
-    window.addEventListener("kr-locale-change", handleLocaleChange);
-    window.addEventListener("storage", handleStorage);
-
-    return () => {
-      window.removeEventListener("kr-locale-change", handleLocaleChange);
-      window.removeEventListener("storage", handleStorage);
-    };
-  }, []);
 
   const messages = getLocaleMessages(locale);
   const icpNumber = icpDomain === "net-cn" ? netCnIcpNumber : icpDomain === "cc" ? ccIcpNumber : null;

@@ -52,6 +52,99 @@ test("sitemap URLs resolve, expose all languages and omit error routes", async (
   expect((await request.get("/en/non-existent-page/")).status()).toBe(404);
 });
 
+test("missing pages return a localized 404 without changing the URL", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  for (const [locale, language, home, back] of [
+    ["zh-Hans", "zh-Hans", "首页", "回到上一页"],
+    ["zh-Hant", "zh-Hant", "首頁", "回到上一頁"],
+    ["en", "en", "Home", "Go back"],
+    ["jp", "ja", "ホーム", "前のページに戻る"],
+  ]) {
+    const path = `/${locale}/news/missing?lang=en&from=test#station`;
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    const html = await response!.text();
+    expect(html).toContain(`<html lang="${language}"`);
+    expect(html).toContain(`>${back}</button>`);
+    expect(html).not.toContain('id="kr-404-init"');
+    await expect(page.locator("html")).toHaveAttribute("data-locale", locale);
+    await expect(page.locator(".status-back-button")).toHaveText(back);
+    await expect(page.locator(".site-navigation a").first()).toHaveText(home);
+    await expect(page.locator('a.site-logo')).toHaveAttribute("href", `/${locale}/`);
+    await expect(page).toHaveURL(path);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("a shared 404 picks the right language even before React loads", async ({ page, request }) => {
+  const shared = await request.get("/404.html");
+  const path = "/jp/unknown?lang=en#here";
+  await page.route("**/jp/unknown*", (route) => route.fulfill({ response: shared, status: 404 }));
+  await page.route("**/_next/**/*.js", (route) => route.abort());
+  await page.goto(path, { waitUntil: "domcontentloaded" });
+  await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  await expect(page.locator(".status-back-button:visible")).toHaveText("前のページに戻る");
+  await expect(page.locator(".site-navigation:visible a").first()).toHaveText("ホーム");
+  await expect(page).toHaveURL(path);
+
+  await page.unroute("**/_next/**/*.js");
+  const fallback = "/without-prefix?lang=zh-TW&from=link#part";
+  expect((await page.goto(fallback))?.status()).toBe(404);
+  await expect(page.locator("html")).toHaveAttribute("data-locale", "zh-Hant");
+  await expect(page.locator(".status-back-button")).toHaveText("回到上一頁");
+  await expect(page).toHaveURL(fallback);
+});
+
+for (const [locale, width, colorScheme] of [
+  ["zh-Hans", 1440, "light"], ["zh-Hant", 390, "dark"], ["en", 360, "dark"], ["jp", 768, "light"],
+] as const) {
+  test(`${locale} guides fit a ${width}px viewport and load local images`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.emulateMedia({ colorScheme });
+    for (const route of ["railway", "city", "join-us"]) {
+      await page.goto(`/${locale}/${route}/`);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", colorScheme);
+      const guide = page.locator("main .guide");
+      await expect(guide.locator("h2").first()).toBeVisible();
+      const images = guide.locator("img");
+      await expect(images).toHaveCount(route === "city" ? 4 : route === "railway" ? 1 : 0);
+      for (const image of await images.all()) {
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate((element: HTMLImageElement) => element.decode());
+      }
+      const fits = await guide.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        return box.left >= 0 && box.right <= window.innerWidth && element.scrollWidth <= element.clientWidth;
+      });
+      expect(fits, route).toBe(true);
+    }
+  });
+}
+
+test("the application number can be copied on mobile and stays selectable on failure", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text: string) => { document.documentElement.dataset.copied = text; } },
+    });
+  });
+  await page.goto("/en/join-us/");
+  await page.locator('html[data-locale="en"]').waitFor();
+  const button = page.locator(".join-copy");
+  await button.click();
+  await expect(page.locator("html")).toHaveAttribute("data-copied", "781202356");
+  await expect(button).toHaveText("Copied");
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => { throw new Error("blocked"); };
+    document.execCommand = () => false;
+  });
+  await button.click();
+  await expect(button).toHaveText("Please copy the number manually");
+  await expect(page.locator(".join-group strong")).toHaveText("781202356");
+  await expect(page.locator("textarea")).toHaveCount(0);
+});
+
 test("footer navigation, language changes and back navigation stay in the same document", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));

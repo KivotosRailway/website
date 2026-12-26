@@ -15,7 +15,8 @@
 - 列表与详情中的日期输出 `<time dateTime="YYYY-MM-DDTHH:mm:ss">`；缺失或非标准日期不输出无效的 `datetime`。
 - 新闻列表支持分类筛选、分页、网格/列表视图切换与空状态提示。
 - 历史语言路径的永久重定向同时维护在 `edgeone.json` 与 `public/_redirects`，由单元测试保证两者一致。
-- 根页面 `out/index.html` 在首屏绘制前执行 `public/init-locale.js`，根据 URL、保存的偏好或浏览器语言跳转到对应语言路径；共享的 `404.html` 不注入该脚本。
+- 根页面 `out/index.html` 在首屏绘制前选择语言并跳转。各语言目录有独立的 `404.html`；共享错误页在首屏绘制前选择语言，不跳转，也不改动查询参数和锚点。
+- 铁路页提供 2025 年 4 月 28 日的线路图及三篇线路故事；城市页展示四处实景；加入页提供 QQ 审核群号、复制按钮、联系邮箱及政策入口，均支持四种语言。
 - 页脚根据访问域名显示对应 ICP 备案号（含 `kivotos.cc` 裸域与 `kivotos.net.cn` 裸域/子域）。
 
 ## 静态导出与验证
@@ -29,9 +30,8 @@ corepack pnpm test:e2e   # 需先安装 Playwright Chromium
 corepack pnpm check      # 以上全部
 ```
 
-`pnpm build` 生成 `out/` 并执行 `scripts/finalize-export.mts`，修正 HTML `lang`、注入主题初始化脚本，并为根页面注入语言初始化脚本。`tests/export/assets.test.ts` 检查导出 HTML/CSS 引用的全部本地资源，不再保留缺失资源白名单。
+`pnpm build` 生成 `out/` 并执行 `scripts/finalize-export.mts`，设置 HTML 语言、初始化主题、生成各语言的错误页。`tests/export/assets.test.ts` 检查本地资源、新闻标题和三个介绍页的链接。
 
 ## 已知待办
 
-- `/railway`、`/city`、`/join-us` 目前仅渲染标题横幅与面包屑，尚未提供正文内容，需补充实际页面内容。
 - 新闻与政策的部分 AI 翻译内容仍待人工校对。

@@ -11,7 +11,8 @@
   const firstSegment = parts[1];
   const pathLocale = canonicalLocale(firstSegment);
   const isUnknownLanguagePath = !pathLocale && /^[a-z]{2,3}(?:-[a-z0-9]+)*$/i.test(firstSegment ?? "");
-  let locale = pathLocale;
+  const isNotFound = document.currentScript?.id === "kr-404-init";
+  let locale = pathLocale || (isNotFound ? canonicalLocale(new URLSearchParams(location.search).get("lang")) : null);
   if (!locale) {
     try { locale = canonicalLocale(localStorage.getItem("kr-locale")); } catch {}
   }
@@ -22,6 +23,10 @@
     }
   }
   locale ??= "en";
+  if (isNotFound) {
+    document.documentElement.lang = locale === "jp" ? "ja" : locale;
+    return;
+  }
   const path = pathLocale || isUnknownLanguagePath ? `/${parts.slice(2).join("/")}` : location.pathname;
   const normalizedPath = path.replace(/\/$/, "");
   const destination = `/${locale}${normalizedPath}/`;

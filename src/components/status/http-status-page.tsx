@@ -71,32 +71,21 @@ function parseLocalizedMessages(source: string): Partial<Record<Locale, string[]
 }
 
 export function HttpStatusPage({ code }: { code: HttpStatusCode }) {
-  const [locale, setLocale] = useState<Locale>(useRouteLocale());
+  const locale = useRouteLocale();
   const [randomMessages, setRandomMessages] = useState<Partial<Record<Locale, string[]>>>({});
   const router = useRouter();
 
   useEffect(() => {
-    const syncLocale = () => setLocale(getInitialLocale());
-    syncLocale();
-    window.addEventListener("kr-locale-change", syncLocale);
-    window.addEventListener("storage", syncLocale);
-    return () => {
-      window.removeEventListener("kr-locale-change", syncLocale);
-      window.removeEventListener("storage", syncLocale);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (code !== 404) return;
+    if (code !== 404 || locale !== getInitialLocale()) return;
 
     fetch("/error/404-messages.yml")
       .then((response) => response.ok ? response.text() : Promise.reject(new Error("Could not load 404 messages")))
       .then((source) => setRandomMessages(parseLocalizedMessages(source)))
       .catch(() => setRandomMessages({}));
-  }, [code]);
+  }, [code, locale]);
 
   const randomMessage = useMemo(() => {
-    const messages = randomMessages[locale] ?? randomMessages["zh-Hans"];
+    const messages = randomMessages[locale];
     if (!messages?.length) return null;
     const index = Array.from(`${locale}:${messages.join("|")}`).reduce((total, character) => total + character.codePointAt(0)!, 0) % messages.length;
     return messages[index];
@@ -111,12 +100,12 @@ export function HttpStatusPage({ code }: { code: HttpStatusCode }) {
   };
 
   return (
-    <main className="status-page">
-      <section className="status-content" aria-labelledby="status-title">
+    <main className="status-page" data-status={code}>
+      <section className="status-content" aria-labelledby={`status-title-${locale}`}>
         <div className="status-content-inner">
           <p className="status-code">{code}</p>
           <Image src="/error/status-illustration.png" alt="" width={56} height={115} preload unoptimized />
-          <h1 id="status-title">{code === 404 && randomMessage ? randomMessage : statusMessages[locale][code]}</h1>
+          <h1 id={`status-title-${locale}`}>{code === 404 && randomMessage ? randomMessage : statusMessages[locale][code]}</h1>
           <button type="button" className="status-back-button" onClick={returnToPreviousPage}>
             {backLabels[locale]}
           </button>

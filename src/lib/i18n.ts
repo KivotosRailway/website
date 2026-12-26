@@ -71,13 +71,13 @@ export const translations = {
   jp: ja,
 } as const;
 
-export function applyLocale(locale: Locale) {
+export function applyLocale(locale: Locale, { preserveUrl = false } = {}) {
   if (typeof window === "undefined") return;
 
   if (!locales.includes(locale)) return;
 
   const href = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-  const localizedHref = withLocale(href, locale);
+  const localizedHref = preserveUrl ? href : withLocale(href, locale);
   try {
     window.localStorage.setItem("kr-locale", locale);
   } catch { /* The URL remains the source of truth when storage is unavailable. */ }

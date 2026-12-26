@@ -72,7 +72,7 @@ test("news dates expose valid HTML time values", () => {
   assert.equal(toDateTimeAttribute("2026年08月12日"), undefined);
 });
 
-test("news covers and Markdown images resolve to existing local files", async () => {
+test("news headings and local images render correctly in every language", async () => {
   const root = path.resolve("src/data/news/posts");
   const images = new Set<string>();
   for (const directory of await readdir(root)) {
@@ -84,6 +84,7 @@ test("news covers and Markdown images resolve to existing local files", async ()
       const cover = parseFrontmatter(text).cover;
       if (cover) images.add(imageMap[cover] ?? cover);
       const html = markdownToHtml(text);
+      assert.doesNotMatch(html, /(?:<p>|\n)#{1,6}[^#\s]/, article);
       const rendered = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)];
       const expected = [...text.matchAll(/![\[【][^\r\n]*?[\]】]\(/g)];
       assert.equal(rendered.length, expected.length, article);

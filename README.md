@@ -39,6 +39,7 @@ src/components/    页面组件与站点布局
 src/data/news/     新闻 Markdown 内容
 src/data/policy/   政策与声明内容
 src/data/links.json 友情链接数据
+src/data/guides.ts  铁路、城市及加入页面的四语文案
 src/locales/       UI 文案翻译
 public/            图片、图标与其他静态资源
 ```
@@ -54,6 +55,8 @@ public/            图片、图标与其他静态资源
 SEO 默认主域名为 `https://www.kivotos.cc`，可在构建时通过 `NEXT_PUBLIC_SITE_URL` 设置主域名（不带路径）。所有页面的 canonical、hreflang、Open Graph 和 sitemap 共用此配置。`jp` 是公开路由，HTML 的 `lang` 和 hreflang 使用 `ja`。
 
 `pnpm build` 在 Next.js 静态导出后执行 `scripts/finalize-export.mts`，按路径设置 HTML 初始语言，并在 head 尾部加入同步主题初始化脚本，使保存的主题在正文首次绘制前生效；根页面 `index.html` 还会注入语言初始化脚本，在正文绘制前按 URL、已保存偏好或浏览器语言跳转到对应的公开语言路径。这不在 React 树中插入脚本，也不改变 SPA 路由。请使用完整构建命令；`next dev` 不执行导出后处理，首屏主题验证以构建产物为准。
+
+构建还会生成 `out/<locale>/404.html`。支持按目录查找错误页的静态托管（如 Cloudflare Workers Assets）可以直接返回对应语言的 HTML，无需 JavaScript。只返回根 `404.html` 的托管平台会在首屏绘制前按路径、`lang` 参数、已保存偏好、浏览器语言依次选择文案；禁用 JavaScript 时共享错误页默认为简体中文。错误页不会自动跳转，原始网址和 HTTP 404 状态由静态托管保留。
 
 新闻图片存放在 `public/media/news/`。已失效图床的历史图片直接使用本地路径。新增远程图片后运行 `corepack pnpm cache-images`，将生成的图片和 `src/lib/image-map.generated.ts` 一起提交。下载或处理失败时命令返回非零状态，保留原映射。已有缓存可离线复用，构建不需要访问图床。
 
