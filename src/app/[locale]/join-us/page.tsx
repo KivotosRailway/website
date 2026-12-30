@@ -21,14 +21,13 @@ export default async function JoinUsPage({ params }: { params: Promise<{ locale:
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const messages = getLocaleMessages(locale);
-  const { join, serverTour } = guides[locale];
+  const { join } = guides[locale];
   return (
-    <SimpleTitlePage locale={locale} title={messages.footer.columns[1].links[2]} image="/pages/join-hero.webp">
+    <SimpleTitlePage variant="join" locale={locale} title={messages.footer.columns[1].links[2]} image="/pages/join-hero.webp">
       <section className="guide-feature" aria-labelledby="join-title">
         <div className="guide-copy">
           <h2 id="join-title">{join.title}</h2>
           <p>{join.description}</p>
-          <Link className="guide-link" href={withLocale("/news/mc-intro", locale)}>{serverTour} <span aria-hidden="true">→</span></Link>
         </div>
         <div className="join-group">
           <h3>{join.group}</h3>

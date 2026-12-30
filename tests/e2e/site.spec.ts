@@ -40,15 +40,33 @@ test("exported HTML has correct languages, canonical URLs and social metadata be
   }
 });
 
-test("news covers are native lazy images and article content is pre-rendered", async ({ request }) => {
-  for (const path of ["/en/", "/en/news/"]) {
-    const html = await (await request.get(path)).text();
-    expect(html).toMatch(/class="news-(?:visual|list-cover)"[^>]*><img[^>]*loading="lazy"/);
-  }
+test("home features and news covers load lazily and articles are pre-rendered", async ({ request }) => {
+  const home = await (await request.get(withLocale("/", "en"))).text();
+  expect(home).toMatch(/class="masthead-media"><img(?![^>]*loading="lazy")/);
+  expect(home.split('class="home-features"')[1].split("</main>")[0].match(/<img[^>]*loading="lazy"/g)).toHaveLength(2);
+  const listing = await (await request.get(withLocale("/news", "en"))).text();
+  expect(listing).toMatch(/class="news-list-cover"><img[^>]*loading="lazy"/);
   const html = await (await request.get("/zh-Hans/news/20251231-mcnews/")).text();
   expect(html).toContain('class="news-detail-body"');
   expect(html).toContain('class="news-detail-cover"');
   expect(html).not.toContain('\\"body\\":');
+});
+
+test("desktop shortcuts, news views and article sections are navigable", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(withLocale("/", "zh-Hans"));
+  const copy = await page.locator(".masthead-copy").boundingBox();
+  const photo = await page.locator(".masthead-media").boundingBox();
+  expect(copy!.x + copy!.width).toBeLessThanOrEqual(photo!.x);
+  await page.locator('.home-shortcuts a[href$="#network-map"]').click();
+  await expect(page.locator("#network-map")).toBeInViewport();
+  await page.goto(withLocale("/news", "zh-Hans"));
+  await expect(page.locator(".news-list-card")).toHaveCount(1);
+  await page.locator(".news-view-toggle").click();
+  await expect(page.locator(".news-list-card").nth(1)).toBeVisible();
+  await page.goto(withLocale("/news/20250430-mcnews", "zh-Hans"));
+  await page.locator('.article-index a[href^="#"]').first().click();
+  await expect(page.locator(".news-detail-body :target")).toBeInViewport();
 });
 
 test("sitemap URLs resolve, expose all languages and omit error routes", async ({ request }) => {

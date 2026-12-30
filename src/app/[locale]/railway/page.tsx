@@ -23,8 +23,8 @@ export default async function RailwayPage({ params }: { params: Promise<{ locale
   const messages = getLocaleMessages(locale);
   const railway = guides[locale].railway;
   return (
-    <SimpleTitlePage locale={locale} title={messages.header.nav[2]} image="/pages/railway-hero.webp" imagePosition="47% 24%">
-      <a className="guide-feature railway-map" href={networkMap} target="_blank" rel="noreferrer" aria-label={railway.openMap}>
+    <SimpleTitlePage variant="railway" locale={locale} title={messages.header.nav[2]} image="/pages/railway-hero.webp" imagePosition="center 50%">
+      <a id="network-map" className="guide-feature railway-map" href={networkMap} target="_blank" rel="noreferrer" aria-label={railway.openMap}>
         <div className="guide-copy">
           <h2>{railway.title}</h2>
           <p>{railway.description}</p>

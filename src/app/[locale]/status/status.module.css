@@ -60,3 +60,12 @@
   .axis { margin-inline: 0; font-size: 12px; }
   .events { grid-template-columns: 1fr; gap: 16px; }
 }
+
+@media (min-width: 1000px) {
+  .board { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 32px 56px; }
+  .events { grid-area: 1 / 2 / 3 / 3; grid-template-columns: 1fr; align-content: start; }
+  .events section { padding: 18px 0; border-top: 1px solid var(--rule); background: none; border-radius: 0; }
+  .service { grid-template-columns: 1fr auto; }
+  .track { grid-area: 2 / 1 / 3 / -1; height: 24px; }
+  .axis { margin-inline: 0; }
+}

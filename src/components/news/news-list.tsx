@@ -9,13 +9,13 @@ import type { NewsSummary } from "@/data/news";
 import { toDateTimeAttribute } from "@/lib/format";
 import { getInitialLocale, withLocale, getLocaleMessages, type Locale } from "@/lib/i18n";
 
-const ITEMS_PER_PAGE = 12;
+const ITEMS_PER_PAGE = 6;
 
 export function NewsList({ news }: { news: NewsSummary[] }) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [locale, setLocale] = useState<Locale>(useRouteLocale());
   const [currentPage, setCurrentPage] = useState(1);
-  const [listView, setListView] = useState(false);
+  const [listView, setListView] = useState(true);
   const messages = getLocaleMessages(locale);
 
   useEffect(() => {
@@ -69,6 +69,7 @@ export function NewsList({ news }: { news: NewsSummary[] }) {
         <div className="news-toolbar-actions">
           <button
             type="button"
+            aria-pressed={activeCategory === null}
             className={`news-filter-button${activeCategory === null ? " active" : ""}`}
             onClick={() => handleCategoryChange(null)}
           >
@@ -77,6 +78,7 @@ export function NewsList({ news }: { news: NewsSummary[] }) {
           {categories.map((category) => (
             <button
               key={category}
+              aria-pressed={activeCategory === category}
               type="button"
               className={`news-filter-button${activeCategory === category ? " active" : ""}`}
               onClick={() => handleCategoryChange(category)}
@@ -103,13 +105,18 @@ export function NewsList({ news }: { news: NewsSummary[] }) {
         <p className="news-empty">{activeCategory ? messages.common.noMatchingNews : messages.common.emptyNews}</p>
       ) : (
         <div className={`news-list-grid${listView ? " news-list-grid--list" : ""}`}>
-          {paginatedNews.map((item) => (
+          {paginatedNews.map((item, index) => listView && index > 0 ? (
+            <Link key={item.id} className="news-row" href={withLocale(item.href, locale)} prefetch={false}>
+              <time dateTime={toDateTimeAttribute(item.date)}>{item.date.split(" ")[0]}</time>
+              <span>{item.title}</span><span aria-hidden="true">›</span>
+            </Link>
+          ) : (
             <article key={item.id} className="news-list-card">
               <Link href={withLocale(item.href, locale)} className="news-list-link" prefetch={false}>
                 <div className="news-list-cover"><Image src={item.cover} alt="" fill sizes="(max-width: 768px) 100vw, 560px" loading="lazy" unoptimized /></div>
                 <div className="news-list-meta">
                   <span className="news-list-tag">{item.category}</span>
-                  <h3>{item.title}</h3>
+                  <h2>{item.title}</h2>
                   <time dateTime={toDateTimeAttribute(item.date)}>{item.date}</time>
                 </div>
               </Link>

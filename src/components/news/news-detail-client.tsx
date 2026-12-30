@@ -1,12 +1,25 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { NewsItem } from "@/data/news";
+import type { ArticleHeading } from "@/lib/markdown";
+import type { NewsItem, NewsSummary } from "@/data/news";
 import { getAiTranslationNotice, getFallbackNotice, getLocaleMessages, withLocale, type Locale } from "@/lib/i18n";
 import { toDateTimeAttribute } from "@/lib/format";
-import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
+import { PageTitleHero } from "@/components/layout/page-title-hero";
 import { NewsShare } from "@/components/news/news-share";
 
-export function NewsDetailClient({ item, locale, html }: { item: NewsItem; locale: Locale; html: string }) {
+const readerLabels = {
+  "zh-Hans": ["文章目录", "相关阅读"], "zh-Hant": ["文章目錄", "延伸閱讀"],
+  en: ["Contents", "Related reading"], jp: ["目次", "関連記事"],
+};
+
+export function NewsDetailClient({ item, locale, html, headings, related }: {
+  item: NewsItem;
+  locale: Locale;
+  html: string;
+  headings: ArticleHeading[];
+  related: NewsSummary[];
+}) {
+  const [contents, more] = readerLabels[locale];
   const messages = getLocaleMessages(locale);
   const isFallbackOriginal = locale !== "zh-Hans" && item.contentLocale === "zh-Hans";
   const isAiTranslated = locale !== "zh-Hans" && item.contentLocale !== "zh-Hans";
@@ -14,11 +27,14 @@ export function NewsDetailClient({ item, locale, html }: { item: NewsItem; local
 
   return (
     <main className="news-detail-page">
+      <PageTitleHero locale={locale} title={item.title} />
       <div className="news-detail-inner">
-        <Link href={withLocale("/news", locale)} className="back-link">← {messages.common.backToNews}</Link>
+        <nav className="side-links article-index" aria-label={contents}>
+          <Link href={withLocale("/news", locale)}>← {messages.common.backToNews}</Link>
+          {headings.length > 1 && headings.map(({ id, label }) => <a key={id} href={"#" + id}>{label}</a>)}
+        </nav>
         <article className="news-detail-card">
           <p className="news-detail-tag">{item.category}</p>
-          <h1>{item.title}</h1>
           <time dateTime={toDateTimeAttribute(item.date)}>{item.date}</time>
           {notice && (
             <div
@@ -32,8 +48,14 @@ export function NewsDetailClient({ item, locale, html }: { item: NewsItem; local
           <div className="news-detail-body" dangerouslySetInnerHTML={{ __html: html }} />
           <NewsShare title={item.title} />
         </article>
+        <aside className="side-links related-reading">
+          <h2>{more}</h2>
+          {related.map((post) => (
+            <Link key={post.slug} href={withLocale(post.href, locale)} prefetch={false}>{post.title}</Link>
+          ))}
+          <Link href={withLocale("/railway", locale)}>{messages.header.nav[2]} →</Link>
+        </aside>
       </div>
-      <div className="page-bottom-nav"><div className="page-bottom-nav-inner"><PageBreadcrumb ariaLabel={messages.common.pagePosition} items={[{ label: messages.common.home, href: "/" }, { label: messages.common.news, href: "/news" }, { label: item.title }]} /></div></div>
     </main>
   );
 }

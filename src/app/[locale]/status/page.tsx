@@ -52,7 +52,7 @@ export default async function ServiceStatus({ params }: Props) {
   const labels = copy[locale];
   const examples = [{ name: labels.game }, { name: labels.web }, { name: "KR Wiki", slowDaysAgo: 7 }];
   return (
-    <SimpleTitlePage locale={locale} title={getLocaleMessages(locale).footer.legal[1]} image="/pages/railway-hero.webp">
+    <SimpleTitlePage locale={locale} title={getLocaleMessages(locale).footer.legal[1]} variant="service">
       <div className={styles.board}>
         <aside className={styles.notice}>
           <strong>{labels.preview}</strong>{labels.note}

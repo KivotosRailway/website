@@ -1,7 +1,7 @@
+import Link from "next/link";
 import links from "@/data/links.json";
-import { PageLocation } from "@/components/layout/page-location";
 import { PageTitleHero } from "@/components/layout/page-title-hero";
-import { getLocaleMessages, type Locale } from "@/lib/i18n";
+import { getLocaleMessages, withLocale, type Locale } from "@/lib/i18n";
 
 type LocalizedText = Partial<Record<Locale, string>>;
 type LinkEntry = {
@@ -50,9 +50,14 @@ export function FriendlyLinksPage({ locale }: { locale: Locale }) {
   const messages = getLocaleMessages(locale);
 
   return (
-    <>
-      <main className="title-page friendly-links-page">
-        <PageTitleHero title={messages.footer.legal[2]} image="/links/friendly-links-hero.webp" imagePosition="center 28.2%" />
+    <main className="title-page friendly-links-page">
+      <PageTitleHero locale={locale} title={messages.footer.legal[2]} />
+      <div className="sidebar-layout">
+        <nav className="side-links">
+          <a href="https://wiki.kivotosrailway.com">{messages.footer.legal[0]} ↗</a>
+          <Link href={withLocale("/status", locale)}>{messages.footer.legal[1]}</Link>
+          <span aria-current="page">{messages.footer.legal[2]}</span>
+        </nav>
         <div className="friendly-links-content">
           {linkSections.map((section) => (
             <section className="friendly-links-section" key={section.id} aria-labelledby={`friendly-links-${section.id}`}>
@@ -63,8 +68,7 @@ export function FriendlyLinksPage({ locale }: { locale: Locale }) {
             </section>
           ))}
         </div>
-      </main>
-      <PageLocation ariaLabel={messages.common.pagePosition} items={[{ label: messages.common.home, href: "/" }, { label: messages.footer.legal[2] }]} />
-    </>
+      </div>
+    </main>
   );
 }

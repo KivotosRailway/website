@@ -1,23 +1,23 @@
-import type { CSSProperties } from "react";
+import type { ReactNode } from "react";
+import { getLocaleMessages, type Locale } from "@/lib/i18n";
+import { PageBreadcrumb } from "./page-breadcrumb";
 
-export function PageTitleHero({
-  title,
-  image,
-  imagePosition = "center",
-}: {
+export function PageTitleHero({ locale, title, image, imagePosition = "center", children }: {
+  locale: Locale;
   title: string;
-  image: string;
+  image?: string;
   imagePosition?: string;
+  children?: ReactNode;
 }) {
-  const mediaStyle = {
-    "--page-title-hero-image": `url("${image}")`,
-    "--page-title-hero-position": imagePosition,
-  } as CSSProperties;
-
+  const { common } = getLocaleMessages(locale);
   return (
-    <section className="page-title-hero" aria-labelledby="page-title">
-      <div className="page-title-hero-media" style={mediaStyle} aria-hidden="true" />
-      <div className="page-title-hero-label"><h1 id="page-title">{title}</h1></div>
-    </section>
+    <div className={image ? "masthead" : "page-heading"}>
+      {image && <div className="masthead-media" aria-hidden="true" style={{ backgroundImage: `url("${image}")`, backgroundPosition: imagePosition }} />}
+      <div className="masthead-copy">
+        <PageBreadcrumb ariaLabel={common.pagePosition} items={[{ label: common.home, href: "/" }, { label: title }]} />
+        <h1 id="page-title">{title}</h1>
+        {children}
+      </div>
+    </div>
   );
 }

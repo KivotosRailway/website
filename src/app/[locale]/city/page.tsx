@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SimpleTitlePage } from "@/components/pages/simple-title-page";
-import { cityPhotos, guides } from "@/data/guides";
+import { cityPhotos, greenBridgePhoto, guides } from "@/data/guides";
 import { getLocaleMessages, isLocale, withLocale } from "@/lib/i18n";
 import { imageMap } from "@/lib/image-map.generated";
 import { pageMetadata } from "@/lib/seo";
@@ -20,12 +20,17 @@ export default async function CityPage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
   const { city, serverTour } = guides[locale];
   return (
-    <SimpleTitlePage locale={locale} title={getLocaleMessages(locale).header.nav[3]} image="/city/city-hero.webp" imagePosition="47% 24%">
+    <SimpleTitlePage
+      locale={locale}
+      title={getLocaleMessages(locale).header.nav[3]}
+      variant="city"
+      image={greenBridgePhoto}
+      description={<p>{city.description}</p>}
+    >
       <section aria-labelledby="city-places">
         <div className="guide-heading">
           <div>
             <h2 id="city-places">{city.title}</h2>
-            <p>{city.description}</p>
           </div>
           <Link className="guide-link" href={withLocale("/news/mc-intro", locale)}>{serverTour} <span aria-hidden="true">→</span></Link>
         </div>

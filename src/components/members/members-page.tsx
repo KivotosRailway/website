@@ -1,7 +1,6 @@
 import members from "@/data/members.json";
-import { PageLocation } from "@/components/layout/page-location";
 import { PageTitleHero } from "@/components/layout/page-title-hero";
-import { getLocaleMessages, type Locale } from "@/lib/i18n";
+import { type Locale } from "@/lib/i18n";
 
 type LocalizedText = Record<Locale, string>;
 type MemberEntry = {
@@ -41,30 +40,23 @@ function MemberCard({ member, locale }: { member: MemberEntry; locale: Locale })
 }
 
 export function MembersPage({ locale }: { locale: Locale }) {
-  const messages = getLocaleMessages(locale);
   const pageTitle = memberData.title[locale];
 
   return (
-    <>
-      <main className="title-page members-page">
-        <PageTitleHero title={pageTitle} image="/members/members-hero.webp" imagePosition="center 47%" />
-        <div className="members-sections">
-          {memberData.sections.map((section) => (
-            <section className="member-section" key={section.id} aria-labelledby={`members-${section.id}`}>
-              <header className="member-section-heading"><h2 id={`members-${section.id}`}>{section.title[locale]}</h2><span aria-hidden="true" /></header>
-              {section.members.length ? (
-                <div className="member-grid">
-                  {section.members.map((member, index) => <MemberCard key={`${section.id}-${member.name}-${index}`} member={member} locale={locale} />)}
-                </div>
-              ) : <p className="member-empty">{memberData.empty[locale]}</p>}
-            </section>
-          ))}
-        </div>
-      </main>
-      <PageLocation
-        ariaLabel={messages.common.pagePosition}
-        items={[{ label: messages.common.home, href: "/" }, { label: messages.footer.columns[1].title }, { label: pageTitle }]}
-      />
-    </>
+    <main className="title-page members-page">
+      <PageTitleHero locale={locale} title={pageTitle} image="/members/members-hero.webp" imagePosition="center 47%" />
+      <div className="members-sections">
+        {memberData.sections.map((section) => (
+          <section className="member-section" key={section.id} aria-labelledby={`members-${section.id}`}>
+            <header className="member-section-heading"><h2 id={`members-${section.id}`}>{section.title[locale]}</h2><span aria-hidden="true" /></header>
+            {section.members.length ? (
+              <div className="member-grid">
+                {section.members.map((member, index) => <MemberCard key={`${section.id}-${member.name}-${index}`} member={member} locale={locale} />)}
+              </div>
+            ) : <p className="member-empty">{memberData.empty[locale]}</p>}
+          </section>
+        ))}
+      </div>
+    </main>
   );
 }

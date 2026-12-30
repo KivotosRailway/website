@@ -4,9 +4,9 @@ import { useRouteLocale } from "@/components/layout/locale-context";
 
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { withLocale, getLocaleMessages, localeLabels, locales, localeShortLabels, type Locale } from "@/lib/i18n";
+import { withoutLocale, withLocale, getLocaleMessages, localeLabels, locales, localeShortLabels, type Locale } from "@/lib/i18n";
 
 const navHrefs = ["/", "/news", "/railway", "/city", "/about"] as const;
 
@@ -14,6 +14,9 @@ export function SiteHeader() {
   const locale = useRouteLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const router = useRouter();
+
+  const section = withoutLocale(usePathname()).split("/")[1];
+  const active = ["members", "join-us"].includes(section) ? "/about" : `/${section}`;
 
   const changeLocale = (nextLocale: Locale) => {
     try {
@@ -42,7 +45,7 @@ export function SiteHeader() {
         {navHrefs.map((href, index) => {
           const label = messages.header.nav[index];
           return label ? (
-            <Link key={href} href={withLocale(href, locale)} onClick={() => setMenuOpen(false)}>
+            <Link key={href} aria-current={active === href ? "location" : undefined} href={withLocale(href, locale)} onClick={() => setMenuOpen(false)}>
               {label}
             </Link>
           ) : null;

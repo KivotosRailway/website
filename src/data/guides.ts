@@ -1,3 +1,4 @@
+import { imageMap } from "@/lib/image-map.generated";
 import type { Locale } from "@/lib/i18n";
 
 export const lineCodes = ["KS", "HM", "UW"] as const;
@@ -7,6 +8,8 @@ export const cityPhotos = {
   waterfront: "68139778e018b.png",
   industry: "68139760ab792.png",
 } as const;
+
+export const greenBridgePhoto = imageMap[`https://assets.kivotos.cc/image/2025/05/01/${cityPhotos.greenBridge}`];
 
 type Story = { title: string; description: string };
 type Guides = {

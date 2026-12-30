@@ -69,10 +69,11 @@ test("the exported guides contain local maps, photos and working links in each l
       for (const href of media) await access(path.join("out", href));
       if (page === "railway") {
         for (const code of ["KS", "HM", "UW"]) assert.ok(links.includes(withLocale(`/news/Line-${code}`, locale)));
-      } else {
+      } else if (page === "city") {
         assert.ok(links.includes(withLocale("/news/mc-intro", locale)));
       }
       if (page === "join-us") {
+        assert.ok(!links.includes(withLocale("/news/mc-intro", locale)));
         assert.ok(content.includes("781202356"));
         assert.equal(links.filter((href) => href.includes("/policy/")).length, 4);
       }

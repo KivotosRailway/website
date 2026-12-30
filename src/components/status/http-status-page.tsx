@@ -2,10 +2,11 @@
 
 import { useRouteLocale } from "@/components/layout/locale-context";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { getInitialLocale, withLocale, type Locale } from "@/lib/i18n";
+import { getLocaleMessages, getInitialLocale, withLocale, type Locale } from "@/lib/i18n";
 
 export type HttpStatusCode = 403 | 404 | 500 | 502 | 503 | 504;
 
@@ -91,6 +92,8 @@ export function HttpStatusPage({ code }: { code: HttpStatusCode }) {
     return messages[index];
   }, [locale, randomMessages]);
 
+  const messages = getLocaleMessages(locale);
+  const retry = { "zh-Hans": "重试", "zh-Hant": "重試", en: "Retry", jp: "再試行" };
   const returnToPreviousPage = () => {
     if (window.history.length > 1) {
       window.history.back();
@@ -106,9 +109,14 @@ export function HttpStatusPage({ code }: { code: HttpStatusCode }) {
           <p className="status-code">{code}</p>
           <Image src="/error/status-illustration.png" alt="" width={56} height={115} preload unoptimized />
           <h1 id={`status-title-${locale}`}>{code === 404 && randomMessage ? randomMessage : statusMessages[locale][code]}</h1>
-          <button type="button" className="status-back-button" onClick={returnToPreviousPage}>
-            {backLabels[locale]}
-          </button>
+          <div className="status-actions">
+            <button type="button" className="status-back-button" onClick={code >= 500 ? () => window.location.reload() : returnToPreviousPage}>
+              {code >= 500 ? retry[locale] : backLabels[locale]}
+            </button>
+            <Link href={withLocale(code >= 500 ? "/status" : "/", locale)}>
+              {code >= 500 ? messages.footer.legal[1] : messages.common.home} →
+            </Link>
+          </div>
         </div>
       </section>
     </main>

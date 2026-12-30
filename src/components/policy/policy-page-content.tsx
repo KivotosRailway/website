@@ -1,6 +1,6 @@
-import { getAiTranslationNotice, getFallbackNotice, getLocaleMessages, type Locale } from "@/lib/i18n";
-import type { PolicyDocument } from "@/data/policy";
-import { PageLocation } from "@/components/layout/page-location";
+import Link from "next/link";
+import { getAiTranslationNotice, getFallbackNotice, getLocaleMessages, withLocale, type Locale } from "@/lib/i18n";
+import { policySlugs, type PolicyDocument } from "@/data/policy";
 import { PageTitleHero } from "@/components/layout/page-title-hero";
 
 export function PolicyPageContent({ document, locale }: { document: PolicyDocument; locale: Locale }) {
@@ -10,9 +10,16 @@ export function PolicyPageContent({ document, locale }: { document: PolicyDocume
   const messages = getLocaleMessages(locale);
 
   return (
-    <>
-      <main className="title-page policy-page">
-        <PageTitleHero title={document.title} image="/policy-hero.webp" />
+    <main className="title-page policy-page">
+      <PageTitleHero locale={locale} title={document.title} />
+      <div className="sidebar-layout">
+        <nav className="side-links" aria-label={messages.footer.columns[0].title}>
+          {policySlugs.map((slug, index) => (
+            <Link key={slug} href={withLocale(`/policy/${slug}`, locale)} aria-current={slug === document.slug ? "page" : undefined}>
+              {messages.footer.columns[0].links[index]}
+            </Link>
+          ))}
+        </nav>
         <article className="policy-card">
           {notice && (
             <div
@@ -24,15 +31,7 @@ export function PolicyPageContent({ document, locale }: { document: PolicyDocume
           )}
           <div className="policy-body" dangerouslySetInnerHTML={{ __html: document.html }} />
         </article>
-      </main>
-      <PageLocation
-        ariaLabel={messages.common.pagePosition}
-        items={[
-          { label: messages.common.home, href: "/" },
-          { label: messages.footer.columns[0].title },
-          { label: document.title },
-        ]}
-      />
-    </>
+      </div>
+    </main>
   );
 }

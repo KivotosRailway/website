@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getNewsBySlug, getNewsList } from "@/data/news";
 import { NewsDetailClient } from "@/components/news/news-detail-client";
 import { isLocale } from "@/lib/i18n";
-import { markdownToHtml } from "@/lib/markdown";
+import { markdownToHtml, type ArticleHeading } from "@/lib/markdown";
 import { descriptionFromMarkdown, pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -22,5 +22,10 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
   if (!isLocale(locale)) notFound();
   const item = await getNewsBySlug(slug, locale);
   if (!item) notFound();
-  return <NewsDetailClient item={item} locale={locale} html={markdownToHtml(item.body)} />;
+  const headings: ArticleHeading[] = [];
+  const html = markdownToHtml(item.body, headings);
+  const related = (await getNewsList(locale))
+    .filter((post) => post.slug !== slug && post.category === item.category)
+    .slice(0, 2);
+  return <NewsDetailClient item={item} locale={locale} html={html} headings={headings} related={related} />;
 }
