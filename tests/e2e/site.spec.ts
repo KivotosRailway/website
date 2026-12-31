@@ -7,6 +7,30 @@ test.beforeEach(async ({ page }) => {
   await page.route(/^https?:\/\/(?!127\.0\.0\.1:4173)/, (route) => route.abort());
 });
 
+test("navigation keeps the document and respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(withLocale("/", "en"));
+  await page.waitForFunction(() => document.documentElement.dataset.locale === "en");
+  const header = await page.locator(".site-header").elementHandle();
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...args) {
+      const result = animate.apply(this, args);
+      if (result.id === "page-enter") this.setAttribute("data-entered", "true");
+      return result;
+    };
+  });
+  await page.locator('.site-navigation a[href="/en/railway/"]').click();
+  await expect(page.locator("main[data-entered]")).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator('.site-navigation a[href="/en/news/"]').click();
+  await expect(page).toHaveURL(withLocale("/news", "en"));
+  await expect(page.locator("main")).not.toHaveAttribute("data-entered", "true");
+  await page.goBack();
+  await expect(page).toHaveURL(withLocale("/railway", "en"));
+  expect(await header.evaluate(element => element.isConnected)).toBe(true);
+});
+
 test("station badges and localised railway headings fit narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   for (const locale of locales) {

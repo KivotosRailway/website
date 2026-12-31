@@ -19,6 +19,7 @@ export function SiteHeader() {
   const active = ["members", "join-us"].includes(section) ? "/about" : `/${section}`;
 
   const changeLocale = (nextLocale: Locale) => {
+    setMenuOpen(false);
     try {
       window.localStorage.setItem("kr-locale", nextLocale);
     } catch { /* The URL remains the source of truth when storage is unavailable. */ }
@@ -31,7 +32,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <Link className="site-logo" href={withLocale("/", locale)} aria-label={`Kivotos Railway ${localeLabels[locale]}`}>
+      <Link className="site-logo" href={withLocale("/", locale)} onClick={() => setMenuOpen(false)} aria-label={`Kivotos Railway ${localeLabels[locale]}`}>
         <Image
           className="site-logo-image"
           src="/icon/kivotosrailway.svg"
