@@ -3,7 +3,7 @@ import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
-import { servicesFor, southeastern } from "../../src/data/railway";
+import { servicesFor, southeastern, stationIds, stationPath } from "../../src/data/railway";
 import { guides } from "../../src/data/guides";
 import { localeLanguageTags, locales, withLocale } from "../../src/lib/i18n";
 
@@ -72,7 +72,7 @@ test("the exported guides contain local maps, photos and working links in each l
       if (page === "railway") {
         assert.ok(links.includes(withLocale("/railway/hh", locale)));
         const hoshino = await readFile(path.join("out", locale, "railway/hh/index.html"), "utf8");
-        assert.equal(hoshino.match(/data-station="HH/g)?.length, 21);
+        assert.equal(hoshino.match(/data-station="HH/g)?.length, 31);
         assert.ok(hoshino.includes('href="/media/railway/hh.png"'));
         for (const code of ["HH24", "XA", "MS", "SK"]) {
           assert.ok(hoshino.includes('data-code="' + code + '"'), code);
@@ -82,9 +82,17 @@ test("the exported guides contain local maps, photos and working links in each l
         const line = await readFile(path.join("out", locale, "railway/ks/index.html"), "utf8");
         const sections = (html: string) => [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(match => match[1]);
         assert.deepEqual(sections(hoshino), sections(line));
-        assert.equal(hoshino.match(/type="radio"/g)?.length, 31);
+        assert.equal(hoshino.match(/data-service=/g)?.length, 2);
+        for (const id of stationIds) {
+          assert.ok((hoshino + line).includes(withLocale(stationPath(id), locale)));
+          const station = await readFile(path.join("out", locale, stationPath(id), "index.html"), "utf8");
+          assert.ok(station.includes('aria-current="page"'));
+          if (id === "starlight-town") {
+            for (const route of ["ks", "hh"]) assert.ok(station.includes(withLocale("/railway/" + route + "#" + id, locale)));
+          }
+        }
         assert.equal(line.match(/data-service="/g)?.length ?? 0, servicesFor("KS").length);
-        assert.equal(line.match(/type="radio"/g)?.length, southeastern.stations.length);
+        assert.equal(line.match(/data-station=/g)?.length, southeastern.stations.length);
         assert.ok(line.includes(`href="${withLocale("/news/Line-KS", locale)}"`));
         for (const code of ["HM", "UW"]) assert.ok(links.includes(withLocale(`/news/Line-${code}`, locale)));
       } else if (page === "city") {

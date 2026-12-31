@@ -1,11 +1,10 @@
-import { RouteExplorer } from "./route-explorer";
 import Image from "next/image";
 import Link from "next/link";
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { lineLabels } from "@/data/railway/shared/labels";
 import { Badge, StationBadge, Transfers } from "./signage";
-import { openingStatus, getStation, type lines, servicesFor } from "@/data/railway";
-import type { CSSProperties, ReactNode } from "react";
+import { openingStatus, getStation, type lines, servicesFor, stationPath } from "@/data/railway";
+import type { CSSProperties } from "react";
 import { getLocaleMessages, type Locale, withLocale } from "@/lib/i18n";
 import styles from "./line.module.css";
 
@@ -13,11 +12,9 @@ type Props = {
   locale: Locale;
   line: typeof lines[number];
   diagramTitle?: string;
-  stationInfo?: (id: string) => ReactNode;
-  comparison?: ReactNode;
 };
 
-export function RailwayLinePage({ locale, line, diagramTitle, stationInfo, comparison }: Props) {
+export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
   const { common, header } = getLocaleMessages(locale);
   const { title } = line.stories[locale];
   const labels = lineLabels(locale);
@@ -28,6 +25,11 @@ export function RailwayLinePage({ locale, line, diagramTitle, stationInfo, compa
 
   const gallery = line.gallery.map(getStation);
   const services = servicesFor(line.id);
+  const columns = services.flatMap(service => service.segments.filter(segment => segment.line.id === line.id).map(segment => {
+    const first = line.stations.indexOf(segment.stops[0]);
+    const last = line.stations.indexOf(segment.stops.at(-1)!);
+    return { service, segment, start: Math.min(first, last), end: Math.max(first, last) };
+  }));
   const stats = [
     line.lengthKm && `${line.lengthKm} km`, line.vehicle, line.maxSpeed && `${line.maxSpeed} km/h`,
     ...services.flatMap(service => service.segments.filter(segment => segment.line.id === line.id && !service.example)
@@ -54,62 +56,48 @@ export function RailwayLinePage({ locale, line, diagramTitle, stationInfo, compa
             <a className="guide-link" href={routeCard} target="_blank" rel="noreferrer">{diagramTitle ?? labels.card}{line.asOf && " · " + line.asOf.replaceAll("-", ".")} ↗</a>
           </div>
           {line.exampleNumbers && <p className={styles.note}>{labels.sampleNumbers}</p>}
-          <RouteExplorer
-            names={stations.map(({ id, name }) => [line.stationNumbers[id], name[locale]].filter(Boolean).join(" · "))}
-            initial={stations.indexOf(endpoints[0])}
-            labels={{ stations: labels.stations, services: labels.services, previous: labels.previous, next: labels.next }}
-            services={services.length > 0 && <>
-                {comparison}
-                {services.map(service => (
-                  <details className={styles.service} key={service.id} data-service={service.id}>
-                    <summary>
-                      {labels[service.segments[0].type]} · {getStation(service.segments[0].stops[0]).name[locale]} → {getStation(service.segments.at(-1)!.stops.at(-1)!).name[locale]}
-                      {service.example && <small>（{labels.example}）</small>}
-                    </summary>
-                    <section>
-                    {service.segments.map((segment, index) => (
-                      <div key={index} style={{ borderColor: segment.line.color }}>
-                        <strong>{index > 0 && labels.through + " "}{segment.line.stories[locale].title} · {labels[segment.type]}</strong>
-                        <p>{segment.stops.map((id, position) => (
-                          <span key={id}>{position > 0 && " → "}<StationBadge line={segment.line} id={id} size={34} /> {getStation(id).name[locale]}</span>
-                        ))}</p>
-                      </div>
-                    ))}
-                    </section>
-                  </details>
-                ))}
-                  </>}
-          >
-            {stations.map(({ id, name, text, photo }, index) => (
-              <div className={styles.stop} key={id} data-deferred={deferred.has(id) || undefined}>
-                <div className={styles.row}>
-                  <label>
-                    <input type="radio" name="station" defaultChecked={id === endpoints[0].id} aria-describedby={`stop-${index}`} />
-                    <svg className={styles.track} style={{ color: deferred.has(id) ? "var(--muted)" : "var(--line-color)" }} width="24" height="48" aria-hidden="true">
-                      {index > 0 && <line x1="12" x2="12" y1="0" y2="50%" stroke={blocked.has(index - 1) ? "var(--muted)" : "var(--line-color)"} strokeWidth="5" strokeDasharray={blocked.has(index - 1) ? "4 4" : undefined} />}
-                      {index < stations.length - 1 && <line x1="12" x2="12" y1="50%" y2="100%" stroke={blocked.has(index) ? "var(--muted)" : "var(--line-color)"} strokeWidth="5" strokeDasharray={blocked.has(index) ? "4 4" : undefined} />}
-                      <circle cx="12" cy="50%" r="7" stroke="currentColor" strokeWidth="3" />
-                    </svg>
-                    <StationBadge line={line} id={id} deferred={deferred.has(id)} />
-                    <span>{name[locale]}</span>
-                    {deferred.has(id) && <small>{labels.deferred}</small>}
-                  </label>
-                  {!deferred.has(id) && <Transfers line={line} id={id} locale={locale} compact />}
-                </div>
-                <article className={styles.detail} id={`stop-${index}`}>
-                  {photo && <a href={photo} target="_blank" rel="noreferrer"><Image src={photo} width={960} height={540} alt={name[locale]} unoptimized /></a>}
-                  <h3><StationBadge line={line} id={id} deferred={deferred.has(id)} size={56} />{name[locale]}{deferred.has(id) && ` · ${labels.deferred}`}</h3>
-                  {text && <p>{text[locale]}</p>}
-                  {!deferred.has(id) && <Transfers line={line} id={id} locale={locale} />}
-                  {stationInfo?.(id)}
-                  <div className={styles.neighbours}>
-                    <span>{index > 0 && `← ${stations[index - 1].name[locale]}`}</span>
-                    <span>{index + 1 < stations.length && `${stations[index + 1].name[locale]} →`}</span>
-                  </div>
-                </article>
-              </div>
-            ))}
-          </RouteExplorer>
+          {services.some(service => service.example) && <p className={styles.note}>{labels.example}</p>}
+          <table className={styles.route} aria-labelledby="route-title">
+            <thead><tr>
+              <th scope="col">{labels.stations}</th>
+              {columns.map(({ service, segment }) => (
+                <th scope="col" key={service.id} data-service={service.id} data-type={segment.type}>
+                  {labels[segment.type]}
+                  {service.segments.length > 1 && <small>{labels.through}</small>}
+                </th>
+              ))}
+              <th scope="col">{labels.transfers}</th>
+            </tr></thead>
+            <tbody>{stations.map(({ id, name }, index) => (
+              <tr key={id} id={id} data-station={line.stationNumbers[id] ?? id} data-deferred={deferred.has(id) || undefined}>
+                <th scope="row">
+                  <Link prefetch={false} href={withLocale(stationPath(id), locale)} className={styles.stop}>
+                    <span className={styles.track}>
+                      {index > 0 && <i data-blocked={blocked.has(index - 1) || undefined} />}
+                      <StationBadge line={line} id={id} deferred={deferred.has(id)} size={38} />
+                      {index + 1 < stations.length && <i data-bottom data-blocked={blocked.has(index) || undefined} />}
+                    </span>
+                    <span>{name[locale]}{deferred.has(id) && <small>{labels.deferred}</small>}</span>
+                  </Link>
+                </th>
+                {columns.map(({ service, segment, start, end }) => {
+                  const calls = segment.stops.includes(id);
+                  return (
+                    <td key={service.id} data-type={segment.type}>
+                      {index >= start && index <= end && <span className={styles.path} data-start={index === start || undefined}
+                        data-end={index === end || undefined} role="img" aria-label={calls ? labels.call : labels.pass}>
+                        {calls && <i />}
+                      </span>}
+                    </td>
+                  );
+                })}
+                <td>{!deferred.has(id) && <Transfers line={line} id={id} locale={locale} compact />}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+          {services.filter(service => service.segments.length > 1).map(service => (
+            <p key={service.id}>{service.segments.map(segment => segment.line.stories[locale].title + " · " + labels[segment.type]).join(" → ")}</p>
+          ))}
         </section>
         <section>
           <h2>{labels.photos}</h2>

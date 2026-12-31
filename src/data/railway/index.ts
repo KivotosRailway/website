@@ -154,3 +154,8 @@ const patterns = resolveServices(lines, services);
 export function servicesFor(id: string) {
   return patterns.filter(service => service.segments.some(segment => segment.line.id === id));
 }
+
+export const stationIds = [...new Set(lines.flatMap(line => line.stations))];
+export function stationPath(id: string) {
+  return "/railway/stations/" + id;
+}
