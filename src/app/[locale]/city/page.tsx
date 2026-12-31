@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function CityPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { city, serverTour } = guides[locale];
+  const { city, joinServer } = guides[locale];
   return (
     <SimpleTitlePage
       locale={locale}
@@ -32,7 +32,7 @@ export default async function CityPage({ params }: { params: Promise<{ locale: s
           <div>
             <h2 id="city-places">{city.title}</h2>
           </div>
-          <Link className="guide-link" href={withLocale("/news/mc-intro", locale)}>{serverTour} <span aria-hidden="true">→</span></Link>
+          <Link className="guide-link" href={withLocale("/join-us", locale)}>{joinServer} <span aria-hidden="true">→</span></Link>
         </div>
         <div className="city-gallery">
           {Object.entries(city.places).map(([key, place]) => {

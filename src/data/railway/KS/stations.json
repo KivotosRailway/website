@@ -1,0 +1,192 @@
+[
+  {
+    "id": "green-bridge",
+    "number": "KS01",
+    "name": {
+      "zh-Hans": "绿桥",
+      "zh-Hant": "綠橋",
+      "en": "Green Bridge",
+      "jp": "グリーンブリッジ"
+    },
+    "text": {
+      "zh-Hans": "从绿桥社区西侧出发。车站位于 KR 总部东南方，可换乘雪菲缓行线。",
+      "zh-Hant": "從綠橋社區西側出發。車站位於 KR 總部東南方，可轉乘雪菲緩行線。",
+      "en": "The line starts west of Green Bridge, southeast of KR headquarters. Change here for the Xuefei Local Line.",
+      "jp": "KR 本部の南東、グリーンブリッジ地区の西側が起点です。雪菲緩行線に乗り換えられます。"
+    },
+    "photo": "/media/news/1494330dcb1c3239.webp",
+    "transfers": [
+      {
+        "line": "MS"
+      }
+    ]
+  },
+  {
+    "id": "binjiang",
+    "number": "KS02",
+    "name": {
+      "zh-Hans": "滨江",
+      "zh-Hant": "濱江",
+      "en": "Binjiang",
+      "jp": "浜江"
+    },
+    "text": {
+      "zh-Hans": "车站位于滨江社区南侧，可在这里换乘快速公交（BRT）。",
+      "zh-Hant": "車站位於濱江社區南側，可在這裡轉乘快捷公車（BRT）。",
+      "en": "On the south side of Binjiang, change here for bus rapid transit (BRT).",
+      "jp": "浜江地区の南側にあり、BRT に乗り換えられます。"
+    },
+    "transfers": [
+      {
+        "line": "BRT"
+      }
+    ]
+  },
+  {
+    "id": "starlight-town",
+    "number": "KS03",
+    "transfers": [
+      {
+        "line": "LR"
+      }
+    ]
+  },
+  {
+    "id": "great-conifer",
+    "number": "KS04",
+    "name": {
+      "zh-Hans": "大针叶树岛",
+      "zh-Hant": "大針葉樹島",
+      "en": "Great Conifer Island",
+      "jp": "大針葉樹島"
+    },
+    "text": {
+      "zh-Hans": "为了保留岛上的树木，2 号站台的屏蔽门与树干只隔了约一米。",
+      "zh-Hant": "為了保留島上的樹木，2 號月台的月台門與樹幹只隔了約一公尺。",
+      "en": "To preserve the island’s trees, builders left just a metre between a trunk and the screen doors on platform 2.",
+      "jp": "島の木を残すため、2 番線のホームドアと木の間はわずか 1 メートルほどです。"
+    },
+    "photo": "/media/news/646051435b708507.webp"
+  },
+  {
+    "id": "little-conifer",
+    "number": "KS05",
+    "name": {
+      "zh-Hans": "小针叶树岛",
+      "zh-Hant": "小針葉樹島",
+      "en": "Little Conifer Island",
+      "jp": "小針葉樹島"
+    },
+    "text": {
+      "zh-Hans": "这座岛站原先只有一条轨道。改造后，站台下方还能找到一间商店。",
+      "zh-Hant": "這座島站原先只有一條軌道。改造後，月台下方還能找到一間商店。",
+      "en": "Once a single-track stop, this island station now has a shop beneath the platforms.",
+      "jp": "かつては線路が 1 本だけの駅でした。改修後はホームの下にお店があります。"
+    },
+    "photo": "/media/news/c92d739bee7a7b56.webp"
+  },
+  {
+    "id": "sunset-heights",
+    "number": "KS06",
+    "name": {
+      "zh-Hans": "日落高地",
+      "zh-Hant": "日落高地",
+      "en": "Sunset Heights",
+      "jp": "日落高地"
+    },
+    "text": {
+      "zh-Hans": "从这里到南岛中央，列车沿原日出平原环线的东半环行驶。",
+      "zh-Hant": "從這裡到南島中央，列車沿原日出平原環線的東半環行駛。",
+      "en": "Trains follow the eastern half of the former Sunrise Plains Loop from here to South Island Central.",
+      "jp": "ここから南島中央までは、旧日出平原環状線の東半分を走ります。"
+    }
+  },
+  {
+    "id": "froststar-beika",
+    "number": "KS07",
+    "name": {
+      "zh-Hans": "霜星·海兰德米花分校",
+      "zh-Hant": "霜星·海蘭德米花分校",
+      "en": "Froststar · Highland Beika Campus",
+      "jp": "霜星・ハイランダー米花分校"
+    },
+    "text": {
+      "zh-Hans": "地面的站厅连接霜星镇和米花，站台藏在地下。无障碍电梯位于车站南侧。",
+      "zh-Hant": "地面的站廳連接霜星鎮和米花，月台藏在地下。無障礙電梯位於車站南側。",
+      "en": "A street-level concourse connects Froststar and Beika above the underground platforms. The lift is on the south side.",
+      "jp": "霜星鎮と米花を結ぶ地上のコンコースから地下ホームへ。エレベーターは駅の南側にあります。"
+    },
+    "photo": "/media/news/536e1287cef48880.webp"
+  },
+  {
+    "id": "suiyun",
+    "number": "KS08",
+    "transfers": [
+      {
+        "line": "XB"
+      },
+      {
+        "line": "SK"
+      }
+    ]
+  },
+  {
+    "id": "qingya",
+    "number": "KS09",
+    "name": {
+      "zh-Hans": "青崖",
+      "zh-Hant": "青崖",
+      "en": "Qingya",
+      "jp": "青崖"
+    },
+    "text": {
+      "zh-Hans": "前往橡子岛前的换乘站，可在这里转乘新港线或冬青线。",
+      "zh-Hant": "前往橡子島前的轉乘站，可在這裡轉乘新港線或冬青線。",
+      "en": "Change for the Xingang or Dongqing line before continuing to Acorn Island.",
+      "jp": "橡子島の手前にある乗換駅です。新港線と冬青線に接続します。"
+    },
+    "transfers": [
+      {
+        "line": "SK"
+      }
+    ]
+  },
+  {
+    "id": "acorn-island",
+    "number": "KS10",
+    "name": {
+      "zh-Hans": "橡子岛",
+      "zh-Hant": "橡子島",
+      "en": "Acorn Island",
+      "jp": "橡子島"
+    },
+    "text": {
+      "zh-Hans": "露天站台如今有了玻璃幕墙。仔细看，原来的天桥还保留在新站房里。",
+      "zh-Hant": "露天月台如今有了玻璃帷幕。仔細看，原來的天橋還保留在新站房裡。",
+      "en": "Glass walls now shelter the once open-air platforms. Look closely for the original footbridge inside the new building.",
+      "jp": "かつての屋外駅をガラスで覆い、元の跨線橋を新しい駅舎に取り込みました。"
+    },
+    "photo": "/media/news/fa70a4659ecbbfb9.webp"
+  },
+  {
+    "id": "south-island-east",
+    "number": "KS11",
+    "name": {
+      "zh-Hans": "南岛东",
+      "zh-Hant": "南島東",
+      "en": "South Island East",
+      "jp": "南島東"
+    },
+    "text": {
+      "zh-Hans": "两座步行桥连接站厅与观光平台。为避开海底神殿，北侧的轨道从拱桥上跨过平台。",
+      "zh-Hant": "兩座步行橋連接站廳與觀光平台。為避開海底神殿，北側的軌道從拱橋上跨過平台。",
+      "en": "Two footbridges lead to the viewing deck. An arch carries the tracks over it to protect the ocean monument.",
+      "jp": "駅と展望台を 2 本の歩道橋が結びます。海底神殿を守るため、北側の線路はアーチ橋で展望台を越えます。"
+    },
+    "photo": "/media/news/fa1fe50b981cf089.webp"
+  },
+  {
+    "id": "south-island-central",
+    "number": "KS12"
+  }
+]

@@ -1,7 +1,6 @@
 import { imageMap } from "@/lib/image-map.generated";
 import type { Locale } from "@/lib/i18n";
 
-export const lineCodes = ["KS", "HM", "UW"] as const;
 export const cityPhotos = {
   greenBridge: "68139791cb565.png",
   shrine: "681396f661df5.jpg",
@@ -16,7 +15,6 @@ type Guides = {
   railway: Story & {
     openMap: string;
     stories: string;
-    lines: Record<typeof lineCodes[number], Story>;
   };
   city: Story & { places: Record<keyof typeof cityPhotos, Story> };
   join: Story & {
@@ -26,7 +24,7 @@ type Guides = {
     copyFailed: string;
     policies: string;
   };
-  serverTour: string;
+  joinServer: string;
 };
 
 export const guides: Record<Locale, Guides> = {
@@ -36,11 +34,6 @@ export const guides: Record<Locale, Guides> = {
       description: "沿着线路图，从绿桥出发，经过星光镇，一路找到南岛中央。这张图记录了 2025 年 4 月 28 日的线网，之后的变化可在铁道月报中查看。",
       openMap: "查看高清线路图",
       stories: "线路故事",
-      lines: {
-        KS: { title: "东南主线", description: "从绿桥到南岛中央，看看通往逍遥港的支线如何一步步变成轻便铁路。" },
-        HM: { title: "海兰德本线", description: "最初的列车只在 KR 总部和青森之间往返。沿着旧站台，回看这条线向南延伸的过程。" },
-        UW: { title: "地道西线", description: "为了往返两座小屋，玩家修出了服务器的第一条铁路。后来，它并入了雪菲缓行线。" },
-      },
     },
     city: {
       title: "走出车站，看看沿途风景",
@@ -61,7 +54,7 @@ export const guides: Record<Locale, Guides> = {
       copyFailed: "请手动复制群号",
       policies: "加入前请阅读",
     },
-    serverTour: "参观服务器",
+    joinServer: "加入服务器",
   },
   "zh-Hant": {
     railway: {
@@ -69,11 +62,6 @@ export const guides: Record<Locale, Guides> = {
       description: "沿著路線圖，從綠橋出發，經過星光鎮，一路找到南島中央。這張圖記錄了 2025 年 4 月 28 日的路網，後續變化可在鐵道月報中查看。",
       openMap: "查看高畫質路線圖",
       stories: "路線故事",
-      lines: {
-        KS: { title: "東南主線", description: "從綠橋到南島中央，看看通往逍遙港的支線如何一步步變成輕便鐵路。" },
-        HM: { title: "海蘭德本線", description: "最初的列車只在 KR 總部和青森之間往返。沿著舊月台，回顧這條路線向南延伸的過程。" },
-        UW: { title: "地道西線", description: "為了往返兩間小屋，玩家建成了伺服器的第一條鐵路。後來，它併入了雪菲緩行線。" },
-      },
     },
     city: {
       title: "走出車站，看看沿途風景",
@@ -94,7 +82,7 @@ export const guides: Record<Locale, Guides> = {
       copyFailed: "請手動複製群號",
       policies: "加入前請閱讀",
     },
-    serverTour: "參觀伺服器",
+    joinServer: "加入伺服器",
   },
   en: {
     railway: {
@@ -102,11 +90,6 @@ export const guides: Record<Locale, Guides> = {
       description: "Trace the route from Green Bridge through Starlight Town to South Island Central. This map shows the network on April 28, 2025. Our monthly rail reports cover later changes.",
       openMap: "Open full-size map",
       stories: "Stories from the lines",
-      lines: {
-        KS: { title: "Southeastern Mainline", description: "Follow the line from Green Bridge to South Island Central and see how the branch to Xiaoyao Port became a light railway." },
-        HM: { title: "Highlander Main Line", description: "Trains once ran only between KR Headquarters and Aomori. Visit the original platforms and follow the line south." },
-        UW: { title: "Western Underpass Line", description: "A player wanted a faster way to travel between two homes. Follow the server’s first railway from its earliest tracks to the merger in 2024." },
-      },
     },
     city: {
       title: "Beyond the station",
@@ -127,7 +110,7 @@ export const guides: Record<Locale, Guides> = {
       copyFailed: "Please copy the number manually",
       policies: "Before you join",
     },
-    serverTour: "Take a server tour",
+    joinServer: "Join the server",
   },
   jp: {
     railway: {
@@ -135,11 +118,6 @@ export const guides: Record<Locale, Guides> = {
       description: "グリーンブリッジから星光町を経て南島中央まで、路線図をたどってみましょう。2025年4月28日時点の路線図です。その後の変更は鉄道月報でご覧いただけます。",
       openMap: "路線図を原寸で見る",
       stories: "路線の歩み",
-      lines: {
-        KS: { title: "東南本線", description: "グリーンブリッジと南島中央を結ぶ本線。逍遥港へ向かう支線が軽便鉄道になるまでを紹介します。" },
-        HM: { title: "ハイランダー本線", description: "開業時の運行区間は KR 本部から青森まで。かつてのホームを巡りながら、南へ延びていった路線の歩みをたどります。" },
-        UW: { title: "地道西線", description: "二つの家を行き来するために敷いた線路が、サーバー初の鉄道に。開業から2024年の路線統合までを振り返ります。" },
-      },
     },
     city: {
       title: "駅を出て、沿線の街へ",
@@ -160,6 +138,6 @@ export const guides: Record<Locale, Guides> = {
       copyFailed: "番号を手動でコピーしてください",
       policies: "参加前にお読みください",
     },
-    serverTour: "サーバーを見学する",
+    joinServer: "サーバーに参加する",
   },
 };

@@ -1,0 +1,39 @@
+{
+  "id": "KS",
+  "exampleNumbers": true,
+  "deferredStations": [],
+  "deferredSections": [],
+  "stories": {
+    "zh-Hans": {
+      "title": "东南主线",
+      "description": "从绿桥到南岛中央，看看通往逍遥港的支线如何一步步变成轻便铁路。"
+    },
+    "zh-Hant": {
+      "title": "東南主線",
+      "description": "從綠橋到南島中央，看看通往逍遙港的支線如何一步步變成輕便鐵路。"
+    },
+    "en": {
+      "title": "Southeastern Mainline",
+      "description": "Follow the line from Green Bridge to South Island Central and see how the branch to Xiaoyao Port became a light railway."
+    },
+    "jp": {
+      "title": "東南本線",
+      "description": "グリーンブリッジと南島中央を結ぶ本線。逍遥港へ向かう支線が軽便鉄道になるまでを紹介します。"
+    }
+  },
+  "color": "#0B5400",
+  "lengthKm": 3.22,
+  "vehicle": "B90",
+  "maxSpeed": 60,
+  "coverStation": "great-conifer",
+  "gallery": [
+    "acorn-island",
+    "south-island-east",
+    "south-island-central"
+  ],
+  "routeCard": "/media/news/ca22557e49ae5108.webp",
+  "asOf": "2026-01-15",
+  "href": "/railway/ks",
+  "report": "/news/20251231-mcnews",
+  "original": "/news/Line-KS"
+}

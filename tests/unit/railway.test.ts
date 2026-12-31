@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { hoshino, stationNumber, validateNumbers, openingStatus, resolveServices, servicesFor, southeastern } from "../../src/data/railway";
+
+const lines = [{ id: "A", stations: ["a", "b", "c", "d"] }, { id: "B", stations: ["f", "e", "d"] }];
+const rapid = { line: "A", from: "a", to: "d", type: "rapid", stops: ["a", "c", "d"] };
+const local = { line: "B", from: "d", to: "f", type: "local", stops: "all" };
+
+test("HH service patterns match the supplied operation diagram", () => {
+  const [local, rapid] = servicesFor("HH").map(item => item.segments[0]);
+  assert.equal(hoshino.stations.length, 31);
+  assert.equal(openingStatus(hoshino).deferred.size, 10);
+  assert.deepEqual(local.stops, hoshino.stations.slice(6, 27));
+  assert.deepEqual(rapid.stops.map(id => stationNumber(hoshino, id)),
+    ["HH17", "HH19", "HH22", "HH24", "HH26", "HH28", "HH30", "HH33", "HH35", "HH37"]);
+});
+
+test("station numbers belong to the line and stay stable when stops change", () => {
+  const first = { ...lines[0], stationNumbers: { d: "A04" } };
+  const second = { ...lines[1], stationNumbers: { d: "B01" } };
+  assert.equal(stationNumber({ ...first, stations: ["a", "d"] }, "d"), "A04");
+  assert.equal(stationNumber(second, "d"), "B01");
+  assert.equal(stationNumber(first, "a"), undefined);
+  assert.throws(() => validateNumbers({ ...first, stationNumbers: { a: "A04", d: "A04" } }));
+  assert.throws(() => validateNumbers({ ...first, stationNumbers: { z: "A09" } }));
+});
+
+test("KS services only call at open stations", () => {
+  const { deferred } = openingStatus(southeastern);
+  for (const service of servicesFor("KS")) {
+    for (const segment of service.segments.filter(item => item.line.id === "KS")) {
+      assert.ok(segment.stops.every(id => !deferred.has(id)));
+    }
+  }
+});
+
+test("deferred stations allow passage but not boarding or departure", () => {
+  const routes = [{ ...lines[0], deferredStations: ["c"] }, lines[1]];
+  const result = resolveServices(routes, [
+    { id: "through", example: true, segments: [rapid, local] },
+    { id: "all", example: true, segments: [{ ...rapid, stops: "all" }] },
+    { id: "short", example: true, segments: [{ ...rapid, from: "c", stops: "all" }] },
+  ]);
+  assert.deepEqual(result.map(item => item.segments[0].stops), [["a", "d"], ["a", "b", "d"]]);
+});
+
+test("deferred tracks block both directions and through services, not local turns", () => {
+  const route = { ...lines[0], deferredSections: [{ from: "d", to: "b" }] };
+  assert.deepEqual([...openingStatus(route).deferred], ["c", "d"]);
+  const result = resolveServices([route, lines[1]], [
+    { id: "through", example: true, segments: [rapid, local] },
+    { id: "reverse", example: true, segments: [{ ...rapid, from: "d", to: "a", stops: "all" }] },
+    { id: "turn", example: true, segments: [{ ...rapid, to: "b", stops: "all" }] },
+    { id: "other", example: true, segments: [local] },
+  ]);
+  assert.deepEqual(result.map(item => item.id), ["turn", "other"]);
+  assert.throws(() => openingStatus({ ...route, deferredStations: ["unknown"] }));
+  assert.throws(() => openingStatus({ ...route, deferredSections: [{ from: "a", to: "z" }] }));
+});
+
+test("short turns coexist with through services changing type and direction", () => {
+  const patterns = resolveServices(lines, [
+    { id: "through", example: true, segments: [rapid, local] },
+    { id: "short", example: true, segments: [{ ...local, to: "e" }] },
+  ]);
+  assert.deepEqual(patterns[0].segments.map(segment => segment.stops), [["a", "c", "d"], ["d", "e", "f"]]);
+  assert.deepEqual(patterns[1].segments[0].stops, ["d", "e"]);
+});
+
+test("invalid stops, missing lines and disconnected services are rejected", () => {
+  for (const segments of [[{ ...rapid, stops: ["a", "c", "b", "d"] }], [{ ...rapid, line: "missing" }], [rapid, { ...local, from: "e" }]]) {
+    assert.throws(() => resolveServices(lines, [{ id: "invalid", example: true, segments }]));
+  }
+});

@@ -1,0 +1,164 @@
+{
+  "EA": {
+    "color": "#0072f9"
+  },
+  "EB": {
+    "color": "#329485",
+    "name": {
+      "zh-Hans": "博民线",
+      "zh-Hant": "博民線",
+      "en": "Bonming Line",
+      "jp": "博民線"
+    }
+  },
+  "EC": {
+    "color": "#52479b"
+  },
+  "ED": {
+    "color": "#52b000",
+    "name": {
+      "zh-Hans": "南横线",
+      "zh-Hant": "南橫線",
+      "en": "Nanheng Line",
+      "jp": "南横線"
+    }
+  },
+  "MK": {
+    "color": "#ba9887",
+    "name": {
+      "zh-Hans": "心夏线",
+      "zh-Hant": "心夏線",
+      "en": "Kokona Line",
+      "jp": "心夏線"
+    }
+  },
+  "MS": {
+    "color": "#99c5d6",
+    "name": {
+      "zh-Hans": "雪菲缓行线",
+      "zh-Hant": "雪菲緩行線",
+      "en": "Sheffy Local Line",
+      "jp": "雪菲緩行線"
+    }
+  },
+  "MH": {
+    "color": "#39c8bb"
+  },
+  "ME": {
+    "color": "#1b92cd",
+    "name": {
+      "zh-Hans": "远郊线",
+      "zh-Hant": "遠郊線",
+      "en": "Exurban Line",
+      "jp": "遠郊線"
+    }
+  },
+  "IO": {
+    "color": "#007b61"
+  },
+  "IW": {
+    "color": "#ffb00a",
+    "name": {
+      "zh-Hans": "西部环线",
+      "zh-Hant": "西部環線",
+      "en": "Western Loop",
+      "jp": "西部環状線"
+    }
+  },
+  "XA": {
+    "color": "#003e87",
+    "shape": "circle",
+    "text": "A",
+    "name": {
+      "zh-Hans": "彗星快线 A 线",
+      "zh-Hant": "彗星快線 A 線",
+      "en": "CLE-A Line",
+      "jp": "彗星快線 A"
+    }
+  },
+  "XB": {
+    "color": "#d87f33",
+    "shape": "circle",
+    "text": "B",
+    "name": {
+      "zh-Hans": "彗星快线 B 线",
+      "zh-Hant": "彗星快線 B 線",
+      "en": "CLE-B Line",
+      "jp": "彗星快線 B"
+    }
+  },
+  "XC": {
+    "color": "#ff0000",
+    "shape": "circle",
+    "text": "C"
+  },
+  "XD": {
+    "color": "#0047ba",
+    "shape": "circle",
+    "text": "D"
+  },
+  "SK": {
+    "color": "#b02446",
+    "name": {
+      "zh-Hans": "新港线",
+      "zh-Hant": "新港線",
+      "en": "San Kong Line",
+      "jp": "新港線"
+    }
+  },
+  "SH": {
+    "color": "#7d499d"
+  },
+  "HK": {
+    "color": "#c7e6de"
+  },
+  "HA": {
+    "color": "#fbfbc0"
+  },
+  "AO": {
+    "color": "#de514e",
+    "name": {
+      "zh-Hans": "奥空线",
+      "zh-Hant": "奧空線",
+      "en": "Okusora Line",
+      "jp": "奥空線"
+    }
+  },
+  "S1": {
+    "color": "#a20000"
+  },
+  "BRT": {
+    "color": "#e3d226",
+    "text": "Br",
+    "name": {
+      "zh-Hans": "快速公交",
+      "zh-Hant": "快速公車",
+      "en": "Bus Rapid Transit",
+      "jp": "BRT"
+    }
+  },
+  "LR": {
+    "color": "#4c3644",
+    "name": {
+      "zh-Hans": "轻便铁路",
+      "zh-Hant": "輕便鐵路",
+      "en": "Light Rail",
+      "jp": "軽便鉄道"
+    }
+  },
+  "SC": {
+    "color": "#ff52a8"
+  },
+  "PM": {
+    "color": "#f2dcc0"
+  },
+  "UK": {
+    "color": "#c7e6de",
+    "name": {
+      "zh-Hans": "栀子线",
+      "zh-Hant": "梔子線",
+      "en": "Kuchinashi Line",
+      "jp": "梔子線"
+    }
+  }
+}

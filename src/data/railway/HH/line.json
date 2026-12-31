@@ -1,0 +1,44 @@
+{
+  "id": "HH",
+  "exampleNumbers": false,
+  "deferredStations": [],
+  "deferredSections": [
+    {
+      "from": "izuminohara",
+      "to": "abydos"
+    },
+    {
+      "from": "jiuci",
+      "to": "akitsu"
+    }
+  ],
+  "stories": {
+    "zh-Hans": {
+      "title": "星野本线",
+      "description": "从阿拜多斯到九茨，对照普通与快速列车停站，查找沿途换乘。"
+    },
+    "zh-Hant": {
+      "title": "星野本線",
+      "description": "從阿拜多斯到九茨，對照普通與快速列車停站，查找沿途轉乘。"
+    },
+    "en": {
+      "title": "Hoshino Main Line",
+      "description": "Compare local and rapid stops and connections between Abydos and Jiuci."
+    },
+    "jp": {
+      "title": "星野本線",
+      "description": "アビドスから九茨までの普通・快速の停車駅と乗換案内。"
+    }
+  },
+  "color": "#ffb9d6",
+  "coverStation": "jiuci",
+  "gallery": [
+    "nephthys",
+    "ono",
+    "jiuci"
+  ],
+  "routeCard": "/media/railway/hh.png",
+  "href": "/railway/hh",
+  "report": "/news/20251130-mcnews",
+  "original": null
+}

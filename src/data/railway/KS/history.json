@@ -1,0 +1,47 @@
+[
+  {
+    "date": "2024-02-05",
+    "text": {
+      "zh-Hans": "绿桥至南岛中央全线开通。",
+      "zh-Hant": "綠橋至南島中央全線開通。",
+      "en": "The line opened from Green Bridge to South Island Central.",
+      "jp": "グリーンブリッジ〜南島中央間が全線開通。"
+    }
+  },
+  {
+    "date": "2024-02-19",
+    "text": {
+      "zh-Hans": "全线完成拓宽，逍遥港支线独立运营。",
+      "zh-Hant": "全線完成拓寬，逍遙港支線獨立營運。",
+      "en": "Line widening finished and the Xiaoyao Port branch began independent operation.",
+      "jp": "全線の拡幅が完了し、逍遥港支線が独立運行を開始。"
+    }
+  },
+  {
+    "date": "2025-11-13",
+    "text": {
+      "zh-Hans": "接管日出平原环线东半环，针叶树岛段恢复地面运行。",
+      "zh-Hant": "接管日出平原環線東半環，針葉樹島段恢復地面運行。",
+      "en": "The line took over the eastern Sunrise Plains Loop and returned to ground level on the Conifer Islands.",
+      "jp": "日出平原環状線の東半分を引き継ぎ、針葉樹島区間が再び地上へ。"
+    }
+  },
+  {
+    "date": "2025-11-30",
+    "text": {
+      "zh-Hans": "霜星·海兰德米花分校站建成。",
+      "zh-Hant": "霜星·海蘭德米花分校站建成。",
+      "en": "Froststar · Highland Beika Campus station was completed.",
+      "jp": "霜星・ハイランダー米花分校駅が完成。"
+    }
+  },
+  {
+    "date": "2025-12-21",
+    "text": {
+      "zh-Hans": "橡子岛站完成改建，原有天桥融入新站房。",
+      "zh-Hant": "橡子島站完成改建，原有天橋融入新站房。",
+      "en": "Acorn Island station was rebuilt around the original footbridge.",
+      "jp": "橡子島駅の改修が完了。旧跨線橋を新駅舎に保存。"
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "HM",
+  "color": "#efb82e",
+  "href": "/news/Line-HM",
+  "stories": {
+    "zh-Hans": {
+      "title": "海兰德本线",
+      "description": "最初的列车只在 KR 总部和青森之间往返。沿着旧站台，回看这条线向南延伸的过程。"
+    },
+    "zh-Hant": {
+      "title": "海蘭德本線",
+      "description": "最初的列車只在 KR 總部和青森之間往返。沿著舊月台，回顧這條路線向南延伸的過程。"
+    },
+    "en": {
+      "title": "Highlander Main Line",
+      "description": "Trains once ran only between KR Headquarters and Aomori. Visit the original platforms and follow the line south."
+    },
+    "jp": {
+      "title": "ハイランダー本線",
+      "description": "開業時の運行区間は KR 本部から青森まで。かつてのホームを巡りながら、南へ延びていった路線の歩みをたどります。"
+    }
+  }
+}

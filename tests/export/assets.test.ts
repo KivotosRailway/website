@@ -3,6 +3,8 @@ import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
+import { servicesFor, southeastern } from "../../src/data/railway";
+import { guides } from "../../src/data/guides";
 import { localeLanguageTags, locales, withLocale } from "../../src/lib/i18n";
 
 async function files(directory: string): Promise<string[]> {
@@ -68,12 +70,30 @@ test("the exported guides contain local maps, photos and working links in each l
       assert.equal(media.length, page === "city" ? 4 : page === "railway" ? 1 : 0);
       for (const href of media) await access(path.join("out", href));
       if (page === "railway") {
-        for (const code of ["KS", "HM", "UW"]) assert.ok(links.includes(withLocale(`/news/Line-${code}`, locale)));
+        assert.ok(links.includes(withLocale("/railway/hh", locale)));
+        const hoshino = await readFile(path.join("out", locale, "railway/hh/index.html"), "utf8");
+        assert.equal(hoshino.match(/data-station="HH/g)?.length, 21);
+        assert.ok(hoshino.includes('href="/media/railway/hh.png"'));
+        for (const code of ["HH24", "XA", "MS", "SK"]) {
+          assert.ok(hoshino.includes('data-code="' + code + '"'), code);
+        }
+        await access("out/media/railway/hh.png");
+        assert.ok(links.includes(withLocale("/railway/ks", locale)));
+        const line = await readFile(path.join("out", locale, "railway/ks/index.html"), "utf8");
+        const sections = (html: string) => [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(match => match[1]);
+        assert.deepEqual(sections(hoshino), sections(line));
+        assert.equal(hoshino.match(/type="radio"/g)?.length, 31);
+        assert.equal(line.match(/data-service="/g)?.length ?? 0, servicesFor("KS").length);
+        assert.equal(line.match(/type="radio"/g)?.length, southeastern.stations.length);
+        assert.ok(line.includes(`href="${withLocale("/news/Line-KS", locale)}"`));
+        for (const code of ["HM", "UW"]) assert.ok(links.includes(withLocale(`/news/Line-${code}`, locale)));
       } else if (page === "city") {
-        assert.ok(links.includes(withLocale("/news/mc-intro", locale)));
+        assert.ok(links.includes(withLocale("/join-us", locale)));
+        assert.ok(content.includes(guides[locale].joinServer));
       }
       if (page === "join-us") {
         assert.ok(!links.includes(withLocale("/news/mc-intro", locale)));
+        assert.ok(!links.some((href) => href.startsWith("mailto:")));
         assert.ok(content.includes("781202356"));
         assert.equal(links.filter((href) => href.includes("/policy/")).length, 4);
       }

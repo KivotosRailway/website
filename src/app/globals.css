@@ -87,10 +87,8 @@ time { color: var(--muted); font-size: 14px; font-weight: 400; font-variant-nume
 .railway-map img { display: block; width: 100%; height: auto; aspect-ratio: 1.6; object-fit: contain; background: white; border: 12px solid var(--panel); margin-top: 20px; }
 .railway-line { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; border-top: 1px solid var(--rule); padding-block: 24px; }
 .railway-line h3 span { float: right; color: var(--brand); }
-.line-symbol { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border: 3px solid var(--line-color); border-radius: 50%; font-weight: 700; }
-.line-KS { --line-color: #268052; }
-.line-HM { --line-color: #efb82e; }
-.line-UW { --line-color: #848594; }
+.railway-line > svg { grid-row: span 2; }
+
 .city-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .city-gallery a { display: block; position: relative; overflow: hidden; background: var(--panel); }
 .city-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }

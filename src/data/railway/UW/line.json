@@ -1,0 +1,23 @@
+{
+  "id": "UW",
+  "color": "#848594",
+  "href": "/news/Line-UW",
+  "stories": {
+    "zh-Hans": {
+      "title": "地道西线",
+      "description": "为了往返两座小屋，玩家修出了服务器的第一条铁路。后来，它并入了雪菲缓行线。"
+    },
+    "zh-Hant": {
+      "title": "地道西線",
+      "description": "為了往返兩間小屋，玩家建成了伺服器的第一條鐵路。後來，它併入了雪菲緩行線。"
+    },
+    "en": {
+      "title": "Western Underpass Line",
+      "description": "A player wanted a faster way to travel between two homes. Follow the server’s first railway from its earliest tracks to the merger in 2024."
+    },
+    "jp": {
+      "title": "地道西線",
+      "description": "二つの家を行き来するために敷いた線路が、サーバー初の鉄道に。開業から2024年の路線統合までを振り返ります。"
+    }
+  }
+}

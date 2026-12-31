@@ -39,7 +39,6 @@ export default async function JoinUsPage({ params }: { params: Promise<{ locale:
       <section aria-labelledby="join-policies">
         <div className="guide-heading">
           <h2 id="join-policies">{join.policies}</h2>
-          <a className="guide-link" href="mailto:connect@kivotos.cc">connect@kivotos.cc <span aria-hidden="true">↗</span></a>
         </div>
         <div className="join-policies">
           {policySlugs.map((slug, index) => (
