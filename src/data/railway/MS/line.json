@@ -1,0 +1,66 @@
+{
+  "id": "MS",
+  "title": {
+    "zh-Hans": "雪菲缓行线",
+    "zh-Hant": "雪菲缓行線",
+    "en": "Sheffy Local Line",
+    "jp": "雪菲緩行線"
+  },
+  "operator": {
+    "zh-Hans": "真纪电铁",
+    "zh-Hant": "真紀電鐵",
+    "en": "Maki Electric Railway",
+    "jp": "Maki Electric Railway"
+  },
+  "paths": [
+    [
+      "bauhinia-hill",
+      "honma-himawari",
+      "late-pujiang",
+      "shalingzi",
+      "verviers",
+      "bastogne",
+      "sasagi-uehara",
+      "montjoie-west",
+      "kr-headquarter",
+      "green-bridge",
+      "binjiang",
+      "xinghui",
+      "shenjia-lake",
+      "mountain-view-residence",
+      "mengzhou",
+      "east-hills",
+      "sandybay",
+      "turtle-beach",
+      "lemonia"
+    ],
+    [
+      "late-pujiang",
+      "kiseki",
+      "nieuwport-south"
+    ],
+    [
+      "green-bridge",
+      "nanan-center",
+      "frecesterhaven-south",
+      "sunset-heights",
+      "aurorajarvi",
+      "etelainmeri-harbour",
+      "etelainensaari-coast",
+      "south-island-central"
+    ]
+  ],
+  "deferredStations": [
+    "bauhinia-hill",
+    "honma-himawari",
+    "kiseki",
+    "nieuwport-south",
+    "nanan-center",
+    "frecesterhaven-south",
+    "sunset-heights",
+    "aurorajarvi",
+    "etelainmeri-harbour",
+    "etelainensaari-coast",
+    "south-island-central"
+  ]
+}

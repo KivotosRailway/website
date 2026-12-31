@@ -31,9 +31,9 @@ export const guides: Record<Locale, Guides> = {
   "zh-Hans": {
     railway: {
       title: "轨道交通线路图",
-      description: "沿着线路图，从绿桥出发，经过星光镇，一路找到南岛中央。这张图记录了 2025 年 4 月 28 日的线网，之后的变化可在铁道月报中查看。",
+      description: "KR 服务器主世界线路图。选择线路查看站号、沿途车站和换乘信息，灰色标识表示暂缓开通。",
       openMap: "查看高清线路图",
-      stories: "线路故事",
+      stories: "线路一览",
     },
     city: {
       title: "走出车站，看看沿途风景",
@@ -59,9 +59,9 @@ export const guides: Record<Locale, Guides> = {
   "zh-Hant": {
     railway: {
       title: "軌道交通路線圖",
-      description: "沿著路線圖，從綠橋出發，經過星光鎮，一路找到南島中央。這張圖記錄了 2025 年 4 月 28 日的路網，後續變化可在鐵道月報中查看。",
+      description: "KR 伺服器主世界路線圖。選擇路線查看站號、沿途車站和轉乘資訊，灰色標記表示暫緩開通。",
       openMap: "查看高畫質路線圖",
-      stories: "路線故事",
+      stories: "路線一覽",
     },
     city: {
       title: "走出車站，看看沿途風景",
@@ -87,9 +87,9 @@ export const guides: Record<Locale, Guides> = {
   en: {
     railway: {
       title: "Rail network map",
-      description: "Trace the route from Green Bridge through Starlight Town to South Island Central. This map shows the network on April 28, 2025. Our monthly rail reports cover later changes.",
+      description: "Explore the KR Overworld network. Select a line for station numbers and transfers. Grey marks stations and sections not yet open.",
       openMap: "Open full-size map",
-      stories: "Stories from the lines",
+      stories: "Railway lines",
     },
     city: {
       title: "Beyond the station",
@@ -115,9 +115,9 @@ export const guides: Record<Locale, Guides> = {
   jp: {
     railway: {
       title: "鉄道路線図",
-      description: "グリーンブリッジから星光町を経て南島中央まで、路線図をたどってみましょう。2025年4月28日時点の路線図です。その後の変更は鉄道月報でご覧いただけます。",
+      description: "KR サーバーのメインワールド路線図です。路線を選ぶと駅番号や乗換案内を確認できます。グレーは未開業の駅・区間です。",
       openMap: "路線図を原寸で見る",
-      stories: "路線の歩み",
+      stories: "路線一覧",
     },
     city: {
       title: "駅を出て、沿線の街へ",

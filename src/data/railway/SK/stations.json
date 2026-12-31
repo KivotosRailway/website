@@ -1,0 +1,82 @@
+[
+  {
+    "id": "wadahara",
+    "number": "SK01"
+  },
+  {
+    "id": "isayama",
+    "number": "SK02"
+  },
+  {
+    "id": "waterforest",
+    "number": "SK03"
+  },
+  {
+    "id": "friendship-port",
+    "number": "SK04"
+  },
+  {
+    "id": "qingya",
+    "number": "SK05"
+  },
+  {
+    "id": "suiyun",
+    "number": "SK06"
+  },
+  {
+    "id": "nikaidou",
+    "number": "SK07"
+  },
+  {
+    "id": "witch-spring",
+    "number": "SK08"
+  },
+  {
+    "id": "haibara",
+    "number": "SK09"
+  },
+  {
+    "id": "xinghui",
+    "number": "SK10"
+  },
+  {
+    "id": "kr-headquarter",
+    "number": "SK11"
+  },
+  {
+    "id": "montjoie-west",
+    "number": "SK12"
+  },
+  {
+    "id": "san-kong",
+    "number": "SK13"
+  },
+  {
+    "id": "shui-bin-wai",
+    "number": "SK14"
+  },
+  {
+    "id": "baipu-north",
+    "number": "SK15"
+  },
+  {
+    "id": "bauhinia-hill",
+    "number": "SK16"
+  },
+  {
+    "id": "honma-himawari",
+    "number": "SK17"
+  },
+  {
+    "id": "egack",
+    "number": "SK18"
+  },
+  {
+    "id": "mizuki",
+    "number": "SK19"
+  },
+  {
+    "id": "texel",
+    "number": "SK20"
+  }
+]

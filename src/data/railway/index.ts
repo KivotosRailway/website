@@ -1,4 +1,7 @@
-import type { Locale } from "@/lib/i18n";
+import { locales, type Locale } from "@/lib/i18n";
+import { network } from "./network";
+import symbols from "./shared/symbols.json";
+import mapStations from "./shared/map-stations.json";
 import ks from "./KS/line.json";
 import ksStops from "./KS/stations.json";
 import ksServices from "./KS/services.json";
@@ -15,7 +18,7 @@ type Translation = Record<Locale, string>;
 type Station = { id: string; name: Translation; text?: Translation; photo?: string };
 type Stop = { id: string; number?: string; transfers?: { line: string; via?: Translation }[]; access?: Translation } & Partial<Station>;
 
-const stations: Station[] = [...shared];
+const stations: Station[] = [...shared, ...mapStations];
 
 type LineConfig = {
   id: string;
@@ -25,11 +28,12 @@ type LineConfig = {
   exampleNumbers: boolean;
   deferredStations: string[];
   deferredSections: { from: string; to: string }[];
-  coverStation: string;
+  coverStation?: string;
+  paths?: string[][];
   gallery: string[];
   routeCard: string;
   original: string | null;
-  report: string;
+  report: string | null;
   asOf?: string;
   lengthKm?: number;
   vehicle?: string;
@@ -42,15 +46,48 @@ function assemble(config: LineConfig, stops: Stop[], history: { date: string; te
   for (const { id, number, name, text, photo } of stops) {
     if (number !== undefined) stationNumbers[id] = number;
     if (name) stations.push({ id, name, text, photo });
-    else if (!shared.some(item => item.id === id) || text || photo) throw new Error("Invalid shared station: " + id);
+    else if (!stations.some(item => item.id === id) || text || photo) throw new Error("Invalid shared station: " + id);
   }
   return { ...config, stations: stops.map(stop => stop.id), stationNumbers, stationInfo, history };
 }
 
 export const southeastern = assemble(ks, ksStops, ksHistory);
 export const hoshino = assemble(hh, hhStops, hhHistory);
-export const lines = [southeastern, hoshino];
-export const railwayDirectory = [ks, hh, hm, uw];
+type NetworkConfig = {
+  id: string;
+  title: Translation;
+  operator: Translation;
+  paths?: string[][];
+  stops: Stop[];
+  deferredStations?: string[];
+  deferredSections?: LineConfig["deferredSections"];
+};
+
+export const networkMap = "/media/railway/network.png";
+export const networkLines = network.map(({ id, title, operator, stops, paths, deferredStations, deferredSections }: NetworkConfig) => {
+  const colors: Record<string, { color: string }> = symbols;
+  const stories = Object.fromEntries(locales.map(locale => [locale, {
+    title: title[locale], description: operator[locale],
+  }])) as LineConfig["stories"];
+  return assemble({
+    id, stories, paths, href: "/railway/" + id.toLowerCase(), color: colors[id].color,
+    deferredStations: deferredStations ?? [], deferredSections: deferredSections ?? [],
+    gallery: [], original: null, report: null, exampleNumbers: false, routeCard: networkMap,
+  }, stops, []);
+});
+export const lines = [southeastern, hoshino, ...networkLines];
+export const railwayDirectory = [...lines, hm, uw];
+
+export function linePaths(line: typeof lines[number]) {
+  return line.paths ?? [line.stations];
+}
+
+export function neighbours(line: typeof lines[number], id: string, offset: number) {
+  return [...new Set(linePaths(line).flatMap(path => path.flatMap((station, index) => {
+    const other = path[index + offset];
+    return station === id && other ? [other] : [];
+  })))];
+}
 const services = [...ksServices, ...hhServices];
 
 function byId<Item extends { id: string }>(items: Item[], kind: string) {
@@ -145,7 +182,9 @@ for (const line of lines) {
   if (line.stations.length < 2 || new Set(line.stations).size !== line.stations.length) throw new Error(`Invalid stations: ${line.id}`);
   line.stations.forEach(getStation);
   validateNumbers(line);
-  for (const id of [line.coverStation, ...line.gallery]) {
+  const covered = new Set(linePaths(line).flat());
+  if (covered.size !== line.stations.length || line.stations.some(id => !covered.has(id))) throw new Error("Invalid paths: " + line.id);
+  for (const id of line.coverStation ? [line.coverStation, ...line.gallery] : line.gallery) {
     if (!line.stations.includes(id) || !getStation(id).photo) throw new Error(`Invalid photo: ${line.id}/${id}`);
   }
 }

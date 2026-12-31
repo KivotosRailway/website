@@ -1,0 +1,34 @@
+{
+  "id": "MK",
+  "title": {
+    "zh-Hans": "心夏线",
+    "zh-Hant": "心夏線",
+    "en": "Kokona Line",
+    "jp": "心夏線"
+  },
+  "operator": {
+    "zh-Hans": "真纪电铁",
+    "zh-Hant": "真紀電鐵",
+    "en": "Maki Electric Railway",
+    "jp": "Maki Electric Railway"
+  },
+  "paths": [
+    [
+      "starland",
+      "kokona",
+      "maki-industrial-park",
+      "green-bridge",
+      "nanan-center",
+      "jade-city",
+      "takamatsu-seaside",
+      "mulmanrk-town"
+    ],
+    [
+      "takamatsu-seaside",
+      "sirahn-town"
+    ]
+  ],
+  "deferredStations": [
+    "sirahn-town"
+  ]
+}

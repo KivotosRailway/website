@@ -1,0 +1,929 @@
+[
+  {
+    "id": "miui-island",
+    "name": {
+      "zh-Hans": "米柚岛",
+      "zh-Hant": "米柚島",
+      "en": "MIUI Island",
+      "jp": "米柚島"
+    }
+  },
+  {
+    "id": "late-pujiang",
+    "name": {
+      "zh-Hans": "浦江末",
+      "zh-Hant": "浦江末",
+      "en": "Late Pujiang",
+      "jp": "浦江末"
+    }
+  },
+  {
+    "id": "kr-headquarter",
+    "name": {
+      "zh-Hans": "KR总部",
+      "zh-Hant": "KR總部",
+      "en": "KR Headquarter",
+      "jp": "KR本部"
+    }
+  },
+  {
+    "id": "east-hills",
+    "name": {
+      "zh-Hans": "东山",
+      "zh-Hant": "東山",
+      "en": "East Hills",
+      "jp": "東山"
+    }
+  },
+  {
+    "id": "witch-spring",
+    "name": {
+      "zh-Hans": "魔女之泉",
+      "zh-Hant": "魔女之泉",
+      "en": "Witch Spring",
+      "jp": "魔女の泉"
+    }
+  },
+  {
+    "id": "comet-stuc",
+    "name": {
+      "zh-Hans": "彗星峰",
+      "zh-Hant": "彗星峰",
+      "en": "Comet Stùc",
+      "jp": "彗星峰"
+    }
+  },
+  {
+    "id": "montjoie-west",
+    "name": {
+      "zh-Hans": "西蒙绍",
+      "zh-Hant": "西蒙紹",
+      "en": "Montjoie West",
+      "jp": "西モンジョワ"
+    }
+  },
+  {
+    "id": "bastogne",
+    "name": {
+      "zh-Hans": "巴斯托涅",
+      "zh-Hant": "巴斯托涅",
+      "en": "Bastogne",
+      "jp": "バストーニュ"
+    }
+  },
+  {
+    "id": "hanako-urawa-rif",
+    "name": {
+      "zh-Hans": "浦和花子（里夫）",
+      "zh-Hant": "浦和花子（里夫）",
+      "en": "Hanako Urawa (Rif)",
+      "jp": "浦和ハナコ（リーフ）"
+    }
+  },
+  {
+    "id": "saren",
+    "name": {
+      "zh-Hans": "咲恋",
+      "zh-Hant": "咲戀",
+      "en": "Saren",
+      "jp": "咲恋"
+    }
+  },
+  {
+    "id": "qifitra-town",
+    "name": {
+      "zh-Hans": "祁伏特镇",
+      "zh-Hant": "祁伏特鎮",
+      "en": "Qifitra Town",
+      "jp": "キフィトラ町"
+    }
+  },
+  {
+    "id": "aix-la-chapelle-ave",
+    "name": {
+      "zh-Hans": "亚琛大道",
+      "zh-Hant": "亞琛大道",
+      "en": "Aix-la-Chapelle Ave.",
+      "jp": "アーヘン大通り"
+    }
+  },
+  {
+    "id": "kochi-valley",
+    "name": {
+      "zh-Hans": "东风谷",
+      "zh-Hant": "東風谷",
+      "en": "Kochi Valley",
+      "jp": "東風谷"
+    }
+  },
+  {
+    "id": "yukinoshita",
+    "name": {
+      "zh-Hans": "雪之下",
+      "zh-Hant": "雪之下",
+      "en": "Yukinoshita",
+      "jp": "雪ノ下"
+    }
+  },
+  {
+    "id": "starlight-hills",
+    "name": {
+      "zh-Hans": "星光山地",
+      "zh-Hant": "星光山地",
+      "en": "Starlight Hills",
+      "jp": "星光山地"
+    }
+  },
+  {
+    "id": "yodoura-village",
+    "name": {
+      "zh-Hans": "夜户浦村",
+      "zh-Hant": "夜戶浦村",
+      "en": "Yodoura Village",
+      "jp": "夜戸浦村"
+    }
+  },
+  {
+    "id": "wangdulou",
+    "name": {
+      "zh-Hans": "王都楼",
+      "zh-Hant": "王都樓",
+      "en": "Wangdulou",
+      "jp": "王都楼"
+    }
+  },
+  {
+    "id": "shiroitori-avenue",
+    "name": {
+      "zh-Hans": "白鸟大道",
+      "zh-Hant": "白鳥大道",
+      "en": "Shiroitori Avenue",
+      "jp": "白鳥大通り"
+    }
+  },
+  {
+    "id": "frutiger",
+    "name": {
+      "zh-Hans": "弗鲁蒂格",
+      "zh-Hant": "弗魯蒂格",
+      "en": "Frutiger",
+      "jp": "フルティガー"
+    }
+  },
+  {
+    "id": "business-district-w",
+    "name": {
+      "zh-Hans": "西业务区",
+      "zh-Hant": "西業務區",
+      "en": "Business District (W)",
+      "jp": "西業務区"
+    }
+  },
+  {
+    "id": "central-avenue",
+    "name": {
+      "zh-Hans": "中央大道",
+      "zh-Hant": "中央大道",
+      "en": "Central Avenue",
+      "jp": "中央大通り"
+    }
+  },
+  {
+    "id": "southern-district-government-office",
+    "name": {
+      "zh-Hans": "南区政厅",
+      "zh-Hant": "南區政廳",
+      "en": "Southern District Government Office",
+      "jp": "南区庁舎"
+    }
+  },
+  {
+    "id": "shiroitori-neighborhood-park",
+    "name": {
+      "zh-Hans": "白鸟邻里公园",
+      "zh-Hant": "白鳥鄰里公園",
+      "en": "Shiroitori Neighborhood Park",
+      "jp": "白鳥近隣公園"
+    }
+  },
+  {
+    "id": "steppe-canyon",
+    "name": {
+      "zh-Hans": "青原峡",
+      "zh-Hant": "青原峽",
+      "en": "Steppe Canyon",
+      "jp": "青原峡"
+    }
+  },
+  {
+    "id": "hokkaido",
+    "name": {
+      "zh-Hans": "北海道",
+      "zh-Hant": "北海道",
+      "en": "Hokkaido",
+      "jp": "北海道"
+    }
+  },
+  {
+    "id": "sprucehaven",
+    "name": {
+      "zh-Hans": "针林码头",
+      "zh-Hant": "針林碼頭",
+      "en": "Sprucehaven",
+      "jp": "針林埠頭"
+    }
+  },
+  {
+    "id": "d-u-central-railway-station",
+    "name": {
+      "zh-Hans": "D.U.中央车站",
+      "zh-Hant": "D.U.中央車站",
+      "en": "D.U.Central Railway Station",
+      "jp": "D.U.中央駅"
+    }
+  },
+  {
+    "id": "southern-district-2nd-public-high-school",
+    "name": {
+      "zh-Hans": "南区二高",
+      "zh-Hant": "南區二高",
+      "en": "Southern District 2nd Public High School",
+      "jp": "南区第二高校"
+    }
+  },
+  {
+    "id": "egack",
+    "name": {
+      "zh-Hans": "埃加克",
+      "zh-Hant": "埃加克",
+      "en": "Egack",
+      "jp": "エガック"
+    }
+  },
+  {
+    "id": "south-fishing-village",
+    "name": {
+      "zh-Hans": "南渔村",
+      "zh-Hant": "南漁村",
+      "en": "South Fishing Village",
+      "jp": "南漁村"
+    }
+  },
+  {
+    "id": "mystic-forest-mansion",
+    "name": {
+      "zh-Hans": "玄林府",
+      "zh-Hant": "玄林府",
+      "en": "Mystic Forest Mansion",
+      "jp": "玄林府"
+    }
+  },
+  {
+    "id": "planetfall",
+    "name": {
+      "zh-Hans": "星陨",
+      "zh-Hant": "星隕",
+      "en": "Planetfall",
+      "jp": "星隕"
+    }
+  },
+  {
+    "id": "qizhou-town",
+    "name": {
+      "zh-Hans": "沏州镇",
+      "zh-Hant": "沏州鎮",
+      "en": "Qizhou Town",
+      "jp": "沏州町"
+    }
+  },
+  {
+    "id": "changping",
+    "name": {
+      "zh-Hans": "长平",
+      "zh-Hant": "長平",
+      "en": "Changping",
+      "jp": "長平"
+    }
+  },
+  {
+    "id": "purank-bay",
+    "name": {
+      "zh-Hans": "普朗克湾",
+      "zh-Hant": "普朗克灣",
+      "en": "Purank Bay",
+      "jp": "プランク湾"
+    }
+  },
+  {
+    "id": "yavin",
+    "name": {
+      "zh-Hans": "崖门",
+      "zh-Hant": "崖門",
+      "en": "Yavin",
+      "jp": "崖門"
+    }
+  },
+  {
+    "id": "baipu-north",
+    "name": {
+      "zh-Hans": "白浦北",
+      "zh-Hant": "白浦北",
+      "en": "Baipu North",
+      "jp": "白浦北"
+    }
+  },
+  {
+    "id": "hong-bay",
+    "name": {
+      "zh-Hans": "洪湾",
+      "zh-Hant": "洪灣",
+      "en": "Hong Bay",
+      "jp": "洪湾"
+    }
+  },
+  {
+    "id": "sirahn-town",
+    "name": {
+      "zh-Hans": "西朗镇",
+      "zh-Hant": "西朗鎮",
+      "en": "Sirahn Town",
+      "jp": "西朗町"
+    }
+  },
+  {
+    "id": "mulmanrk-town",
+    "name": {
+      "zh-Hans": "莫拉曼尔克镇",
+      "zh-Hant": "莫拉曼爾克鎮",
+      "en": "Mulmanrk Town",
+      "jp": "モラマンルク町"
+    }
+  },
+  {
+    "id": "lakeyard-east",
+    "name": {
+      "zh-Hans": "湖上田园东",
+      "zh-Hant": "湖上田園東",
+      "en": "Lakeyard East",
+      "jp": "湖上田園東"
+    }
+  },
+  {
+    "id": "friendship-port",
+    "name": {
+      "zh-Hans": "友谊港",
+      "zh-Hant": "友誼港",
+      "en": "Friendship Port",
+      "jp": "友誼港"
+    }
+  },
+  {
+    "id": "waterforest",
+    "name": {
+      "zh-Hans": "水林",
+      "zh-Hant": "水林",
+      "en": "Waterforest",
+      "jp": "水林"
+    }
+  },
+  {
+    "id": "starland",
+    "name": {
+      "zh-Hans": "星洲",
+      "zh-Hant": "星洲",
+      "en": "Starland",
+      "jp": "星洲"
+    }
+  },
+  {
+    "id": "kokona",
+    "name": {
+      "zh-Hans": "心夏",
+      "zh-Hant": "心夏",
+      "en": "Kokona",
+      "jp": "心夏"
+    }
+  },
+  {
+    "id": "maki-industrial-park",
+    "name": {
+      "zh-Hans": "真纪园区",
+      "zh-Hant": "真紀園區",
+      "en": "Maki Industrial Park",
+      "jp": "真紀園区"
+    }
+  },
+  {
+    "id": "jade-city",
+    "name": {
+      "zh-Hans": "翡翠城",
+      "zh-Hant": "翡翠城",
+      "en": "Jade City",
+      "jp": "翡翠城"
+    }
+  },
+  {
+    "id": "takamatsu-seaside",
+    "name": {
+      "zh-Hans": "高松海岸",
+      "zh-Hant": "高松海岸",
+      "en": "Takamatsu Seaside",
+      "jp": "高松海岸"
+    }
+  },
+  {
+    "id": "bauhinia-hill",
+    "name": {
+      "zh-Hans": "紫荆山",
+      "zh-Hant": "紫荊山",
+      "en": "Bauhinia Hill",
+      "jp": "紫荊山"
+    }
+  },
+  {
+    "id": "honma-himawari",
+    "name": {
+      "zh-Hans": "本间向日葵",
+      "zh-Hant": "本間向日葵",
+      "en": "Honma-Himawari",
+      "jp": "本間ひまわり"
+    }
+  },
+  {
+    "id": "shalingzi",
+    "name": {
+      "zh-Hans": "沙岭子",
+      "zh-Hant": "沙嶺子",
+      "en": "Shalingzi",
+      "jp": "沙嶺子"
+    }
+  },
+  {
+    "id": "verviers",
+    "name": {
+      "zh-Hans": "韦尔维耶",
+      "zh-Hant": "韋爾維耶",
+      "en": "Verviers",
+      "jp": "ヴェルヴィエ"
+    }
+  },
+  {
+    "id": "sasagi-uehara",
+    "name": {
+      "zh-Hans": "笹木上原",
+      "zh-Hant": "笹木上原",
+      "en": "Sasagi-Uehara",
+      "jp": "笹木上原"
+    }
+  },
+  {
+    "id": "xinghui",
+    "name": {
+      "zh-Hans": "星绘",
+      "zh-Hant": "星繪",
+      "en": "Xinghui",
+      "jp": "星絵"
+    }
+  },
+  {
+    "id": "shenjia-lake",
+    "name": {
+      "zh-Hans": "申嘉湖",
+      "zh-Hant": "申嘉湖",
+      "en": "Shenjia Lake",
+      "jp": "申嘉湖"
+    }
+  },
+  {
+    "id": "mountain-view-residence",
+    "name": {
+      "zh-Hans": "山水华庭",
+      "zh-Hant": "山水華庭",
+      "en": "Mountain View Residence",
+      "jp": "山水華庭"
+    }
+  },
+  {
+    "id": "mengzhou",
+    "name": {
+      "zh-Hans": "梦洲",
+      "zh-Hant": "夢洲",
+      "en": "Mengzhou",
+      "jp": "夢洲"
+    }
+  },
+  {
+    "id": "sandybay",
+    "name": {
+      "zh-Hans": "沙洲",
+      "zh-Hant": "沙洲",
+      "en": "Sandybay",
+      "jp": "沙洲"
+    }
+  },
+  {
+    "id": "turtle-beach",
+    "name": {
+      "zh-Hans": "海龟滩",
+      "zh-Hant": "海龜灘",
+      "en": "Turtle Beach",
+      "jp": "海亀灘"
+    }
+  },
+  {
+    "id": "lemonia",
+    "name": {
+      "zh-Hans": "柠洲",
+      "zh-Hant": "檸洲",
+      "en": "Lemonia",
+      "jp": "檸洲"
+    }
+  },
+  {
+    "id": "nieuwport-south",
+    "name": {
+      "zh-Hans": "新门南",
+      "zh-Hant": "新門南",
+      "en": "Nieuwport South",
+      "jp": "新門南"
+    }
+  },
+  {
+    "id": "frecesterhaven-south",
+    "name": {
+      "zh-Hans": "逍遥港南",
+      "zh-Hant": "逍遙港南",
+      "en": "Frecesterhaven South",
+      "jp": "逍遥港南"
+    }
+  },
+  {
+    "id": "aurorajarvi",
+    "name": {
+      "zh-Hans": "极光湖",
+      "zh-Hant": "極光湖",
+      "en": "Aurorajärvi",
+      "jp": "オーロラ湖"
+    }
+  },
+  {
+    "id": "etelainmeri-harbour",
+    "name": {
+      "zh-Hans": "南海港",
+      "zh-Hant": "南海港",
+      "en": "Eteläinmeri Harbour",
+      "jp": "南海港"
+    }
+  },
+  {
+    "id": "etelainensaari-coast",
+    "name": {
+      "zh-Hans": "南岛海岸",
+      "zh-Hant": "南島海岸",
+      "en": "Eteläinensaari Coast",
+      "jp": "南島海岸"
+    }
+  },
+  {
+    "id": "way-ming",
+    "name": {
+      "zh-Hans": "卫民",
+      "zh-Hant": "衛民",
+      "en": "Way Ming",
+      "jp": "衛民"
+    }
+  },
+  {
+    "id": "crychic-portal",
+    "name": {
+      "zh-Hans": "叹息门",
+      "zh-Hant": "嘆息門",
+      "en": "Crychic Portal",
+      "jp": "ため息の門"
+    }
+  },
+  {
+    "id": "southeast-cape",
+    "name": {
+      "zh-Hans": "东南角",
+      "zh-Hant": "東南角",
+      "en": "Southeast Cape",
+      "jp": "東南角"
+    }
+  },
+  {
+    "id": "diamond-islands",
+    "name": {
+      "zh-Hans": "碎钻群岛",
+      "zh-Hant": "碎鑽群島",
+      "en": "Diamond Islands",
+      "jp": "碎鑽群島"
+    }
+  },
+  {
+    "id": "wadahara",
+    "name": {
+      "zh-Hans": "大海原",
+      "zh-Hant": "大海原",
+      "en": "Wadahara",
+      "jp": "大海原"
+    }
+  },
+  {
+    "id": "isayama",
+    "name": {
+      "zh-Hans": "谏山",
+      "zh-Hant": "諫山",
+      "en": "Isayama",
+      "jp": "諫山"
+    }
+  },
+  {
+    "id": "nikaidou",
+    "name": {
+      "zh-Hans": "二阶堂",
+      "zh-Hant": "二階堂",
+      "en": "Nikaidou",
+      "jp": "二階堂"
+    }
+  },
+  {
+    "id": "haibara",
+    "name": {
+      "zh-Hans": "灰原",
+      "zh-Hant": "灰原",
+      "en": "Haibara",
+      "jp": "灰原"
+    }
+  },
+  {
+    "id": "san-kong",
+    "name": {
+      "zh-Hans": "新港",
+      "zh-Hant": "新港",
+      "en": "San Kong",
+      "jp": "新港"
+    }
+  },
+  {
+    "id": "shui-bin-wai",
+    "name": {
+      "zh-Hans": "水边围",
+      "zh-Hant": "水邊圍",
+      "en": "Shui Bin Wai",
+      "jp": "水辺囲"
+    }
+  },
+  {
+    "id": "tadano",
+    "name": {
+      "zh-Hans": "多田野",
+      "zh-Hant": "多田野",
+      "en": "Tadano",
+      "jp": "多田野"
+    }
+  },
+  {
+    "id": "hokkaido-industrial-park",
+    "name": {
+      "zh-Hans": "北海道工业园",
+      "zh-Hant": "北海道工業園",
+      "en": "Hokkaido Industrial Park",
+      "jp": "北海道工業団地"
+    }
+  },
+  {
+    "id": "dream-bay",
+    "name": {
+      "zh-Hans": "梦海岸",
+      "zh-Hant": "夢海岸",
+      "en": "Dream Bay",
+      "jp": "夢海岸"
+    }
+  },
+  {
+    "id": "east-dream-bay",
+    "name": {
+      "zh-Hans": "东梦湾口",
+      "zh-Hant": "東夢灣口",
+      "en": "East Dream Bay",
+      "jp": "東夢湾口"
+    }
+  },
+  {
+    "id": "honji",
+    "name": {
+      "zh-Hans": "本慈",
+      "zh-Hant": "本慈",
+      "en": "Honji",
+      "jp": "本慈"
+    }
+  },
+  {
+    "id": "countermeasures-center",
+    "name": {
+      "zh-Hans": "对策中心",
+      "zh-Hant": "對策中心",
+      "en": "Countermeasures Center",
+      "jp": "対策センター"
+    }
+  },
+  {
+    "id": "yasuura",
+    "name": {
+      "zh-Hans": "安浦",
+      "zh-Hant": "安浦",
+      "en": "Yasuura",
+      "jp": "安浦"
+    }
+  },
+  {
+    "id": "chitose-coordinate-tower",
+    "name": {
+      "zh-Hans": "千岁坐标塔",
+      "zh-Hant": "千歲座標塔",
+      "en": "Chitose Coordinate Tower",
+      "jp": "千歳座標塔"
+    }
+  },
+  {
+    "id": "abydos-exhibition",
+    "name": {
+      "zh-Hans": "阿拜多斯会展",
+      "zh-Hant": "阿拜多斯會展",
+      "en": "Abydos Exhibition",
+      "jp": "アビドス展示場"
+    }
+  },
+  {
+    "id": "ayane",
+    "name": {
+      "zh-Hans": "绫音",
+      "zh-Hant": "綾音",
+      "en": "Ayane",
+      "jp": "アヤネ"
+    }
+  },
+  {
+    "id": "nonomi",
+    "name": {
+      "zh-Hans": "野乃美",
+      "zh-Hant": "野乃美",
+      "en": "Nonomi",
+      "jp": "ノノミ"
+    }
+  },
+  {
+    "id": "kusami",
+    "name": {
+      "zh-Hans": "草见",
+      "zh-Hant": "草見",
+      "en": "Kusami",
+      "jp": "草見"
+    }
+  },
+  {
+    "id": "umi",
+    "name": {
+      "zh-Hans": "海未",
+      "zh-Hant": "海未",
+      "en": "Umi",
+      "jp": "海未"
+    }
+  },
+  {
+    "id": "ha-lai",
+    "name": {
+      "zh-Hans": "下莱",
+      "zh-Hant": "下萊",
+      "en": "Ha Lai",
+      "jp": "下莱"
+    }
+  },
+  {
+    "id": "tsuda",
+    "name": {
+      "zh-Hans": "津田",
+      "zh-Hant": "津田",
+      "en": "Tsuda",
+      "jp": "津田"
+    }
+  },
+  {
+    "id": "paludisade-somnium",
+    "name": {
+      "zh-Hans": "梦雨泽",
+      "zh-Hant": "夢雨澤",
+      "en": "Paludisade Somnium",
+      "jp": "夢雨沢"
+    }
+  },
+  {
+    "id": "east-qizhou",
+    "name": {
+      "zh-Hans": "东沏州",
+      "zh-Hant": "東沏州",
+      "en": "East Qizhou",
+      "jp": "東沏州"
+    }
+  },
+  {
+    "id": "randon",
+    "name": {
+      "zh-Hans": "朗东",
+      "zh-Hant": "朗東",
+      "en": "Randon",
+      "jp": "朗東"
+    }
+  },
+  {
+    "id": "cuilin",
+    "name": {
+      "zh-Hans": "翠林",
+      "zh-Hant": "翠林",
+      "en": "Cuilin",
+      "jp": "翠林"
+    }
+  },
+  {
+    "id": "larkshead",
+    "name": {
+      "zh-Hans": "云雀台",
+      "zh-Hant": "雲雀臺",
+      "en": "Larkshead",
+      "jp": "雲雀台"
+    }
+  },
+  {
+    "id": "oakhurst",
+    "name": {
+      "zh-Hans": "橡林",
+      "zh-Hant": "橡林",
+      "en": "Oakhurst",
+      "jp": "橡林"
+    }
+  },
+  {
+    "id": "ameland",
+    "name": {
+      "zh-Hans": "阿默兰",
+      "zh-Hant": "阿默蘭",
+      "en": "Ameland",
+      "jp": "アーメラント"
+    }
+  },
+  {
+    "id": "vlieland",
+    "name": {
+      "zh-Hans": "弗利兰",
+      "zh-Hant": "弗利蘭",
+      "en": "Vlieland",
+      "jp": "フリーラント"
+    }
+  },
+  {
+    "id": "azure-port",
+    "name": {
+      "zh-Hans": "青港",
+      "zh-Hant": "青港",
+      "en": "Azure Port",
+      "jp": "青港"
+    }
+  },
+  {
+    "id": "helling-east",
+    "name": {
+      "zh-Hans": "海灵东",
+      "zh-Hant": "海靈東",
+      "en": "Helling East",
+      "jp": "ヘリング東"
+    }
+  },
+  {
+    "id": "helling-west",
+    "name": {
+      "zh-Hans": "海灵西",
+      "zh-Hant": "海靈西",
+      "en": "Helling West",
+      "jp": "ヘリング西"
+    }
+  },
+  {
+    "id": "wuste",
+    "name": {
+      "zh-Hans": "伍斯特",
+      "zh-Hant": "伍斯特",
+      "en": "Wuste",
+      "jp": "ウースター"
+    }
+  },
+  {
+    "id": "frecesterhaven-frecester-i-e",
+    "name": {
+      "zh-Hans": "逍遥港",
+      "zh-Hant": "逍遙港",
+      "en": "Frecesterhaven & Frecester I.E.",
+      "jp": "逍遥港"
+    }
+  }
+]

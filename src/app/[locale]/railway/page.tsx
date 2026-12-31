@@ -1,15 +1,12 @@
 import { Badge } from "./signage";
-import { railwayDirectory } from "@/data/railway";
+import { networkMap, railwayDirectory } from "@/data/railway";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SimpleTitlePage } from "@/components/pages/simple-title-page";
 import { guides } from "@/data/guides";
 import { getLocaleMessages, isLocale, withLocale } from "@/lib/i18n";
-import { imageMap } from "@/lib/image-map.generated";
 import { pageMetadata } from "@/lib/seo";
-
-const networkMap = imageMap["https://assets.kivotos.cc/image/2025/05/01/681397eba60b8.png"];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -32,7 +29,7 @@ export default async function RailwayPage({ params }: { params: Promise<{ locale
           <p>{railway.description}</p>
           <span className="guide-link">{railway.openMap} <span aria-hidden="true">↗</span></span>
         </div>
-        <Image src="/pages/railway-map-2025-04-28.webp" alt="" width={880} height={880} unoptimized />
+        <Image src="/pages/railway-map.webp" alt={railway.title} width={1500} height={1000} unoptimized />
       </a>
       <section aria-labelledby="railway-lines">
         <div className="guide-heading">
@@ -42,7 +39,7 @@ export default async function RailwayPage({ params }: { params: Promise<{ locale
         <div className="railway-lines">
           {railwayDirectory.map(({ id: code, href, stories }) => (
             <Link key={code} className="railway-line" href={withLocale(href, locale)} prefetch={false}>
-              <Badge code={code} />
+              <Badge code={code} size={40} />
               <h3>{stories[locale].title} <span aria-hidden="true">→</span></h3>
               <p>{stories[locale].description}</p>
             </Link>

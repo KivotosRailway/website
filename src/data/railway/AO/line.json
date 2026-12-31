@@ -1,0 +1,22 @@
+{
+  "id": "AO",
+  "title": {
+    "zh-Hans": "奥空线",
+    "zh-Hant": "奧空線",
+    "en": "Okusora Line",
+    "jp": "奥空線"
+  },
+  "operator": {
+    "zh-Hans": "星野铁道",
+    "zh-Hant": "星野鐵道",
+    "en": "Hoshino Railway",
+    "jp": "Hoshino Railway"
+  },
+  "deferredStations": [
+    "dream-bay",
+    "east-dream-bay",
+    "honji",
+    "countermeasures-center",
+    "yasuura"
+  ]
+}

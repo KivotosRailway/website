@@ -1,6 +1,6 @@
 {
   "id": "KS",
-  "exampleNumbers": true,
+  "exampleNumbers": false,
   "deferredStations": [],
   "deferredSections": [],
   "stories": {

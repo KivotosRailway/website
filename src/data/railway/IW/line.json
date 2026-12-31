@@ -1,0 +1,29 @@
+{
+  "id": "IW",
+  "title": {
+    "zh-Hans": "西部环线",
+    "zh-Hant": "西部環線",
+    "en": "Western Loop",
+    "jp": "西部環状線"
+  },
+  "operator": {
+    "zh-Hans": "牧茵铁路",
+    "zh-Hant": "牧茵鐵路",
+    "en": "Idyllic Railway",
+    "jp": "Idyllic Railway"
+  },
+  "paths": [
+    [
+      "ameland",
+      "aix-la-chapelle-ave",
+      "vlieland",
+      "texel",
+      "saren",
+      "azure-port",
+      "helling-east",
+      "helling-west",
+      "wuste",
+      "ameland"
+    ]
+  ]
+}

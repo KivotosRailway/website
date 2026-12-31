@@ -1,0 +1,18 @@
+{
+  "id": "SH",
+  "title": {
+    "zh-Hans": "新北线",
+    "zh-Hant": "新北線",
+    "en": "SK Hokkaido Line",
+    "jp": "新北線"
+  },
+  "operator": {
+    "zh-Hans": "新港地鐵",
+    "zh-Hant": "新港地鐵",
+    "en": "MTRSK",
+    "jp": "MTRSK"
+  },
+  "deferredStations": [
+    "hokkaido-industrial-park"
+  ]
+}

@@ -84,8 +84,11 @@ time { color: var(--muted); font-size: 14px; font-weight: 400; font-variant-nume
 
 .guide, .about-introduction, .members-sections { padding-block: 48px 72px; }
 .guide-heading { margin-bottom: 24px; }
-.railway-map img { display: block; width: 100%; height: auto; aspect-ratio: 1.6; object-fit: contain; background: white; border: 12px solid var(--panel); margin-top: 20px; }
-.railway-line { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; border-top: 1px solid var(--rule); padding-block: 24px; }
+.railway-page .guide { grid-template-columns: minmax(0, 1fr); }
+.railway-map { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: center; }
+.railway-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 0 28px; }
+.railway-map img { display: block; width: 100%; height: auto; aspect-ratio: 1.5; object-fit: contain; background: white; border: 8px solid var(--panel); margin-top: 20px; }
+.railway-line { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; border-top: 1px solid var(--rule); padding-block: 16px; overflow-wrap: anywhere; }
 .railway-line h3 span { float: right; color: var(--brand); }
 .railway-line > svg { grid-row: span 2; }
 
@@ -292,6 +295,7 @@ html[data-theme="dark"] .site-footer-icon img { filter: brightness(0) invert(1);
 }
 @media (max-width: 720px) {
   :root { --gutter: 18px; }
+  .railway-map { display: block; }
   .masthead, .title-page .masthead { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
   .masthead .masthead-copy { width: auto; margin: 0; padding: 28px var(--gutter); }
   .masthead-media, .home-hero .masthead-media { position: relative; inset: auto; order: 1; aspect-ratio: 2.4; clip-path: none; }

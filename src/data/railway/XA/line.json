@@ -1,0 +1,18 @@
+{
+  "id": "XA",
+  "title": {
+    "zh-Hans": "彗星快线A线",
+    "zh-Hant": "彗星快線A線",
+    "en": "CLE-A Line",
+    "jp": "彗星快線 A"
+  },
+  "operator": {
+    "zh-Hans": "彗星快线",
+    "zh-Hant": "彗星快線",
+    "en": "Comet Lake Express (CLE)",
+    "jp": "Comet Lake Express (CLE)"
+  },
+  "deferredStations": [
+    "witch-spring"
+  ]
+}

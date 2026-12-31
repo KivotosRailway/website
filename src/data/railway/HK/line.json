@@ -1,0 +1,28 @@
+{
+  "id": "HK",
+  "title": {
+    "zh-Hans": "栀子线",
+    "zh-Hant": "梔子線",
+    "en": "Kuchinashi Line",
+    "jp": "梔子線"
+  },
+  "operator": {
+    "zh-Hans": "星野铁道",
+    "zh-Hant": "星野鐵道",
+    "en": "Hoshino Railway",
+    "jp": "Hoshino Railway"
+  },
+  "deferredStations": [
+    "dream-bay",
+    "ayane",
+    "nonomi",
+    "kusami",
+    "abydos",
+    "chitose",
+    "umi",
+    "ha-lai",
+    "tsuda",
+    "sprucehaven",
+    "mulmanrk-town"
+  ]
+}

@@ -3,7 +3,7 @@ import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
-import { servicesFor, southeastern, stationIds, stationPath } from "../../src/data/railway";
+import { lines, networkMap, servicesFor, southeastern, stationIds, stationPath } from "../../src/data/railway";
 import { guides } from "../../src/data/guides";
 import { localeLanguageTags, locales, withLocale } from "../../src/lib/i18n";
 
@@ -67,10 +67,20 @@ test("the exported guides contain local maps, photos and working links in each l
       assert.ok(content && content.includes("<h2"), `${locale}/${page}`);
       const links = [...content.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]);
       const media = links.filter((href) => href.startsWith("/media/news/"));
-      assert.equal(media.length, page === "city" ? 4 : page === "railway" ? 1 : 0);
+      assert.equal(media.length, page === "city" ? 4 : 0);
       for (const href of media) await access(path.join("out", href));
       if (page === "railway") {
-        assert.ok(links.includes(withLocale("/railway/hh", locale)));
+        assert.ok(links.includes(networkMap));
+        await access(path.join("out", networkMap));
+        const stationLinks = new Set<string>();
+        for (const route of lines) {
+          assert.ok(links.includes(withLocale(route.href, locale)));
+          const html = await readFile(path.join("out", locale, route.href, "index.html"), "utf8");
+          for (const id of route.stations) {
+            assert.ok(html.includes(withLocale(stationPath(id), locale)), route.id + "/" + id);
+            stationLinks.add(id);
+          }
+        }
         const hoshino = await readFile(path.join("out", locale, "railway/hh/index.html"), "utf8");
         assert.equal(hoshino.match(/data-station="HH/g)?.length, 31);
         assert.ok(hoshino.includes('href="/media/railway/hh.png"'));
@@ -84,7 +94,7 @@ test("the exported guides contain local maps, photos and working links in each l
         assert.deepEqual(sections(hoshino), sections(line));
         assert.equal(hoshino.match(/data-service=/g)?.length, 2);
         for (const id of stationIds) {
-          assert.ok((hoshino + line).includes(withLocale(stationPath(id), locale)));
+          assert.ok(stationLinks.has(id));
           const station = await readFile(path.join("out", locale, stationPath(id), "index.html"), "utf8");
           assert.ok(station.includes('aria-current="page"'));
           if (id === "starlight-town") {

@@ -21,6 +21,7 @@ export function lineLabels(locale: Locale) {
     through: translate("直通", "直通", "Through to", "直通")[locale],
     local: translate("普通", "普通", "Local", "普通")[locale],
     rapid: translate("快速", "快速", "Rapid", "快速")[locale],
+    network: translate("查看全网线路图", "查看全網路線圖", "Network map", "全路線図")[locale],
     diagram: translate("线路图与车站", "路線圖與車站", "Route and stations", "路線図と駅")[locale],
     card: translate("查看线路信息卡", "查看路線資訊卡", "Route card (Chinese)", "路線情報カード（中国語）")[locale],
     history: translate("线路沿革", "路線沿革", "Line history", "路線の歩み")[locale],

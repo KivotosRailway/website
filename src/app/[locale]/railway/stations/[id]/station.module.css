@@ -17,7 +17,7 @@
 .bar a { font-size: 14px; color: var(--brand); }
 .track { display: grid; grid-template-columns: 1fr 32% 1fr; padding: 22px 0 8px; }
 .track a { font-size: 18px; font-weight: 600; min-height: 48px; }
-.track a:last-child { flex-direction: row-reverse; text-align: right; }
+.adjacent:last-child a { flex-direction: row-reverse; text-align: right; }
 .track b { font-size: 30px; color: var(--brand); }
 .track small { display: block; font-weight: 400; }
 .here { position: relative; justify-content: center; }
@@ -41,12 +41,15 @@
   .bar h2 { font-size: 17px; gap: 6px; }
   .bar a { margin-left: auto; font-size: 13px; }
   .track { grid-template-columns: minmax(0, 1fr) 26% minmax(0, 1fr); }
-  .track a, .track a:last-child { display: grid; grid-template-columns: 12px 1fr; font-size: 14px; gap: 5px; justify-items: center; text-align: center; }
-  .track a:last-child { grid-template-columns: 1fr 12px; }
+  .track a, .adjacent:last-child a { display: grid; grid-template-columns: 12px 1fr; font-size: 14px; gap: 5px; justify-items: center; text-align: center; }
+  .adjacent:last-child a { grid-template-columns: 1fr 12px; }
   .track b { grid-row: 1 / 3; }
-  .track a:last-child b { grid-column: 2; }
+  .adjacent:last-child a b { grid-column: 2; }
   .here svg { width: 42px; height: 42px; }
   .calls { padding-top: 12px; }
   .about { display: block; }
   .about a { display: block; margin-top: 12px; }
 }
+
+.adjacent { display: grid; gap: 10px; }
+.calls:empty { display: none; }

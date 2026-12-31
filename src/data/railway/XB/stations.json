@@ -1,0 +1,34 @@
+[
+  {
+    "id": "kochi-valley",
+    "number": "B01"
+  },
+  {
+    "id": "buyao",
+    "number": "B02"
+  },
+  {
+    "id": "yukinoshita",
+    "number": "B03"
+  },
+  {
+    "id": "bonin",
+    "number": "B04"
+  },
+  {
+    "id": "south-island-central",
+    "number": "B05"
+  },
+  {
+    "id": "suiyun",
+    "number": "B06"
+  },
+  {
+    "id": "starlight-hills",
+    "number": "B07"
+  },
+  {
+    "id": "yodoura-village",
+    "number": "B08"
+  }
+]

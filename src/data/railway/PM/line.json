@@ -1,0 +1,20 @@
+{
+  "id": "PM",
+  "title": {
+    "zh-Hans": "米雪线",
+    "zh-Hant": "米雪線",
+    "en": "Michele Line",
+    "jp": "米雪線"
+  },
+  "operator": {
+    "zh-Hans": "棱镜轨道交通",
+    "zh-Hant": "稜鏡軌道交通",
+    "en": "Prism Rail Transit",
+    "jp": "Prism Rail Transit"
+  },
+  "deferredStations": [
+    "starlight-town",
+    "aurorajarvi",
+    "takamatsu-seaside"
+  ]
+}

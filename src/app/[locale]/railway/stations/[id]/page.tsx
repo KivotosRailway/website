@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
-import { getStation, lines, openingStatus, servicesFor, stationIds, stationPath } from "@/data/railway";
+import { getStation, lines, neighbours, openingStatus, servicesFor, stationIds, stationPath } from "@/data/railway";
 import { lineLabels } from "@/data/railway/shared/labels";
 import { getLocaleMessages, isLocale, withLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -71,15 +71,15 @@ export default async function StationPage({ params }: Props) {
           .filter(segment => segment.line.id === line.id && segment.stops.includes(id))
           .map(segment => ({ type: segment.type, example: service.example })));
         const neighbour = (offset: number) => {
-          const station = line.stations[index + offset];
-          if (!station) return <span />;
-          return (
-            <Link href={withLocale(stationPath(station), locale)} data-closed={deferred.has(station) || undefined}>
+          const adjacent = neighbours(line, id, offset);
+          if (!adjacent.length) return <span />;
+          return <div className={styles.adjacent}>{adjacent.map(station => (
+            <Link key={station} href={withLocale(stationPath(station), locale)} data-closed={deferred.has(station) || undefined}>
               <b aria-hidden="true">{offset < 0 ? "‹" : "›"}</b>
               <StationBadge line={line} id={station} deferred={deferred.has(station)} size={38} />
               <span>{getStation(station).name[locale]}{deferred.has(station) && <small>{labels.deferred}</small>}</span>
             </Link>
-          );
+          ))}</div>;
         };
         return (
           <section key={line.id} className={styles.route} style={{ "--rail": line.color } as CSSProperties}>
@@ -90,9 +90,9 @@ export default async function StationPage({ params }: Props) {
             <div className={styles.track}>
               {neighbour(-1)}
               <div className={styles.here}>
-                <i data-blocked={blocked.has(index - 1) || undefined} hidden={!index} />
+                <i data-blocked={blocked.has(index - 1) || undefined} hidden={!neighbours(line, id, -1).length} />
                 <StationBadge line={line} id={id} deferred={closed} size={50} />
-                <i data-blocked={blocked.has(index) || undefined} hidden={index === line.stations.length - 1} />
+                <i data-blocked={blocked.has(index) || undefined} hidden={!neighbours(line, id, 1).length} />
               </div>
               {neighbour(1)}
             </div>

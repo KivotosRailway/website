@@ -69,11 +69,6 @@
       "en": "Abydos",
       "jp": "アビドス"
     },
-    "transfers": [
-      {
-        "line": "AO"
-      }
-    ],
     "access": {
       "zh-Hans": "前往阿拜多斯会展中心北区，请在阿拜多斯站下车。前往南区，请在此换乘奥空线。",
       "zh-Hant": "前往阿拜多斯會展中心北區，請在阿拜多斯站下車。前往南區，請在此轉乘奧空線。",
@@ -129,15 +124,7 @@
       "zh-Hant": "特賽爾",
       "en": "Texel",
       "jp": "テセル"
-    },
-    "transfers": [
-      {
-        "line": "SK"
-      },
-      {
-        "line": "IW"
-      }
-    ]
+    }
   },
   {
     "id": "mizuki",
@@ -147,12 +134,7 @@
       "zh-Hant": "水月",
       "en": "Mizuki",
       "jp": "水月"
-    },
-    "transfers": [
-      {
-        "line": "SK"
-      }
-    ]
+    }
   },
   {
     "id": "rokko-east",
@@ -165,15 +147,12 @@
     },
     "transfers": [
       {
-        "line": "XA"
-      },
-      {
         "line": "MS",
         "via": {
-          "zh-Hans": "浦江来站",
-          "zh-Hant": "浦江來站",
-          "en": "LatePujiang Station",
-          "jp": "浦江来駅"
+          "zh-Hans": "浦江末站",
+          "zh-Hant": "浦江末站",
+          "en": "Late Pujiang Station",
+          "jp": "浦江末駅"
         }
       },
       {
@@ -208,10 +187,7 @@
     },
     "transfers": [
       {
-        "line": "ME"
-      },
-      {
-        "line": "UK",
+        "line": "HK",
         "via": {
           "zh-Hans": "翠林站",
           "zh-Hant": "翠林站",
@@ -242,33 +218,17 @@
     },
     "transfers": [
       {
-        "line": "MK"
-      },
-      {
         "line": "BRT"
       }
     ]
   },
   {
     "id": "starlight-town",
-    "number": "HH29",
-    "transfers": [
-      {
-        "line": "LR"
-      }
-    ]
+    "number": "HH29"
   },
   {
     "id": "suiyun",
-    "number": "HH30",
-    "transfers": [
-      {
-        "line": "XB"
-      },
-      {
-        "line": "SK"
-      }
-    ]
+    "number": "HH30"
   },
   {
     "id": "memorial",
@@ -278,12 +238,7 @@
       "zh-Hant": "紀念",
       "en": "Memorial",
       "jp": "紀念"
-    },
-    "transfers": [
-      {
-        "line": "ED"
-      }
-    ]
+    }
   },
   {
     "id": "south-island-central",
@@ -297,15 +252,7 @@
       "zh-Hant": "博南",
       "en": "Bonin",
       "jp": "博南"
-    },
-    "transfers": [
-      {
-        "line": "XB"
-      },
-      {
-        "line": "EB"
-      }
-    ]
+    }
   },
   {
     "id": "kumura",
@@ -367,12 +314,7 @@
       "zh-Hant": "布搖草窩",
       "en": "Buyao Grassland",
       "jp": "布揺草窩"
-    },
-    "transfers": [
-      {
-        "line": "XB"
-      }
-    ]
+    }
   },
   {
     "id": "dongtong",

@@ -14,12 +14,7 @@
       "en": "The line starts west of Green Bridge, southeast of KR headquarters. Change here for the Xuefei Local Line.",
       "jp": "KR 本部の南東、グリーンブリッジ地区の西側が起点です。雪菲緩行線に乗り換えられます。"
     },
-    "photo": "/media/news/1494330dcb1c3239.webp",
-    "transfers": [
-      {
-        "line": "MS"
-      }
-    ]
+    "photo": "/media/news/1494330dcb1c3239.webp"
   },
   {
     "id": "binjiang",
@@ -44,12 +39,7 @@
   },
   {
     "id": "starlight-town",
-    "number": "KS03",
-    "transfers": [
-      {
-        "line": "LR"
-      }
-    ]
+    "number": "KS03"
   },
   {
     "id": "great-conifer",
@@ -120,15 +110,7 @@
   },
   {
     "id": "suiyun",
-    "number": "KS08",
-    "transfers": [
-      {
-        "line": "XB"
-      },
-      {
-        "line": "SK"
-      }
-    ]
+    "number": "KS08"
   },
   {
     "id": "qingya",
@@ -144,12 +126,7 @@
       "zh-Hant": "前往橡子島前的轉乘站，可在這裡轉乘新港線或冬青線。",
       "en": "Change for the Xingang or Dongqing line before continuing to Acorn Island.",
       "jp": "橡子島の手前にある乗換駅です。新港線と冬青線に接続します。"
-    },
-    "transfers": [
-      {
-        "line": "SK"
-      }
-    ]
+    }
   },
   {
     "id": "acorn-island",

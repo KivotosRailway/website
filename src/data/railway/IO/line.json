@@ -1,0 +1,21 @@
+{
+  "id": "IO",
+  "title": {
+    "zh-Hans": "南域线",
+    "zh-Hant": "南域線",
+    "en": "Southern Link",
+    "jp": "南域線"
+  },
+  "operator": {
+    "zh-Hans": "牧茵铁路",
+    "zh-Hant": "牧茵鐵路",
+    "en": "Idyllic Railway",
+    "jp": "Idyllic Railway"
+  },
+  "deferredSections": [
+    {
+      "from": "larkshead",
+      "to": "sogo"
+    }
+  ]
+}

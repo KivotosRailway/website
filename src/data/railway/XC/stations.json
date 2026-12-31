@@ -1,0 +1,50 @@
+[
+  {
+    "id": "wangdulou",
+    "number": "C01"
+  },
+  {
+    "id": "shiroitori-avenue",
+    "number": "C02"
+  },
+  {
+    "id": "frutiger",
+    "number": "C03"
+  },
+  {
+    "id": "business-district-w",
+    "number": "C04"
+  },
+  {
+    "id": "central-avenue",
+    "number": "C05"
+  },
+  {
+    "id": "southern-district-government-office",
+    "number": "C06"
+  },
+  {
+    "id": "shiroitori-neighborhood-park",
+    "number": "C07"
+  },
+  {
+    "id": "steppe-canyon",
+    "number": "C08"
+  },
+  {
+    "id": "hokkaido",
+    "number": "C09"
+  },
+  {
+    "id": "kr-headquarter",
+    "number": "C10"
+  },
+  {
+    "id": "nanan-center",
+    "number": "C11"
+  },
+  {
+    "id": "sprucehaven",
+    "number": "C12"
+  }
+]

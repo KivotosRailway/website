@@ -1,0 +1,15 @@
+{
+  "id": "SC",
+  "title": {
+    "zh-Hans": "星光线",
+    "zh-Hant": "星光線",
+    "en": "Starstreak Connector",
+    "jp": "星光線"
+  },
+  "operator": {
+    "zh-Hans": "其他",
+    "zh-Hant": "其他",
+    "en": "Other",
+    "jp": "その他"
+  }
+}

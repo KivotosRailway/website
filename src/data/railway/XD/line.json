@@ -1,0 +1,21 @@
+{
+  "id": "XD",
+  "title": {
+    "zh-Hans": "彗星快线D线",
+    "zh-Hant": "彗星快線D線",
+    "en": "CLE-D Line",
+    "jp": "彗星快速D線"
+  },
+  "operator": {
+    "zh-Hans": "彗星快线",
+    "zh-Hant": "彗星快線",
+    "en": "Comet Lake Express (CLE)",
+    "jp": "Comet Lake Express (CLE)"
+  },
+  "deferredSections": [
+    {
+      "from": "d-u-central-railway-station",
+      "to": "texel"
+    }
+  ]
+}
