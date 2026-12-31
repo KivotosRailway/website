@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "studio": "tsx tools/kr-studio/server.mts",
     "cache-images": "node scripts/cache-images.mjs",
     "railway:check": "tsx scripts/railway-check.mts",
     "predev": "tsx scripts/railway-previews.mts",

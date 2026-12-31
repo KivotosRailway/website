@@ -1,0 +1,46 @@
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.6 system-ui, sans-serif; color: #172d40; background: #f5f7fa; }
+header, .row { display: flex; align-items: center; gap: 12px; }
+header { height: 64px; background: #102d48; color: #fff; padding: 0 5%; gap: 28px; }
+strong { font-size: 20px; letter-spacing: -.6px; }
+header small { margin-left: auto; color: #92e2cd; }
+main { max-width: 1540px; margin: 38px auto; padding: 0 5%; }
+.row { justify-content: space-between; flex-wrap: wrap; }
+h1, h2 { margin: 0; font-size: 26px; }
+h2 { font-size: 18px; }
+p, small { color: #586d80; font-size: 13px; overflow-wrap: anywhere; }
+input, select, button { min-width: 0; padding: 10px 14px; font: inherit; border-radius: 7px; color: inherit; border: 1px solid #ccd6df; background: white; }
+button, summary { cursor: pointer; }
+button { border-color: transparent; color: white; background: #0061af; font-weight: 600; }
+button:disabled { opacity: .5; cursor: wait; }
+.secondary { background: #e6ecf3; color: #17496c; }
+button:hover { box-shadow: 0 0 0 2px #4594c9; }
+.filters { margin: 24px 0; }
+#search { flex: 1; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(248px,100%),1fr)); gap: 20px; }
+#grid button { padding: 0; text-align: left; background: white; color: inherit; overflow: hidden; border: 1px solid #dce4ea; }
+img { display: block; width: 100%; background: #e5ebef; object-fit: contain; }
+#grid img { aspect-ratio: 16/9; object-fit: cover; }
+#grid img.map { object-fit: contain; }
+#grid span, #grid small { display: block; margin: 12px 16px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#grid small { margin: 4px 16px 14px; font-weight: 400; }
+dialog { width: min(100%,480px); max-width: 100%; margin: 0 0 0 auto; padding: 24px; height: 100dvh; max-height: none; border: none; color: inherit; }
+dialog::backdrop { background: #0e233a66; }
+#preview { max-height: 32vh; margin-top: 20px; }
+form { display: grid; gap: 14px; margin: 20px 0; }
+label { display: grid; gap: 4px; font-size: 14px; }
+#alt label { margin-top: 10px; }
+#refs { white-space: pre-line; }
+output { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #102d48; color: white; padding: 12px 20px; border-radius: 8px; width: max-content; max-width: 90%; }
+body.drag main { outline: 3px dashed #0061af; }
+@media(max-width:640px) {
+  header span { display: none; }
+  main { margin-top: 22px; }
+  h1 { font-size: 20px; }
+  #search { flex-basis: 100%; }
+  .filters { gap: 6px; }
+  select, button { padding: 9px; }
+  #grid { gap: 10px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #grid span, #grid small { margin: 6px 8px; }
+}

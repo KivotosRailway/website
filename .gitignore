@@ -1,6 +1,7 @@
 # dependencies
 /node_modules
 /.pnpm-store
+/.kr-studio/
 
 # Next.js
 /.next

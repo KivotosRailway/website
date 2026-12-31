@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>媒体资源库 · KR Studio</title>
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+<header><strong>KR Studio</strong><span>铁路资料 / 媒体资源库</span><small>● 本地工作区</small></header>
+<main>
+  <div class="row"><h1>媒体资源库 <small id="total"></small></h1><button id="upload">＋ 导入图片</button></div>
+  <input hidden multiple id="files" type="file" accept="image/png,image/jpeg,image/webp">
+  <p>拖入或粘贴图片 · PNG、JPEG、WebP，每张不超过 32 MB。原图仅存本机，网页版本会随官网构建公开。</p>
+  <div class="row filters">
+    <input type="search" id="search" placeholder="搜索图片、车站、线路或署名" aria-label="搜索资源">
+    <select id="category" aria-label="分类"><option value="">全部分类</option></select>
+    <select id="usage" aria-label="引用状态"><option value="">全部状态</option><option>已引用</option><option>未引用</option><option>缺失</option></select>
+    <button class="secondary" id="refresh">刷新</button>
+  </div>
+  <section id="grid" aria-label="图片列表"></section>
+</main>
+<dialog id="drawer" aria-label="图片详情">
+  <div class="row"><h2>图片详情</h2><button class="secondary" id="close">关闭</button></div>
+  <a id="zoom" target="_blank" rel="noopener"><img id="preview" alt="查看大图"></a>
+  <p id="location"></p><button id="copy" class="secondary">复制网站路径</button>
+  <form id="editor">
+    <label>名称<input required maxlength="120" id="title"></label>
+    <label>分类<select id="kind"></select></label>
+    <label>摄影者 / 版权<input maxlength="120" id="credit"></label>
+    <details><summary>多语言替代文本</summary><div id="alt"></div></details>
+    <button>保存资料</button>
+  </form>
+  <h2>铁路资料引用</h2><p id="refs"></p>
+  <form id="assign"><label>设为车站照片<select id="station" required></select></label><button>应用到车站</button></form>
+</dialog>
+<output role="status" id="notice" hidden></output>
+</body>
+</html>
