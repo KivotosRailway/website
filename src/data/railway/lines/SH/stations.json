@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "tadano",
+      "number": "SH01"
+    },
+    {
+      "id": "baipu-north",
+      "number": "SH02"
+    },
+    {
+      "id": "shui-bin-wai",
+      "number": "SH03"
+    },
+    {
+      "id": "hokkaido",
+      "number": "SH04"
+    },
+    {
+      "id": "hokkaido-industrial-park",
+      "number": "SH05",
+      "status": "deferred"
+    },
+    {
+      "id": "kokona",
+      "number": "SH06"
+    }
+  ]
+}

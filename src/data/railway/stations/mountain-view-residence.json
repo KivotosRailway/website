@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "mountain-view-residence",
+  "name": {
+    "zh-Hans": "山水华庭",
+    "zh-Hant": "山水華庭",
+    "en": "Mountain View Residence",
+    "jp": "山水華庭"
+  }
+}

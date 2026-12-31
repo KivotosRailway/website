@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "shiroitori-neighborhood-park",
+  "name": {
+    "zh-Hans": "白鸟邻里公园",
+    "zh-Hant": "白鳥鄰里公園",
+    "en": "Shiroitori Neighborhood Park",
+    "jp": "白鳥近隣公園"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "south-island-central",
+  "name": {
+    "zh-Hans": "南岛中央",
+    "zh-Hant": "南島中央",
+    "en": "Eteläinensaari Central",
+    "jp": "南島中央"
+  },
+  "text": {
+    "zh-Hans": "东南主线的终点。车站东侧是南岛停车场，设有四条存车线和两条调车线。",
+    "zh-Hant": "東南主線的終點。車站東側是南島停車場，設有四條存車線和兩條調車線。",
+    "en": "The line ends here. South Island yard lies to the east, with four storage tracks and two shunting tracks.",
+    "jp": "東南本線の終点です。東側の南島車両基地には留置線が 4 本、入換線が 2 本あります。"
+  },
+  "photo": "/media/news/59abe65b66891494.webp"
+}

@@ -3,7 +3,7 @@ import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
-import { lines, networkMap, southeastern, stationIds, stationPath } from "../../src/data/railway";
+import { lines, networkMap, getLine, stationIds, stationPath } from "../../src/lib/railway";
 import { guides } from "../../src/data/guides";
 import { localeLanguageTags, locales, withLocale } from "../../src/lib/i18n";
 
@@ -12,6 +12,8 @@ async function files(directory: string): Promise<string[]> {
   return (await Promise.all(entries.map((entry) => entry.isDirectory()
     ? files(path.join(directory, entry.name)) : [path.join(directory, entry.name)]))).flat();
 }
+
+const southeastern = getLine("KS");
 
 test("exported HTML/CSS references no missing static assets", async () => {
   const output = path.resolve("out");

@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "suiyun",
+  "name": {
+    "zh-Hans": "碎云工业园",
+    "zh-Hant": "碎雲工業園",
+    "en": "Suiyun Industrial Park",
+    "jp": "碎雲工業園"
+  },
+  "text": {
+    "zh-Hans": "车站重整站台布局时，为地下站厅和东西向站台预留了空间。",
+    "zh-Hant": "車站重整月台佈局時，為地下站廳和東西向月台預留了空間。",
+    "en": "The rebuilt station leaves space for an underground concourse and east–west platforms.",
+    "jp": "ホームの再配置に合わせて、地下コンコースと東西方向のホーム用地を確保しました。"
+  },
+  "photo": "/media/news/0f4680eb44a23d1b.webp"
+}

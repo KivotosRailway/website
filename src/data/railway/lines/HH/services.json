@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/services.json",
+  "services": [
+    {
+      "id": "HH-local",
+      "example": false,
+      "segments": [
+        {
+          "line": "HH",
+          "from": "abydos",
+          "to": "jiuci",
+          "type": "local",
+          "stops": "all"
+        }
+      ]
+    },
+    {
+      "id": "HH-rapid",
+      "example": false,
+      "segments": [
+        {
+          "line": "HH",
+          "from": "abydos",
+          "to": "jiuci",
+          "type": "rapid",
+          "stops": [
+            "abydos",
+            "neptune",
+            "texel",
+            "rokko-east",
+            "snowfall",
+            "nanan-center",
+            "suiyun",
+            "bonin",
+            "sogo",
+            "jiuci"
+          ]
+        }
+      ]
+    }
+  ]
+}

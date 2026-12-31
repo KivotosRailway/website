@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "steppe-canyon",
+  "name": {
+    "zh-Hans": "青原峡",
+    "zh-Hant": "青原峽",
+    "en": "Steppe Canyon",
+    "jp": "青原峡"
+  }
+}

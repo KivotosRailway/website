@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "abydos-exhibition",
+  "name": {
+    "zh-Hans": "阿拜多斯会展",
+    "zh-Hant": "阿拜多斯會展",
+    "en": "Abydos Exhibition",
+    "jp": "アビドス展示場"
+  }
+}

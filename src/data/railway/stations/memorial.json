@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "memorial",
+  "name": {
+    "zh-Hans": "纪念",
+    "zh-Hant": "紀念",
+    "en": "Memorial",
+    "jp": "紀念"
+  }
+}

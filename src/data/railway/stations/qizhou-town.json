@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "qizhou-town",
+  "name": {
+    "zh-Hans": "沏州镇",
+    "zh-Hant": "沏州鎮",
+    "en": "Qizhou Town",
+    "jp": "沏州町"
+  }
+}

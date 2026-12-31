@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "MK",
+  "code": "MK",
+  "slug": "mk",
+  "operator": "maki",
+  "name": {
+    "zh-Hans": "心夏线",
+    "zh-Hant": "心夏線",
+    "en": "Kokona Line",
+    "jp": "心夏線"
+  },
+  "badge": {
+    "color": "#ba9887",
+    "shape": "square"
+  }
+}

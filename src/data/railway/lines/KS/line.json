@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "KS",
+  "code": "KS",
+  "slug": "ks",
+  "operator": "kirkkaus",
+  "name": {
+    "zh-Hans": "东南主线",
+    "zh-Hant": "東南主線",
+    "en": "Southeastern Mainline",
+    "jp": "東南本線"
+  },
+  "description": {
+    "zh-Hans": "从绿桥到南岛中央，看看通往逍遥港的支线如何一步步变成轻便铁路。",
+    "zh-Hant": "從綠橋到南島中央，看看通往逍遙港的支線如何一步步變成輕便鐵路。",
+    "en": "Follow the line from Greenbridge Rift to Eteläinensaari Central and see how the branch to Frecesterhaven became a light railway.",
+    "jp": "グリーンブリッジと南島中央を結ぶ本線。逍遥港へ向かう支線が軽便鉄道になるまでを紹介します。"
+  },
+  "badge": {
+    "color": "#0B5400",
+    "shape": "square"
+  },
+  "lengthKm": 3.22,
+  "vehicle": "B90",
+  "maxSpeed": 60,
+  "asOf": "2026-01-15",
+  "coverStation": "great-conifer",
+  "links": {
+    "diagram": "/media/news/ca22557e49ae5108.webp",
+    "original": "/news/Line-KS",
+    "report": "/news/20251231-mcnews"
+  }
+}

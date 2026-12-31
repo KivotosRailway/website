@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "montjoie-west",
+  "name": {
+    "zh-Hans": "西蒙绍",
+    "zh-Hant": "西蒙紹",
+    "en": "Montjoie West",
+    "jp": "西モンジョワ"
+  }
+}

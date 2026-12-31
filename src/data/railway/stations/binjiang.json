@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "binjiang",
+  "name": {
+    "zh-Hans": "滨江",
+    "zh-Hant": "濱江",
+    "en": "Riverside",
+    "jp": "浜江"
+  },
+  "text": {
+    "zh-Hans": "车站位于滨江社区南侧，可在这里换乘快速公交（BRT）。",
+    "zh-Hant": "車站位於濱江社區南側，可在這裡轉乘快捷公車（BRT）。",
+    "en": "On the south side of Riverside, change here for bus rapid transit (BRT).",
+    "jp": "浜江地区の南側にあり、BRT に乗り換えられます。"
+  }
+}

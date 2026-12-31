@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "comet-stuc",
+  "name": {
+    "zh-Hans": "彗星峰",
+    "zh-Hant": "彗星峰",
+    "en": "Comet Stùc",
+    "jp": "彗星峰"
+  }
+}

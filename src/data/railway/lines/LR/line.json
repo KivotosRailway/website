@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "LR",
+  "code": "LR",
+  "slug": "lr",
+  "operator": "other",
+  "name": {
+    "zh-Hans": "轻便铁路",
+    "zh-Hant": "輕便鐵路",
+    "en": "Light Rail",
+    "jp": "軽便鉄道"
+  },
+  "badge": {
+    "color": "#4c3644",
+    "shape": "square"
+  }
+}

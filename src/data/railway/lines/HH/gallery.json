@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/gallery.json",
+  "stations": [
+    "nephthys",
+    "ono",
+    "jiuci"
+  ]
+}

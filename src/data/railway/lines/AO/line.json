@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "AO",
+  "code": "AO",
+  "slug": "ao",
+  "operator": "hoshino",
+  "name": {
+    "zh-Hans": "奥空线",
+    "zh-Hant": "奧空線",
+    "en": "Okusora Line",
+    "jp": "奥空線"
+  },
+  "badge": {
+    "color": "#de514e",
+    "shape": "square"
+  }
+}

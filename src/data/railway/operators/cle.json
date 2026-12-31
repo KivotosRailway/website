@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/operator.json",
+  "id": "cle",
+  "name": {
+    "zh-Hans": "彗星快线",
+    "zh-Hant": "彗星快線",
+    "en": "Comet Lake Express (CLE)",
+    "jp": "Comet Lake Express (CLE)"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "ED",
+  "code": "ED",
+  "slug": "ed",
+  "operator": "erail",
+  "name": {
+    "zh-Hans": "南横线",
+    "zh-Hant": "南橫線",
+    "en": "Nanheng Line",
+    "jp": "南横線"
+  },
+  "badge": {
+    "color": "#52b000",
+    "shape": "square"
+  }
+}

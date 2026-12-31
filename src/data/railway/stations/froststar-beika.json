@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "froststar-beika",
+  "name": {
+    "zh-Hans": "霜星·海兰德米花分校",
+    "zh-Hant": "霜星·海蘭德米花分校",
+    "en": "Frostnova · Highland Railway Academy Beika Branch",
+    "jp": "霜星・ハイランダー米花分校"
+  },
+  "text": {
+    "zh-Hans": "地面的站厅连接霜星镇和米花，站台藏在地下。无障碍电梯位于车站南侧。",
+    "zh-Hant": "地面的站廳連接霜星鎮和米花，月台藏在地下。無障礙電梯位於車站南側。",
+    "en": "A street-level concourse connects Frostnova and Beika above the underground platforms. The lift is on the south side.",
+    "jp": "霜星鎮と米花を結ぶ地上のコンコースから地下ホームへ。エレベーターは駅の南側にあります。"
+  },
+  "photo": "/media/news/536e1287cef48880.webp"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "SH",
+  "code": "SH",
+  "slug": "sh",
+  "operator": "mtrsk",
+  "name": {
+    "zh-Hans": "新北线",
+    "zh-Hant": "新北線",
+    "en": "SK Hokkaido Line",
+    "jp": "新北線"
+  },
+  "badge": {
+    "color": "#7d499d",
+    "shape": "square"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "HH",
+  "code": "HH",
+  "slug": "hh",
+  "operator": "hoshino",
+  "name": {
+    "zh-Hans": "星野本线",
+    "zh-Hant": "星野本線",
+    "en": "Hoshino Main Line",
+    "jp": "星野本線"
+  },
+  "description": {
+    "zh-Hans": "从阿拜多斯到九茨，对照普通与快速列车停站，查找沿途换乘。",
+    "zh-Hant": "從阿拜多斯到九茨，對照普通與快速列車停站，查找沿途轉乘。",
+    "en": "Compare local and rapid stops and connections between Abydos and Jiuci.",
+    "jp": "アビドスから九茨までの普通・快速の停車駅と乗換案内。"
+  },
+  "badge": {
+    "color": "#ffb9d6",
+    "shape": "square"
+  },
+  "coverStation": "jiuci",
+  "links": {
+    "diagram": "/media/railway/hh.png",
+    "report": "/news/20251130-mcnews",
+    "diagramTitle": {
+      "zh-Hans": "列车运行图",
+      "zh-Hant": "列車運行圖",
+      "en": "Train operation diagram",
+      "jp": "列車運行図"
+    }
+  }
+}

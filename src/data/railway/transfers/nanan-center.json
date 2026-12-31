@@ -1,0 +1,12 @@
+{
+  "$schema": "../schemas/transfers.json",
+  "station": "nanan-center",
+  "connections": [
+    {
+      "type": "external",
+      "lines": [
+        "BRT"
+      ]
+    }
+  ]
+}

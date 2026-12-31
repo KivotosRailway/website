@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "shalingzi",
+  "name": {
+    "zh-Hans": "沙岭子",
+    "zh-Hant": "沙嶺子",
+    "en": "Shalingzi",
+    "jp": "沙嶺子"
+  }
+}

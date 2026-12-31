@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "south-fishing-village",
+  "name": {
+    "zh-Hans": "南渔村",
+    "zh-Hant": "南漁村",
+    "en": "South Fishing Village",
+    "jp": "南漁村"
+  }
+}

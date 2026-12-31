@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "etelainensaari-coast",
+  "name": {
+    "zh-Hans": "南岛海岸",
+    "zh-Hant": "南島海岸",
+    "en": "Eteläinensaari Coast",
+    "jp": "南島海岸"
+  }
+}

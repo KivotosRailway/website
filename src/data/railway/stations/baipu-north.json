@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "baipu-north",
+  "name": {
+    "zh-Hans": "白浦北",
+    "zh-Hant": "白浦北",
+    "en": "Baipu North",
+    "jp": "白浦北"
+  }
+}

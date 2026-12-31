@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "shui-bin-wai",
+  "name": {
+    "zh-Hans": "水边围",
+    "zh-Hant": "水邊圍",
+    "en": "Shui Bin Wai",
+    "jp": "水辺囲"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "PM",
+  "code": "PM",
+  "slug": "pm",
+  "operator": "prism",
+  "name": {
+    "zh-Hans": "米雪线",
+    "zh-Hant": "米雪線",
+    "en": "Michele Line",
+    "jp": "米雪線"
+  },
+  "badge": {
+    "color": "#f2dcc0",
+    "shape": "square"
+  }
+}

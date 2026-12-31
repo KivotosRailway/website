@@ -1,5 +1,5 @@
 import { Badge } from "./signage";
-import { networkMap, railwayArticles, railwayDirectory } from "@/data/railway";
+import { networkMap, railwayArticles, railwayDirectory } from "@/lib/railway";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";

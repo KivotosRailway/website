@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "witch-spring",
+      "number": "A12",
+      "status": "deferred"
+    },
+    {
+      "id": "comet-stuc",
+      "number": "A13"
+    },
+    {
+      "id": "kr-headquarter",
+      "number": "A14"
+    },
+    {
+      "id": "montjoie-west",
+      "number": "A15"
+    },
+    {
+      "id": "bastogne",
+      "number": "A16"
+    },
+    {
+      "id": "rokko-east",
+      "number": "A17"
+    },
+    {
+      "id": "hanako-urawa-rif",
+      "number": "A18"
+    },
+    {
+      "id": "saren",
+      "number": "A19"
+    },
+    {
+      "id": "qifitra-town",
+      "number": "A20"
+    },
+    {
+      "id": "aix-la-chapelle-ave",
+      "number": "A21"
+    }
+  ]
+}

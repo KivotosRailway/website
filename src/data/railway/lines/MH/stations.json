@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "east-hills",
+      "number": "MH03"
+    },
+    {
+      "id": "lakeyard-east",
+      "number": "MH04"
+    },
+    {
+      "id": "qingya",
+      "number": "MH05"
+    },
+    {
+      "id": "memorial",
+      "number": "MH06"
+    },
+    {
+      "id": "friendship-port",
+      "number": "MH11"
+    },
+    {
+      "id": "waterforest",
+      "number": "MH12"
+    }
+  ],
+  "paths": [
+    [
+      "east-hills",
+      "lakeyard-east",
+      "qingya",
+      "memorial"
+    ],
+    [
+      "lakeyard-east",
+      "friendship-port",
+      "waterforest"
+    ]
+  ],
+  "sections": [
+    {
+      "from": "east-hills",
+      "to": "memorial",
+      "status": "deferred"
+    },
+    {
+      "from": "lakeyard-east",
+      "to": "waterforest",
+      "status": "deferred"
+    }
+  ]
+}

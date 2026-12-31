@@ -9,7 +9,10 @@
   "scripts": {
     "dev": "next dev",
     "cache-images": "node scripts/cache-images.mjs",
-    "build": "next build && tsx scripts/finalize-export.mts",
+    "railway:check": "tsx scripts/railway-check.mts",
+    "predev": "tsx scripts/railway-previews.mts",
+    "railway:schemas": "tsx scripts/railway-schemas.mts",
+    "build": "tsx scripts/railway-previews.mts && next build && tsx scripts/finalize-export.mts",
     "start": "next start",
     "lint": "eslint",
     "deploy": "wrangler deploy",
@@ -25,7 +28,8 @@
     "marked": "18.0.11",
     "next": "16.3.5",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "zod": "4.4.3"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",

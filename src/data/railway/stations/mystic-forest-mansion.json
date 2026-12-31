@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "mystic-forest-mansion",
+  "name": {
+    "zh-Hans": "玄林府",
+    "zh-Hant": "玄林府",
+    "en": "Mystic Forest Mansion",
+    "jp": "玄林府"
+  }
+}

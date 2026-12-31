@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "frecesterhaven-south",
+  "name": {
+    "zh-Hans": "逍遥港南",
+    "zh-Hant": "逍遙港南",
+    "en": "Frecesterhaven South",
+    "jp": "逍遥港南"
+  }
+}

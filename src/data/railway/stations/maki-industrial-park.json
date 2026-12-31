@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "maki-industrial-park",
+  "name": {
+    "zh-Hans": "真纪园区",
+    "zh-Hant": "真紀園區",
+    "en": "Maki Industrial Park",
+    "jp": "真紀園区"
+  }
+}

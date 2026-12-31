@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "MH",
+  "code": "MH",
+  "slug": "mh",
+  "operator": "maki",
+  "name": {
+    "zh-Hans": "冬青线",
+    "zh-Hant": "冬青線",
+    "en": "Holly Line",
+    "jp": "冬青線"
+  },
+  "badge": {
+    "color": "#39c8bb",
+    "shape": "square"
+  }
+}

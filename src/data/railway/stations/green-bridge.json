@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "green-bridge",
+  "name": {
+    "zh-Hans": "绿桥",
+    "zh-Hant": "綠橋",
+    "en": "Greenbridge Rift",
+    "jp": "グリーンブリッジ"
+  },
+  "text": {
+    "zh-Hans": "从绿桥社区西侧出发。车站位于 KR 总部东南方，可换乘雪菲缓行线。",
+    "zh-Hant": "從綠橋社區西側出發。車站位於 KR 總部東南方，可轉乘雪菲緩行線。",
+    "en": "The line starts west of Greenbridge Rift, southeast of KR headquarters. Change here for the Sheffy Local Line.",
+    "jp": "KR 本部の南東、グリーンブリッジ地区の西側が起点です。雪菲緩行線に乗り換えられます。"
+  },
+  "photo": "/media/news/1494330dcb1c3239.webp"
+}

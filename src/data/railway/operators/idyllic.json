@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/operator.json",
+  "id": "idyllic",
+  "name": {
+    "zh-Hans": "牧茵铁路",
+    "zh-Hant": "牧茵鐵路",
+    "en": "Idyllic Railway",
+    "jp": "Idyllic Railway"
+  }
+}

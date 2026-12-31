@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "aurorajarvi",
+  "name": {
+    "zh-Hans": "极光湖",
+    "zh-Hant": "極光湖",
+    "en": "Aurorajärvi",
+    "jp": "オーロラ湖"
+  }
+}

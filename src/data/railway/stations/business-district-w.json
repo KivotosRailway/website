@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "business-district-w",
+  "name": {
+    "zh-Hans": "西业务区",
+    "zh-Hant": "西業務區",
+    "en": "Business District (W)",
+    "jp": "西業務区"
+  }
+}

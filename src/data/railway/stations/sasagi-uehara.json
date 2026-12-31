@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "sasagi-uehara",
+  "name": {
+    "zh-Hans": "笹木上原",
+    "zh-Hant": "笹木上原",
+    "en": "Sasagi-Uehara",
+    "jp": "笹木上原"
+  }
+}

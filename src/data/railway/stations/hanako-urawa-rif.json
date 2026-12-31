@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "hanako-urawa-rif",
+  "name": {
+    "zh-Hans": "浦和花子（里夫）",
+    "zh-Hant": "浦和花子（里夫）",
+    "en": "Hanako Urawa (Rif)",
+    "jp": "浦和ハナコ（リーフ）"
+  }
+}

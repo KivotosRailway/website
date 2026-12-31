@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "S1",
+  "code": "S1",
+  "slug": "s1",
+  "operator": "jacobin",
+  "name": {
+    "zh-Hans": "纵深城际",
+    "zh-Hant": "縱深城際",
+    "en": "Depth Intercity Railway",
+    "jp": "縦深都市間鉄道"
+  },
+  "badge": {
+    "color": "#a20000",
+    "shape": "square"
+  }
+}

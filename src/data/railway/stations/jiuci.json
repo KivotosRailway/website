@@ -1,0 +1,11 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "jiuci",
+  "name": {
+    "zh-Hans": "九茨",
+    "zh-Hant": "九茨",
+    "en": "Jiuci",
+    "jp": "九茨"
+  },
+  "photo": "/media/news/ee21717868cfbba0.webp"
+}

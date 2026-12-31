@@ -8,6 +8,9 @@ export function lineLabels(locale: Locale) {
   return {
     sampleNumbers: translate("站号仅为示例", "站號僅為示例", "Illustrative station numbers", "駅番号は表示例です")[locale],
     deferred: translate("暂缓开通", "暫緩開通", "Opening deferred", "開業延期")[locale],
+    planned: translate("规划中", "規劃中", "Planned", "計画中")[locale],
+    suspended: translate("暂停运营", "暫停營運", "Service suspended", "運休中")[locale],
+    closed: translate("已关闭", "已關閉", "Closed", "廃止")[locale],
     open: translate("已开通", "已開通", "Open", "開業済み")[locale],
     transfers: translate("换乘线路", "轉乘路線", "Transfers", "乗り換え")[locale],
     exitTransfer: translate("出站换乘", "出站轉乘", "Out-of-station transfer", "改札外乗換")[locale],

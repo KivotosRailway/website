@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "kochi-valley",
+  "name": {
+    "zh-Hans": "东风谷",
+    "zh-Hant": "東風谷",
+    "en": "Kochi Valley",
+    "jp": "東風谷"
+  }
+}

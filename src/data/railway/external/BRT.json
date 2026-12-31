@@ -1,0 +1,12 @@
+{
+  "$schema": "../schemas/external.json",
+  "id": "BRT",
+  "color": "#e3d226",
+  "text": "Br",
+  "name": {
+    "zh-Hans": "快速公交",
+    "zh-Hant": "快速公車",
+    "en": "Bus Rapid Transit",
+    "jp": "BRT"
+  }
+}

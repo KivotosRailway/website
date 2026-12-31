@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "kugenuma",
+  "name": {
+    "zh-Hans": "鹄沼海岸",
+    "zh-Hant": "鵠沼海岸",
+    "en": "Kugenuma Beach",
+    "jp": "鵠沼海岸"
+  }
+}

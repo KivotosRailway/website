@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { networkLines } from "@/data/railway";
+import { lines } from "@/lib/railway";
 import { isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { RailwayLinePage } from "../railway-line-page";
@@ -7,13 +7,13 @@ import { RailwayLinePage } from "../railway-line-page";
 type Props = { params: Promise<{ locale: string; route: string }> };
 
 export function generateStaticParams() {
-  return networkLines.map(line => ({ route: line.id.toLowerCase() }));
+  return lines.map(line => ({ route: line.slug }));
 }
 
 async function resolveLine({ params }: Props) {
   const { locale, route } = await params;
   if (!isLocale(locale)) notFound();
-  const line = networkLines.find(item => item.id.toLowerCase() === route);
+  const line = lines.find(item => item.slug === route);
   if (!line) notFound();
   return { locale, line };
 }

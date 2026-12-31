@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "southern-district-government-office",
+  "name": {
+    "zh-Hans": "南区政厅",
+    "zh-Hant": "南區政廳",
+    "en": "Southern District Government Office",
+    "jp": "南区庁舎"
+  }
+}

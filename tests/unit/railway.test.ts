@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { hoshino, railwayDirectory, stationNumber, validateNumbers, openingStatus, resolveServices, servicesFor, southeastern } from "../../src/data/railway";
+import { getLine, railwayDirectory, stationNumber, validateNumbers, openingStatus, resolveServices, servicesFor, transfersFor } from "../../src/lib/railway";
+import { schemas } from "../../src/lib/railway/schemas";
+import { validatePaths } from "../../src/lib/railway/topology";
+
+const southeastern = getLine("KS");
+const hoshino = getLine("HH");
 
 test("single-letter badges precede multi-character line codes", () => {
   assert.deepEqual(railwayDirectory.slice(0, 5).map(line => line.id), ["XA", "XB", "XC", "XD", "AO"]);
@@ -9,6 +14,37 @@ test("single-letter badges precede multi-character line codes", () => {
 const lines = [{ id: "A", stations: ["a", "b", "c", "d"] }, { id: "B", stations: ["f", "e", "d"] }];
 const rapid = { line: "A", from: "a", to: "d", type: "rapid", stops: ["a", "c", "d"] };
 const local = { line: "B", from: "d", to: "f", type: "local", stops: "all" };
+
+test("branch closures do not block another branch or create a shortcut", () => {
+  const branch = { ...lines[0], paths: [["a", "b", "c"], ["b", "d"]], deferredSections: [{ from: "b", to: "d" }] };
+  const status = openingStatus(branch);
+  assert.deepEqual([...status.deferred], ["d"]);
+  assert.ok(status.blockedAt("d", -1));
+  assert.ok(!status.blockedAt("b", 1));
+  assert.throws(() => resolveServices([branch], [{ id: "invalid", example: false, segments: [{ ...rapid, stops: "all" }] }]));
+});
+
+test("skip lists work in reverse and cannot reference missing stations", () => {
+  const segment = { ...rapid, from: "d", to: "a", stops: { mode: "except" as const, stations: ["c"] } };
+  const service = { id: "reverse", example: false, segments: [segment] };
+  assert.deepEqual(resolveServices(lines, [service])[0].segments[0].stops, ["d", "b", "a"]);
+  segment.stops.stations.push("unknown");
+  assert.throws(() => resolveServices(lines, [service]));
+});
+
+test("a loop repeats only its first station and translation fallback is explicit", () => {
+  const stations = ["a", "b", "c"].map(id => ({ id }));
+  const stops = schemas.stations.parse({ stations, paths: [["a", "b", "c", "a"]] });
+  validatePaths("A", stops);
+  assert.throws(() => validatePaths("A", { ...stops, paths: [["a", "b", "b", "c"]] }));
+  const station = schemas.station.parse({ id: "sample", name: { "zh-Hans": "测试" } });
+  assert.equal(station.name.en, "测试");
+});
+
+test("walk transfers retain their destination and reverse line", () => {
+  assert.deepEqual(transfersFor("rokko-east", "HH").outside.map(entry => entry.station), ["late-pujiang", "egack"]);
+  assert.deepEqual(transfersFor("late-pujiang", "MS").outside.map(entry => entry.line), ["HH"]);
+});
 
 test("HH service patterns match the supplied operation diagram", () => {
   const [local, rapid] = servicesFor("HH").map(item => item.segments[0]);

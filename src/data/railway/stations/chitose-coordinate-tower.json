@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "chitose-coordinate-tower",
+  "name": {
+    "zh-Hans": "千岁坐标塔",
+    "zh-Hant": "千歲座標塔",
+    "en": "Chitose Coordinate Tower",
+    "jp": "千歳座標塔"
+  }
+}

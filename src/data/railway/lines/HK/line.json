@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "HK",
+  "code": "HK",
+  "slug": "hk",
+  "operator": "hoshino",
+  "name": {
+    "zh-Hans": "栀子线",
+    "zh-Hant": "梔子線",
+    "en": "Kuchinashi Line",
+    "jp": "梔子線"
+  },
+  "badge": {
+    "color": "#c7e6de",
+    "shape": "square"
+  }
+}

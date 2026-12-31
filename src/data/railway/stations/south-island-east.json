@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "south-island-east",
+  "name": {
+    "zh-Hans": "南岛东",
+    "zh-Hant": "南島東",
+    "en": "Eteläinensaari East",
+    "jp": "南島東"
+  },
+  "text": {
+    "zh-Hans": "两座步行桥连接站厅与观光平台。为避开海底神殿，北侧的轨道从拱桥上跨过平台。",
+    "zh-Hant": "兩座步行橋連接站廳與觀光平台。為避開海底神殿，北側的軌道從拱橋上跨過平台。",
+    "en": "Two footbridges lead to the viewing deck. An arch carries the tracks over it to protect the ocean monument.",
+    "jp": "駅と展望台を 2 本の歩道橋が結びます。海底神殿を守るため、北側の線路はアーチ橋で展望台を越えます。"
+  },
+  "photo": "/media/news/fa1fe50b981cf089.webp"
+}

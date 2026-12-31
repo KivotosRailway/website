@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "witch-spring",
+  "name": {
+    "zh-Hans": "魔女之泉",
+    "zh-Hant": "魔女之泉",
+    "en": "Witch Spring",
+    "jp": "魔女の泉"
+  }
+}

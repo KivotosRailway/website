@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "lakeyard-east",
+  "name": {
+    "zh-Hans": "湖上田园东",
+    "zh-Hant": "湖上田園東",
+    "en": "Lakeyard East",
+    "jp": "湖上田園東"
+  }
+}

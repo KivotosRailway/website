@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "izuminohara",
+      "number": "HH11"
+    },
+    {
+      "id": "south-izuminohara",
+      "number": "HH12"
+    },
+    {
+      "id": "kitakami",
+      "number": "HH13"
+    },
+    {
+      "id": "machida",
+      "number": "HH14"
+    },
+    {
+      "id": "vina",
+      "number": "HH15"
+    },
+    {
+      "id": "nephthys",
+      "number": "HH16"
+    },
+    {
+      "id": "abydos",
+      "number": "HH17",
+      "access": {
+        "zh-Hans": "前往阿拜多斯会展中心北区，请在阿拜多斯站下车。前往南区，请在此换乘奥空线。",
+        "zh-Hant": "前往阿拜多斯會展中心北區，請在阿拜多斯站下車。前往南區，請在此轉乘奧空線。",
+        "en": "For the north area of Abydos Convention and Exhibition Center, alight at Abydos. For the south area, change here for the Okusora Line.",
+        "jp": "アビドス展示場北エリアへはアビドス駅で下車。南エリアへは奥空線にお乗り換えください。"
+      }
+    },
+    {
+      "id": "chitose",
+      "number": "HH18"
+    },
+    {
+      "id": "neptune",
+      "number": "HH19"
+    },
+    {
+      "id": "togawa",
+      "number": "HH20"
+    },
+    {
+      "id": "arisugawa",
+      "number": "HH21"
+    },
+    {
+      "id": "texel",
+      "number": "HH22"
+    },
+    {
+      "id": "mizuki",
+      "number": "HH23"
+    },
+    {
+      "id": "rokko-east",
+      "number": "HH24"
+    },
+    {
+      "id": "kiseki",
+      "number": "HH25"
+    },
+    {
+      "id": "snowfall",
+      "number": "HH26"
+    },
+    {
+      "id": "pinghe",
+      "number": "HH27"
+    },
+    {
+      "id": "nanan-center",
+      "number": "HH28"
+    },
+    {
+      "id": "starlight-town",
+      "number": "HH29"
+    },
+    {
+      "id": "suiyun",
+      "number": "HH30"
+    },
+    {
+      "id": "memorial",
+      "number": "HH31"
+    },
+    {
+      "id": "south-island-central",
+      "number": "HH32"
+    },
+    {
+      "id": "bonin",
+      "number": "HH33"
+    },
+    {
+      "id": "kumura",
+      "number": "HH34"
+    },
+    {
+      "id": "sogo",
+      "number": "HH35"
+    },
+    {
+      "id": "ono",
+      "number": "HH36"
+    },
+    {
+      "id": "jiuci",
+      "number": "HH37"
+    },
+    {
+      "id": "kugenuma",
+      "number": "HH38"
+    },
+    {
+      "id": "buyao",
+      "number": "HH39"
+    },
+    {
+      "id": "dongtong",
+      "number": "HH40"
+    },
+    {
+      "id": "akitsu",
+      "number": "HH41"
+    }
+  ],
+  "sections": [
+    {
+      "from": "izuminohara",
+      "to": "abydos",
+      "status": "deferred"
+    },
+    {
+      "from": "jiuci",
+      "to": "akitsu",
+      "status": "deferred"
+    }
+  ]
+}

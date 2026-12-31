@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema0"
+        }
+      ]
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/__schema0"
+          },
+          "example": {
+            "default": false,
+            "type": "boolean"
+          },
+          "segments": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/__schema1"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "segments"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "services"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/definitions/__schema2"
+        },
+        "to": {
+          "$ref": "#/definitions/__schema2"
+        },
+        "path": {
+          "description": "多路径时指定路径序号，从 0 开始",
+          "allOf": [
+            {
+              "$ref": "#/definitions/__schema3"
+            }
+          ]
+        },
+        "line": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "local",
+            "rapid"
+          ]
+        },
+        "stops": {
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "all"
+            },
+            {
+              "minItems": 2,
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/__schema2"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "const": "except"
+                },
+                "stations": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/__schema2"
+                  }
+                }
+              },
+              "required": [
+                "mode",
+                "stations"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "line",
+        "type",
+        "stops"
+      ],
+      "additionalProperties": false
+    },
+    "__schema2": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "__schema3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}

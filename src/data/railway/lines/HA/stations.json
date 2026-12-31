@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "sprucehaven",
+      "number": "HA01"
+    },
+    {
+      "id": "jade-city",
+      "number": "HA02"
+    },
+    {
+      "id": "aurorajarvi",
+      "number": "HA03"
+    },
+    {
+      "id": "suiyun",
+      "number": "HA04"
+    },
+    {
+      "id": "waterforest",
+      "number": "HA05"
+    }
+  ],
+  "sections": [
+    {
+      "from": "sprucehaven",
+      "to": "waterforest",
+      "status": "deferred"
+    }
+  ]
+}

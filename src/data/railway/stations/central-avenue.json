@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "central-avenue",
+  "name": {
+    "zh-Hans": "中央大道",
+    "zh-Hant": "中央大道",
+    "en": "Central Avenue",
+    "jp": "中央大通り"
+  }
+}

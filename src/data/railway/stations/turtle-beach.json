@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "turtle-beach",
+  "name": {
+    "zh-Hans": "海龟滩",
+    "zh-Hant": "海龜灘",
+    "en": "Turtle Beach",
+    "jp": "海亀灘"
+  }
+}

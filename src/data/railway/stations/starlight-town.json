@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "starlight-town",
+  "name": {
+    "zh-Hans": "星光镇",
+    "zh-Hant": "星光鎮",
+    "en": "Starstreak",
+    "jp": "星光鎮"
+  },
+  "text": {
+    "zh-Hans": "原鱼雅湾站与星光镇站合并后形成的换乘站。前往逍遥港南，可在这里换乘轻便铁路。",
+    "zh-Hant": "原魚雅灣站與星光鎮站合併後形成的轉乘站。前往逍遙港南，可在這裡轉乘輕便鐵路。",
+    "en": "The former Yuyawan and Starstreak stations merged here. Change for the light railway to Frecesterhaven South.",
+    "jp": "旧魚雅湾駅と旧星光鎮駅を統合した駅です。逍遥港南方面の軽便鉄道に乗り換えられます。"
+  }
+}

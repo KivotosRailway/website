@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "south-fishing-village",
+      "number": "ME01",
+      "status": "deferred"
+    },
+    {
+      "id": "yodoura-village",
+      "number": "ME02",
+      "status": "deferred"
+    },
+    {
+      "id": "mystic-forest-mansion",
+      "number": "ME03",
+      "status": "deferred"
+    },
+    {
+      "id": "planetfall",
+      "number": "ME05"
+    },
+    {
+      "id": "qizhou-town",
+      "number": "ME06",
+      "status": "deferred"
+    },
+    {
+      "id": "changping",
+      "number": "ME07"
+    },
+    {
+      "id": "purank-bay",
+      "number": "ME08"
+    },
+    {
+      "id": "yavin",
+      "number": "ME09"
+    },
+    {
+      "id": "baipu-north",
+      "number": "ME10"
+    },
+    {
+      "id": "bastogne",
+      "number": "ME11"
+    },
+    {
+      "id": "snowfall",
+      "number": "ME12"
+    },
+    {
+      "id": "sprucehaven",
+      "number": "ME13",
+      "access": {
+        "zh-Hans": "远郊线乘客请在本站换乘。",
+        "zh-Hant": "遠郊線乘客請在本站轉乘。",
+        "en": "Change here for the Exurban Line.",
+        "jp": "遠郊線は当駅でお乗り換えください。"
+      }
+    },
+    {
+      "id": "hong-bay",
+      "number": "ME14"
+    },
+    {
+      "id": "sirahn-town",
+      "number": "ME15"
+    },
+    {
+      "id": "mulmanrk-town",
+      "number": "ME16"
+    }
+  ]
+}

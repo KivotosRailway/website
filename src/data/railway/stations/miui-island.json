@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "miui-island",
+  "name": {
+    "zh-Hans": "米柚岛",
+    "zh-Hant": "米柚島",
+    "en": "MIUI Island",
+    "jp": "米柚島"
+  }
+}

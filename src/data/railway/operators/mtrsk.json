@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/operator.json",
+  "id": "mtrsk",
+  "name": {
+    "zh-Hans": "新港地鐵",
+    "zh-Hant": "新港地鐵",
+    "en": "MTRSK",
+    "jp": "MTRSK"
+  }
+}

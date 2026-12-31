@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "etelainmeri-harbour",
+      "number": "ED01"
+    },
+    {
+      "id": "memorial",
+      "number": "ED02"
+    },
+    {
+      "id": "qingya",
+      "number": "ED03"
+    },
+    {
+      "id": "friendship-port",
+      "number": "ED04"
+    },
+    {
+      "id": "waterforest",
+      "number": "ED05"
+    },
+    {
+      "id": "southeast-cape",
+      "number": "ED06",
+      "status": "deferred"
+    },
+    {
+      "id": "diamond-islands",
+      "number": "ED08",
+      "status": "deferred"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "d-u-central-railway-station",
+  "name": {
+    "zh-Hans": "D.U.中央车站",
+    "zh-Hant": "D.U.中央車站",
+    "en": "D.U.Central Railway Station",
+    "jp": "D.U.中央駅"
+  }
+}

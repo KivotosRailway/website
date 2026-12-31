@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "dream-bay",
+      "number": "AO11",
+      "status": "deferred"
+    },
+    {
+      "id": "east-dream-bay",
+      "number": "AO12",
+      "status": "deferred"
+    },
+    {
+      "id": "honji",
+      "number": "AO13",
+      "status": "deferred"
+    },
+    {
+      "id": "countermeasures-center",
+      "number": "AO14",
+      "status": "deferred"
+    },
+    {
+      "id": "yasuura",
+      "number": "AO15",
+      "status": "deferred"
+    },
+    {
+      "id": "chitose-coordinate-tower",
+      "number": "AO16"
+    },
+    {
+      "id": "abydos",
+      "number": "AO17"
+    },
+    {
+      "id": "abydos-exhibition",
+      "number": "AO18"
+    }
+  ]
+}

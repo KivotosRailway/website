@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "honma-himawari",
+  "name": {
+    "zh-Hans": "本间向日葵",
+    "zh-Hant": "本間向日葵",
+    "en": "Honma-Himawari",
+    "jp": "本間ひまわり"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "aix-la-chapelle-ave",
+  "name": {
+    "zh-Hans": "亚琛大道",
+    "zh-Hant": "亞琛大道",
+    "en": "Aix-la-Chapelle Ave.",
+    "jp": "アーヘン大通り"
+  }
+}

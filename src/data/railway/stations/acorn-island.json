@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "acorn-island",
+  "name": {
+    "zh-Hans": "橡子岛",
+    "zh-Hant": "橡子島",
+    "en": "Tammenterhosaari",
+    "jp": "橡子島"
+  },
+  "text": {
+    "zh-Hans": "露天站台如今有了玻璃幕墙。仔细看，原来的天桥还保留在新站房里。",
+    "zh-Hant": "露天月台如今有了玻璃帷幕。仔細看，原來的天橋還保留在新站房裡。",
+    "en": "Glass walls now shelter the once open-air platforms. Look closely for the original footbridge inside the new building.",
+    "jp": "かつての屋外駅をガラスで覆い、元の跨線橋を新しい駅舎に取り込みました。"
+  },
+  "photo": "/media/news/fa70a4659ecbbfb9.webp"
+}

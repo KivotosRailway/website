@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/operator.json",
+  "id": "other",
+  "name": {
+    "zh-Hans": "其他",
+    "zh-Hant": "其他",
+    "en": "Other",
+    "jp": "その他"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "dream-bay",
+  "name": {
+    "zh-Hans": "梦海岸",
+    "zh-Hant": "夢海岸",
+    "en": "Dream Bay",
+    "jp": "夢海岸"
+  }
+}

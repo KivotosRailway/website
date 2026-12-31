@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "qifitra-town",
+  "name": {
+    "zh-Hans": "祁伏特镇",
+    "zh-Hant": "祁伏特鎮",
+    "en": "Qifitra Town",
+    "jp": "キフィトラ町"
+  }
+}

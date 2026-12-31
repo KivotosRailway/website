@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "countermeasures-center",
+  "name": {
+    "zh-Hans": "对策中心",
+    "zh-Hant": "對策中心",
+    "en": "Countermeasures Center",
+    "jp": "対策センター"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "nieuwport-south",
+  "name": {
+    "zh-Hans": "新门南",
+    "zh-Hant": "新門南",
+    "en": "Nieuwport South",
+    "jp": "新門南"
+  }
+}

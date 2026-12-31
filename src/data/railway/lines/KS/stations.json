@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "green-bridge",
+      "number": "KS01"
+    },
+    {
+      "id": "binjiang",
+      "number": "KS02"
+    },
+    {
+      "id": "starlight-town",
+      "number": "KS03"
+    },
+    {
+      "id": "great-conifer",
+      "number": "KS04"
+    },
+    {
+      "id": "little-conifer",
+      "number": "KS05"
+    },
+    {
+      "id": "sunset-heights",
+      "number": "KS06"
+    },
+    {
+      "id": "froststar-beika",
+      "number": "KS07"
+    },
+    {
+      "id": "suiyun",
+      "number": "KS08"
+    },
+    {
+      "id": "qingya",
+      "number": "KS09"
+    },
+    {
+      "id": "acorn-island",
+      "number": "KS10"
+    },
+    {
+      "id": "south-island-east",
+      "number": "KS11"
+    },
+    {
+      "id": "south-island-central",
+      "number": "KS12"
+    }
+  ]
+}

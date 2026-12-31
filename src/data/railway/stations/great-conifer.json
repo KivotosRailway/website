@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "great-conifer",
+  "name": {
+    "zh-Hans": "大针叶树岛",
+    "zh-Hant": "大針葉樹島",
+    "en": "Great Kuusen Saari",
+    "jp": "大針葉樹島"
+  },
+  "text": {
+    "zh-Hans": "为了保留岛上的树木，2 号站台的屏蔽门与树干只隔了约一米。",
+    "zh-Hant": "為了保留島上的樹木，2 號月台的月台門與樹幹只隔了約一公尺。",
+    "en": "To preserve the island’s trees, builders left just a metre between a trunk and the screen doors on platform 2.",
+    "jp": "島の木を残すため、2 番線のホームドアと木の間はわずか 1 メートルほどです。"
+  },
+  "photo": "/media/news/646051435b708507.webp"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "ME",
+  "code": "ME",
+  "slug": "me",
+  "operator": "maki",
+  "name": {
+    "zh-Hans": "远郊线",
+    "zh-Hant": "遠郊線",
+    "en": "Exurban Line",
+    "jp": "遠郊線"
+  },
+  "badge": {
+    "color": "#1b92cd",
+    "shape": "square"
+  }
+}

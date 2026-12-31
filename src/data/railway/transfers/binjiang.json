@@ -1,0 +1,12 @@
+{
+  "$schema": "../schemas/transfers.json",
+  "station": "binjiang",
+  "connections": [
+    {
+      "type": "external",
+      "lines": [
+        "BRT"
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { lineLabels } from "@/data/railway/shared/labels";
 import { Badge, StationBadge, Transfers } from "./signage";
-import { openingStatus, getStation, linePaths, networkMap, type lines, servicesFor, stationPath } from "@/data/railway";
+import { openingStatus, getStation, linePaths, networkMap, type lines, servicesFor, stationPath } from "@/lib/railway";
 import type { CSSProperties } from "react";
 import { getLocaleMessages, type Locale, withLocale } from "@/lib/i18n";
 import styles from "./line.module.css";
@@ -13,15 +13,14 @@ const preview = (id = "railway-hero") => "/media/railway/preview/" + id + ".webp
 type Props = {
   locale: Locale;
   line: typeof lines[number];
-  diagramTitle?: string;
 };
 
-export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
+export function RailwayLinePage({ locale, line }: Props) {
   const { common, header } = getLocaleMessages(locale);
   const { title } = line.stories[locale];
   const labels = lineLabels(locale);
   const stations = line.stations.map(getStation);
-  const { deferred, blocked } = openingStatus(line);
+  const { deferred, blockedPaths, reason } = openingStatus(line);
   const active = stations.filter(station => !deferred.has(station.id));
   const endpoints = active.length ? active : stations;
 
@@ -32,14 +31,10 @@ export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
     .filter(segment => segment.line.id === line.id)
     .map(segment => ({ service, segment })));
   const compareStops = new Set(segments.map(({ segment }) => segment.type)).size > 1;
-  const columns = !compareStops ? [] : segments.map(({ service, segment }) => {
-    const first = line.stations.indexOf(segment.stops[0]);
-    const last = line.stations.indexOf(segment.stops.at(-1)!);
-    return { service, segment, start: Math.min(first, last), end: Math.max(first, last) };
-  });
+  const columns = compareStops ? segments : [];
   const stats = [
     line.lengthKm && `${line.lengthKm} km`, line.vehicle, line.maxSpeed && `${line.maxSpeed} km/h`,
-    !active.length && labels.deferred,
+    !active.length && labels[reason(line.stations[0])],
   ].filter((stat): stat is string => typeof stat === "string" && stat.length > 0);
   const { history, routeCard, original, report } = line;
   return (
@@ -57,7 +52,7 @@ export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
             { label: common.home, href: "/" }, { label: header.nav[2], href: "/railway" }, { label: title },
           ]} />
           <h1><Badge code={line.id} deferred={!active.length} />{title}</h1>
-          <p>{routeCard === networkMap ? line.stories[locale].description : <>{endpoints[0].name[locale]} {blocked.size || deferred.size ? "—" : "↔"} {endpoints[endpoints.length - 1].name[locale]}</>}</p>
+          <p>{routeCard === networkMap ? line.stories[locale].description : <>{endpoints[0].name[locale]} {line.deferredSections.length || deferred.size ? "—" : "↔"} {endpoints[endpoints.length - 1].name[locale]}</>}</p>
           {stats.length > 0 && <div className={styles.stats}>{stats.map(stat => <span key={stat}>{stat}</span>)}</div>}
         </div>
       </div>
@@ -65,7 +60,7 @@ export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
         <section aria-labelledby="route-title">
           <div className="guide-heading">
             <h2 id="route-title">{labels.diagram}</h2>
-            <a className="guide-link" href={routeCard} target="_blank" rel="noreferrer">{routeCard === networkMap ? labels.network : diagramTitle ?? labels.card}{line.asOf && " · " + line.asOf.replaceAll("-", ".")} ↗</a>
+            <a className="guide-link" href={routeCard} target="_blank" rel="noreferrer">{routeCard === networkMap ? labels.network : line.links?.diagramTitle?.[locale] ?? labels.card}{line.asOf && " · " + line.asOf.replaceAll("-", ".")} ↗</a>
           </div>
           {line.exampleNumbers && <p className={styles.note}>{labels.sampleNumbers}</p>}
           {services.some(service => service.example && (compareStops || service.segments.length > 1)) && <p className={styles.note}>{labels.example}</p>}
@@ -87,19 +82,19 @@ export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
                   <th scope="row">
                     <Link prefetch={false} href={withLocale(stationPath(id), locale)} className={styles.stop}>
                       <span className={styles.track}>
-                        {index > 0 && <i data-blocked={blocked.has(index - 1) || (routeCard === networkMap && deferred.has(id) && deferred.has(path[index - 1])) || undefined} />}
+                        {index > 0 && <i data-blocked={blockedPaths[part].has(index - 1) || (routeCard === networkMap && deferred.has(id) && deferred.has(path[index - 1])) || undefined} />}
                         <StationBadge line={line} id={id} deferred={deferred.has(id)} size={38} />
-                        {index + 1 < path.length && <i data-bottom data-blocked={blocked.has(index) || (routeCard === networkMap && deferred.has(id) && deferred.has(path[index + 1])) || undefined} />}
+                        {index + 1 < path.length && <i data-bottom data-blocked={blockedPaths[part].has(index) || (routeCard === networkMap && deferred.has(id) && deferred.has(path[index + 1])) || undefined} />}
                       </span>
-                      <span>{getStation(id).name[locale]}{deferred.has(id) && <small>{labels.deferred}</small>}</span>
+                      <span>{getStation(id).name[locale]}{deferred.has(id) && <small>{labels[reason(id)]}</small>}</span>
                     </Link>
                   </th>
-                  {columns.map(({ service, segment, start, end }) => {
+                  {columns.map(({ service, segment }) => {
                     const calls = segment.stops.includes(id);
                     return (
                       <td key={service.id} data-type={segment.type}>
-                        {index >= start && index <= end && <span className={styles.path} data-start={index === start || undefined}
-                          data-end={index === end || undefined} role="img" aria-label={calls ? labels.call : labels.pass}>
+                        {part === segment.part && index >= segment.low && index <= segment.high && <span className={styles.path} data-start={index === segment.low || undefined}
+                          data-end={index === segment.high || undefined} role="img" aria-label={calls ? labels.call : labels.pass}>
                           {calls && <i />}
                         </span>}
                       </td>

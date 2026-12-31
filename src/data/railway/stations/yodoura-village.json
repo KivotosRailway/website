@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "yodoura-village",
+  "name": {
+    "zh-Hans": "夜户浦村",
+    "zh-Hant": "夜戶浦村",
+    "en": "Yodoura Village",
+    "jp": "夜戸浦村"
+  }
+}

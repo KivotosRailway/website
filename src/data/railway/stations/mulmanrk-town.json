@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "mulmanrk-town",
+  "name": {
+    "zh-Hans": "莫拉曼尔克镇",
+    "zh-Hant": "莫拉曼爾克鎮",
+    "en": "Mulmanrk Town",
+    "jp": "モラマンルク町"
+  }
+}

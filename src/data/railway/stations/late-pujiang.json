@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "late-pujiang",
+  "name": {
+    "zh-Hans": "浦江末",
+    "zh-Hant": "浦江末",
+    "en": "Late Pujiang",
+    "jp": "浦江末"
+  }
+}

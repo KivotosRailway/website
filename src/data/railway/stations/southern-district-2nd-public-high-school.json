@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "southern-district-2nd-public-high-school",
+  "name": {
+    "zh-Hans": "南区二高",
+    "zh-Hant": "南區二高",
+    "en": "Southern District 2nd Public High School",
+    "jp": "南区第二高校"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/history.json",
+  "history": [
+    {
+      "date": "2025-01-16",
+      "text": {
+        "zh-Hans": "星野本线一期与白子线一期同时开通，两线贯通运行。",
+        "zh-Hant": "星野本線一期與白子線一期同時開通，兩線貫通運行。",
+        "en": "The first sections of the Hoshino Main Line and Shiroko Line opened with through service.",
+        "jp": "星野本線とシロコ線の第1期区間が開業し、直通運転を開始。"
+      }
+    },
+    {
+      "date": "2025-05",
+      "text": {
+        "zh-Hans": "两线合并为星野本线，南端延伸至九茨。",
+        "zh-Hant": "兩線合併為星野本線，南端延伸至九茨。",
+        "en": "The two lines merged under the Hoshino name and extended south to Jiuci.",
+        "jp": "両線が星野本線に統合され、南は九茨まで延伸。"
+      }
+    },
+    {
+      "date": "2025-11-04",
+      "text": {
+        "zh-Hans": "小野站主体工程完工，本站仅普通列车停靠。",
+        "zh-Hant": "小野站主體工程完工，本站僅普通列車停靠。",
+        "en": "The main structure of Ono, a local-only stop, was completed.",
+        "jp": "普通のみ停車する小野駅の本体工事が完了。"
+      }
+    },
+    {
+      "date": "2025-12-14",
+      "text": {
+        "zh-Hans": "九茨站导视安装完成，普通和快速列车分站台始发。",
+        "zh-Hant": "九茨站導視安裝完成，普通和快速列車分月台始發。",
+        "en": "Signage was completed at Jiuci, where local and rapid trains depart from separate platforms.",
+        "jp": "九茨駅の案内表示が完成。普通と快速は別々のホームから発車。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "little-conifer",
+  "name": {
+    "zh-Hans": "小针叶树岛",
+    "zh-Hant": "小針葉樹島",
+    "en": "Small Kuusen Saari",
+    "jp": "小針葉樹島"
+  },
+  "text": {
+    "zh-Hans": "这座岛站原先只有一条轨道。改造后，站台下方还能找到一间商店。",
+    "zh-Hant": "這座島站原先只有一條軌道。改造後，月台下方還能找到一間商店。",
+    "en": "Once a single-track stop, this island station now has a shop beneath the platforms.",
+    "jp": "かつては線路が 1 本だけの駅でした。改修後はホームの下にお店があります。"
+  },
+  "photo": "/media/news/c92d739bee7a7b56.webp"
+}

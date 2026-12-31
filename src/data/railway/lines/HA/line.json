@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "HA",
+  "code": "HA",
+  "slug": "ha",
+  "operator": "hoshino",
+  "name": {
+    "zh-Hans": "阿慈谷线",
+    "zh-Hant": "阿慈谷線",
+    "en": "Ajitani Line",
+    "jp": "阿慈谷線"
+  },
+  "badge": {
+    "color": "#fbfbc0",
+    "shape": "square"
+  }
+}

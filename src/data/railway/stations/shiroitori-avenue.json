@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "shiroitori-avenue",
+  "name": {
+    "zh-Hans": "白鸟大道",
+    "zh-Hant": "白鳥大道",
+    "en": "Shiroitori Avenue",
+    "jp": "白鳥大通り"
+  }
+}

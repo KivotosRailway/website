@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/transfers.json",
+  "station": "rokko-east",
+  "connections": [
+    {
+      "type": "walk",
+      "to": "late-pujiang",
+      "lines": [
+        "MS"
+      ],
+      "reverseLines": [
+        "HH"
+      ]
+    },
+    {
+      "type": "walk",
+      "to": "egack",
+      "lines": [
+        "SK"
+      ],
+      "reverseLines": [
+        "HH"
+      ]
+    }
+  ]
+}

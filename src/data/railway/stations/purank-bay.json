@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "purank-bay",
+  "name": {
+    "zh-Hans": "普朗克湾",
+    "zh-Hant": "普朗克灣",
+    "en": "Purank Bay",
+    "jp": "プランク湾"
+  }
+}

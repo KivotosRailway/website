@@ -1,0 +1,166 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "bauhinia-hill",
+      "number": "MS01",
+      "status": "deferred"
+    },
+    {
+      "id": "honma-himawari",
+      "number": "MS02",
+      "status": "deferred"
+    },
+    {
+      "id": "late-pujiang",
+      "number": "MS03"
+    },
+    {
+      "id": "shalingzi",
+      "number": "MS06"
+    },
+    {
+      "id": "verviers",
+      "number": "MS07"
+    },
+    {
+      "id": "bastogne",
+      "number": "MS08"
+    },
+    {
+      "id": "sasagi-uehara",
+      "number": "MS09"
+    },
+    {
+      "id": "montjoie-west",
+      "number": "MS10"
+    },
+    {
+      "id": "kr-headquarter",
+      "number": "MS11"
+    },
+    {
+      "id": "green-bridge",
+      "number": "MS12"
+    },
+    {
+      "id": "binjiang",
+      "number": "MS30"
+    },
+    {
+      "id": "xinghui",
+      "number": "MS31"
+    },
+    {
+      "id": "shenjia-lake",
+      "number": "MS32"
+    },
+    {
+      "id": "mountain-view-residence",
+      "number": "MS33"
+    },
+    {
+      "id": "mengzhou",
+      "number": "MS34"
+    },
+    {
+      "id": "east-hills",
+      "number": "MS35"
+    },
+    {
+      "id": "sandybay",
+      "number": "MS36"
+    },
+    {
+      "id": "turtle-beach",
+      "number": "MS37"
+    },
+    {
+      "id": "lemonia",
+      "number": "MS38"
+    },
+    {
+      "id": "kiseki",
+      "number": "MS04",
+      "status": "deferred"
+    },
+    {
+      "id": "nieuwport-south",
+      "number": "MS05",
+      "status": "deferred"
+    },
+    {
+      "id": "nanan-center",
+      "number": "MS13",
+      "status": "deferred"
+    },
+    {
+      "id": "frecesterhaven-south",
+      "number": "MS14",
+      "status": "deferred"
+    },
+    {
+      "id": "sunset-heights",
+      "number": "MS15",
+      "status": "deferred"
+    },
+    {
+      "id": "aurorajarvi",
+      "number": "MS16",
+      "status": "deferred"
+    },
+    {
+      "id": "etelainmeri-harbour",
+      "number": "MS17",
+      "status": "deferred"
+    },
+    {
+      "id": "etelainensaari-coast",
+      "number": "MS18",
+      "status": "deferred"
+    },
+    {
+      "id": "south-island-central",
+      "number": "MS19",
+      "status": "deferred"
+    }
+  ],
+  "paths": [
+    [
+      "bauhinia-hill",
+      "honma-himawari",
+      "late-pujiang",
+      "shalingzi",
+      "verviers",
+      "bastogne",
+      "sasagi-uehara",
+      "montjoie-west",
+      "kr-headquarter",
+      "green-bridge",
+      "binjiang",
+      "xinghui",
+      "shenjia-lake",
+      "mountain-view-residence",
+      "mengzhou",
+      "east-hills",
+      "sandybay",
+      "turtle-beach",
+      "lemonia"
+    ],
+    [
+      "late-pujiang",
+      "kiseki",
+      "nieuwport-south"
+    ],
+    [
+      "green-bridge",
+      "nanan-center",
+      "frecesterhaven-south",
+      "sunset-heights",
+      "aurorajarvi",
+      "etelainmeri-harbour",
+      "etelainensaari-coast",
+      "south-island-central"
+    ]
+  ]
+}

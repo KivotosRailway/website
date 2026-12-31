@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "hokkaido-industrial-park",
+  "name": {
+    "zh-Hans": "北海道工业园",
+    "zh-Hant": "北海道工業園",
+    "en": "Hokkaido Industrial Park",
+    "jp": "北海道工業団地"
+  }
+}

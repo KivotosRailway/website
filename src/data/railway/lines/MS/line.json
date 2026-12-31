@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "MS",
+  "code": "MS",
+  "slug": "ms",
+  "operator": "maki",
+  "name": {
+    "zh-Hans": "雪菲缓行线",
+    "zh-Hant": "雪菲缓行線",
+    "en": "Sheffy Local Line",
+    "jp": "雪菲緩行線"
+  },
+  "badge": {
+    "color": "#99c5d6",
+    "shape": "square"
+  }
+}

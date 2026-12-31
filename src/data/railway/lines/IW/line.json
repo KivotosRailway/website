@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "IW",
+  "code": "IW",
+  "slug": "iw",
+  "operator": "idyllic",
+  "name": {
+    "zh-Hans": "西部环线",
+    "zh-Hant": "西部環線",
+    "en": "Western Loop",
+    "jp": "西部環状線"
+  },
+  "badge": {
+    "color": "#ffb00a",
+    "shape": "square"
+  }
+}

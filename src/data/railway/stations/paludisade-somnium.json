@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "paludisade-somnium",
+  "name": {
+    "zh-Hans": "梦雨泽",
+    "zh-Hant": "夢雨澤",
+    "en": "Paludisade Somnium",
+    "jp": "夢雨沢"
+  }
+}

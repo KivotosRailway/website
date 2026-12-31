@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/transfers.json",
+  "station": "snowfall",
+  "connections": [
+    {
+      "type": "walk",
+      "to": "cuilin",
+      "lines": [
+        "HK"
+      ],
+      "reverseLines": [
+        "HH"
+      ]
+    }
+  ]
+}

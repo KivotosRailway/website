@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "starlight-town"
+    },
+    {
+      "id": "frecesterhaven-frecester-i-e"
+    },
+    {
+      "id": "frecesterhaven-south"
+    },
+    {
+      "id": "hokkaido-industrial-park"
+    },
+    {
+      "id": "maki-industrial-park"
+    },
+    {
+      "id": "mulmanrk-town"
+    },
+    {
+      "id": "etelainensaari-coast"
+    }
+  ],
+  "paths": [
+    [
+      "starlight-town",
+      "frecesterhaven-frecester-i-e",
+      "frecesterhaven-south"
+    ],
+    [
+      "hokkaido-industrial-park",
+      "maki-industrial-park"
+    ],
+    [
+      "mulmanrk-town",
+      "etelainensaari-coast"
+    ]
+  ]
+}

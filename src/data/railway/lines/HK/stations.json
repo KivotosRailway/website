@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "dream-bay",
+      "number": "HK16",
+      "status": "deferred"
+    },
+    {
+      "id": "ayane",
+      "number": "HK17",
+      "status": "deferred"
+    },
+    {
+      "id": "nonomi",
+      "number": "HK18",
+      "status": "deferred"
+    },
+    {
+      "id": "kusami",
+      "number": "HK19",
+      "status": "deferred"
+    },
+    {
+      "id": "abydos",
+      "number": "HK20",
+      "status": "deferred"
+    },
+    {
+      "id": "chitose",
+      "number": "HK21",
+      "status": "deferred"
+    },
+    {
+      "id": "umi",
+      "number": "HK22",
+      "status": "deferred"
+    },
+    {
+      "id": "ha-lai",
+      "number": "HK23",
+      "status": "deferred"
+    },
+    {
+      "id": "tsuda",
+      "number": "HK24",
+      "status": "deferred"
+    },
+    {
+      "id": "paludisade-somnium",
+      "number": "HK25"
+    },
+    {
+      "id": "planetfall",
+      "number": "HK26"
+    },
+    {
+      "id": "east-qizhou",
+      "number": "HK27"
+    },
+    {
+      "id": "randon",
+      "number": "HK28"
+    },
+    {
+      "id": "shui-bin-wai",
+      "number": "HK29"
+    },
+    {
+      "id": "cuilin",
+      "number": "HK30"
+    },
+    {
+      "id": "sprucehaven",
+      "number": "HK31",
+      "status": "deferred"
+    },
+    {
+      "id": "mulmanrk-town",
+      "number": "HK33",
+      "status": "deferred"
+    }
+  ]
+}

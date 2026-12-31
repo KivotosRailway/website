@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/operator.json",
+  "id": "hoshino",
+  "name": {
+    "zh-Hans": "星野铁道",
+    "zh-Hant": "星野鐵道",
+    "en": "Hoshino Railway",
+    "jp": "Hoshino Railway"
+  }
+}

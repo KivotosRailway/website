@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "diamond-islands",
+  "name": {
+    "zh-Hans": "碎钻群岛",
+    "zh-Hant": "碎鑽群島",
+    "en": "Diamond Islands",
+    "jp": "碎鑽群島"
+  }
+}

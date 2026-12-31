@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "buyao",
+  "name": {
+    "zh-Hans": "布摇草窝",
+    "zh-Hant": "布搖草窩",
+    "en": "Buyao Grassland",
+    "jp": "布揺草窩"
+  }
+}

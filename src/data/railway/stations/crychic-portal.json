@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "crychic-portal",
+  "name": {
+    "zh-Hans": "叹息门",
+    "zh-Hant": "嘆息門",
+    "en": "Crychic Portal",
+    "jp": "ため息の門"
+  }
+}

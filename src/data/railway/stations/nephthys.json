@@ -1,0 +1,11 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "nephthys",
+  "name": {
+    "zh-Hans": "奈芙蒂斯",
+    "zh-Hant": "奈芙蒂斯",
+    "en": "Nephthys",
+    "jp": "ネフティス"
+  },
+  "photo": "/media/news/8f635f9040928369.webp"
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "sprucehaven",
+  "name": {
+    "zh-Hans": "针林码头",
+    "zh-Hant": "針林碼頭",
+    "en": "Sprucehaven",
+    "jp": "針林埠頭"
+  }
+}

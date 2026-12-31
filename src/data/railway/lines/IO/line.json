@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "IO",
+  "code": "IO",
+  "slug": "io",
+  "operator": "idyllic",
+  "name": {
+    "zh-Hans": "南域线",
+    "zh-Hant": "南域線",
+    "en": "Southern Link",
+    "jp": "南域線"
+  },
+  "badge": {
+    "color": "#007b61",
+    "shape": "square"
+  }
+}

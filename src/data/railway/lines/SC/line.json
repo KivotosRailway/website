@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "SC",
+  "code": "SC",
+  "slug": "sc",
+  "operator": "other",
+  "name": {
+    "zh-Hans": "星光线",
+    "zh-Hant": "星光線",
+    "en": "Starstreak Connector",
+    "jp": "星光線"
+  },
+  "badge": {
+    "color": "#ff52a8",
+    "shape": "square"
+  }
+}

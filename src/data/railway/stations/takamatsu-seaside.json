@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "takamatsu-seaside",
+  "name": {
+    "zh-Hans": "高松海岸",
+    "zh-Hant": "高松海岸",
+    "en": "Takamatsu Seaside",
+    "jp": "高松海岸"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "verviers",
+  "name": {
+    "zh-Hans": "韦尔维耶",
+    "zh-Hant": "韋爾維耶",
+    "en": "Verviers",
+    "jp": "ヴェルヴィエ"
+  }
+}

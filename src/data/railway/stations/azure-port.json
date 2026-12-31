@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "azure-port",
+  "name": {
+    "zh-Hans": "青港",
+    "zh-Hant": "青港",
+    "en": "Azure Port",
+    "jp": "青港"
+  }
+}

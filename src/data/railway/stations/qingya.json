@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "qingya",
+  "name": {
+    "zh-Hans": "青崖",
+    "zh-Hant": "青崖",
+    "en": "Qingya",
+    "jp": "青崖"
+  },
+  "text": {
+    "zh-Hans": "前往橡子岛前的换乘站，可在这里转乘新港线。冬青线暂缓开通。",
+    "zh-Hant": "前往橡子島前的轉乘站，可在這裡轉乘新港線。冬青線暫緩開通。",
+    "en": "Change for the San Kong Line here before continuing to Tammenterhosaari. The Holly Line is not yet open.",
+    "jp": "橡子島の手前にある乗換駅です。新港線に乗り換えられます。冬青線は未開通です。"
+  }
+}

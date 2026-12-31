@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/operator.json",
+  "id": "maki",
+  "name": {
+    "zh-Hans": "真纪电铁",
+    "zh-Hant": "真紀電鐵",
+    "en": "Maki Electric Railway",
+    "jp": "Maki Electric Railway"
+  }
+}

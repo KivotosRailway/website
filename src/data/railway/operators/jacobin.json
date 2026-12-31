@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/operator.json",
+  "id": "jacobin",
+  "name": {
+    "zh-Hans": "雅各宾城际",
+    "zh-Hant": "雅各賓城際",
+    "en": "Jacobin Intercity",
+    "jp": "Jacobin Intercity"
+  }
+}

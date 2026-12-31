@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "XA",
+  "code": "A",
+  "slug": "xa",
+  "operator": "cle",
+  "name": {
+    "zh-Hans": "彗星快线A线",
+    "zh-Hant": "彗星快線A線",
+    "en": "CLE-A Line",
+    "jp": "彗星快線 A"
+  },
+  "badge": {
+    "color": "#003e87",
+    "shape": "circle"
+  }
+}

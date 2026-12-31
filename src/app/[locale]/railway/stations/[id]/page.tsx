@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
-import { getStation, lines, neighbours, openingStatus, servicesFor, stationIds, stationPath } from "@/data/railway";
+import { getStation, lines, neighbours, openingStatus, servicesFor, stationIds, stationPath } from "@/lib/railway";
 import { lineLabels } from "@/data/railway/shared/labels";
 import { getLocaleMessages, isLocale, withLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -29,7 +29,7 @@ export default async function StationPage({ params }: Props) {
   const labels = lineLabels(locale);
   const { name, photo, text } = getStation(id);
   const routes = lines.filter(line => line.stations.includes(id)).map(line => ({
-    line, index: line.stations.indexOf(id), ...openingStatus(line),
+    line, ...openingStatus(line),
   }));
   const subtitle = locale === "en" ? name["zh-Hans"] : name.en;
   return (
@@ -48,7 +48,7 @@ export default async function StationPage({ params }: Props) {
           {subtitle !== name[locale] && <span lang={locale === "en" ? "zh-Hans" : "en"}>{subtitle}</span>}
         </div>
       </header>
-      {routes.map(({ line, index, deferred, blocked }) => {
+      {routes.map(({ line, deferred, blockedAt, reason }) => {
         const closed = deferred.has(id);
         const access = line.stationInfo(id).access;
         const calls = servicesFor(line.id).flatMap(service => service.segments
@@ -61,7 +61,7 @@ export default async function StationPage({ params }: Props) {
             <Link key={station} href={withLocale(stationPath(station), locale)} data-closed={deferred.has(station) || undefined}>
               <b aria-hidden="true">{offset < 0 ? "‹" : "›"}</b>
               <StationBadge line={line} id={station} deferred={deferred.has(station)} size={38} />
-              <span>{getStation(station).name[locale]}{deferred.has(station) && <small>{labels.deferred}</small>}</span>
+              <span>{getStation(station).name[locale]}{deferred.has(station) && <small>{labels[reason(station)]}</small>}</span>
             </Link>
           ))}</div>;
         };
@@ -74,14 +74,14 @@ export default async function StationPage({ params }: Props) {
             <div className={styles.track}>
               {neighbour(-1)}
               <div className={styles.here}>
-                <i data-blocked={blocked.has(index - 1) || undefined} hidden={!neighbours(line, id, -1).length} />
+                <i data-blocked={blockedAt(id, -1) || undefined} hidden={!neighbours(line, id, -1).length} />
                 <StationBadge line={line} id={id} deferred={closed} size={50} />
-                <i data-blocked={blocked.has(index) || undefined} hidden={!neighbours(line, id, 1).length} />
+                <i data-blocked={blockedAt(id, 1) || undefined} hidden={!neighbours(line, id, 1).length} />
               </div>
               {neighbour(1)}
             </div>
             <div className={styles.calls}>
-              {closed ? labels.deferred : calls.length > 0 && <>
+              {closed ? labels[reason(id)] : calls.length > 0 && <>
                 {labels.call}
                 {calls.map(({ type }, position) => <strong key={position} data-type={type}>{labels[type]}</strong>)}
               </>}

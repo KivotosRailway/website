@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "helling-west",
+  "name": {
+    "zh-Hans": "海灵西",
+    "zh-Hant": "海靈西",
+    "en": "Helling West",
+    "jp": "ヘリング西"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "etelainmeri-harbour",
+  "name": {
+    "zh-Hans": "南海港",
+    "zh-Hant": "南海港",
+    "en": "Eteläinmeri Harbour",
+    "jp": "南海港"
+  }
+}

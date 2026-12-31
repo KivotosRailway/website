@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema0"
+        }
+      ]
+    },
+    "stations": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/__schema1"
+      }
+    },
+    "paths": {
+      "description": "支线、独立区段或环线的站序",
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema4"
+        }
+      ]
+    },
+    "sections": {
+      "default": [],
+      "description": "区间状态，双向生效",
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema6"
+        }
+      ]
+    }
+  },
+  "required": [
+    "stations"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/__schema2"
+        },
+        "number": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/__schema0"
+            }
+          ]
+        },
+        "access": {
+          "type": "object",
+          "properties": {
+            "zh-Hans": {
+              "$ref": "#/definitions/__schema0"
+            },
+            "zh-Hant": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/__schema0"
+                }
+              ]
+            },
+            "en": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/__schema0"
+                }
+              ]
+            },
+            "jp": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/__schema0"
+                }
+              ]
+            }
+          },
+          "required": [
+            "zh-Hans"
+          ],
+          "additionalProperties": false
+        },
+        "status": {
+          "default": "open",
+          "description": "车站状态，不影响列车通过",
+          "allOf": [
+            {
+              "$ref": "#/definitions/__schema3"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "__schema2": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "__schema3": {
+      "type": "string",
+      "enum": [
+        "open",
+        "deferred",
+        "suspended",
+        "planned",
+        "closed"
+      ]
+    },
+    "__schema4": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/__schema5"
+      }
+    },
+    "__schema5": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/__schema2"
+      }
+    },
+    "__schema6": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/definitions/__schema2"
+          },
+          "to": {
+            "$ref": "#/definitions/__schema2"
+          },
+          "path": {
+            "description": "多路径时指定路径序号，从 0 开始",
+            "allOf": [
+              {
+                "$ref": "#/definitions/__schema7"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/definitions/__schema3"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "__schema7": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}

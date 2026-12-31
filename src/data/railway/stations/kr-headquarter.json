@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "kr-headquarter",
+  "name": {
+    "zh-Hans": "KR总部",
+    "zh-Hant": "KR總部",
+    "en": "KR Headquarter",
+    "jp": "KR本部"
+  }
+}

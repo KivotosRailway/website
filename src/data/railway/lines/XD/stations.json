@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "d-u-central-railway-station",
+      "number": "D02"
+    },
+    {
+      "id": "southern-district-2nd-public-high-school",
+      "number": "D03"
+    },
+    {
+      "id": "east-hills",
+      "number": "D04"
+    },
+    {
+      "id": "kr-headquarter",
+      "number": "D05"
+    },
+    {
+      "id": "egack",
+      "number": "D06"
+    },
+    {
+      "id": "texel",
+      "number": "D07"
+    }
+  ],
+  "sections": [
+    {
+      "from": "d-u-central-railway-station",
+      "to": "texel",
+      "status": "deferred"
+    }
+  ]
+}

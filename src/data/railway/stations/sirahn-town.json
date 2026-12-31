@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "sirahn-town",
+  "name": {
+    "zh-Hans": "西朗镇",
+    "zh-Hant": "西朗鎮",
+    "en": "Sirahn Town",
+    "jp": "西朗町"
+  }
+}

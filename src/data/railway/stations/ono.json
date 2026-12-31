@@ -1,0 +1,11 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "ono",
+  "name": {
+    "zh-Hans": "小野",
+    "zh-Hant": "小野",
+    "en": "Ono",
+    "jp": "小野"
+  },
+  "photo": "/media/news/87ad0f3ddfc5a88b.webp"
+}

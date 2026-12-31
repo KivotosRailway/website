@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "shenjia-lake",
+  "name": {
+    "zh-Hans": "申嘉湖",
+    "zh-Hant": "申嘉湖",
+    "en": "Shenjia Lake",
+    "jp": "申嘉湖"
+  }
+}

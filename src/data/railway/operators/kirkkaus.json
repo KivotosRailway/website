@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/operator.json",
+  "id": "kirkkaus",
+  "name": {
+    "zh-Hans": "科里考斯交通",
+    "zh-Hant": "科里考斯交通",
+    "en": "Kirkkaus Transport Network"
+  }
+}

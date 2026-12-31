@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "planetfall",
+  "name": {
+    "zh-Hans": "星陨",
+    "zh-Hant": "星隕",
+    "en": "Planetfall",
+    "jp": "星隕"
+  }
+}

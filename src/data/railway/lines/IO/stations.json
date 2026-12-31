@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "larkshead",
+      "number": "IO10"
+    },
+    {
+      "id": "oakhurst",
+      "number": "IO11"
+    },
+    {
+      "id": "yukinoshita",
+      "number": "IO12"
+    },
+    {
+      "id": "sogo",
+      "number": "IO13"
+    }
+  ],
+  "sections": [
+    {
+      "from": "larkshead",
+      "to": "sogo",
+      "status": "deferred"
+    }
+  ]
+}

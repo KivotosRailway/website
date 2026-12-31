@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/__schema0"
+      },
+      "description": "相册引用的本站线路车站 ID"
+    }
+  },
+  "required": [
+    "stations"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    }
+  }
+}

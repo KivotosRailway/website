@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/operator.json",
+  "id": "prism",
+  "name": {
+    "zh-Hans": "棱镜轨道交通",
+    "zh-Hant": "稜鏡軌道交通",
+    "en": "Prism Rail Transit",
+    "jp": "Prism Rail Transit"
+  }
+}

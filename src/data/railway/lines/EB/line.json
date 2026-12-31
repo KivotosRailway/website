@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "EB",
+  "code": "EB",
+  "slug": "eb",
+  "operator": "erail",
+  "name": {
+    "zh-Hans": "博民线",
+    "zh-Hant": "博民線",
+    "en": "Bonming Line",
+    "jp": "博民線"
+  },
+  "badge": {
+    "color": "#329485",
+    "shape": "square"
+  }
+}

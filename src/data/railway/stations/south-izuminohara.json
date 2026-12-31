@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "south-izuminohara",
+  "name": {
+    "zh-Hans": "南泉野原",
+    "zh-Hant": "南泉野原",
+    "en": "South Izuminohara",
+    "jp": "南泉野原"
+  }
+}

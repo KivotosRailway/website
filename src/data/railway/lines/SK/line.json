@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "SK",
+  "code": "SK",
+  "slug": "sk",
+  "operator": "mtrsk",
+  "name": {
+    "zh-Hans": "新港线",
+    "zh-Hant": "新港線",
+    "en": "San Kong Line",
+    "jp": "新港線"
+  },
+  "badge": {
+    "color": "#b02446",
+    "shape": "square"
+  }
+}

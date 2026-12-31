@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/stations.json",
+  "stations": [
+    {
+      "id": "starland",
+      "number": "MK01"
+    },
+    {
+      "id": "kokona",
+      "number": "MK02"
+    },
+    {
+      "id": "maki-industrial-park",
+      "number": "MK03"
+    },
+    {
+      "id": "green-bridge",
+      "number": "MK04"
+    },
+    {
+      "id": "nanan-center",
+      "number": "MK05"
+    },
+    {
+      "id": "jade-city",
+      "number": "MK06"
+    },
+    {
+      "id": "takamatsu-seaside",
+      "number": "MK07"
+    },
+    {
+      "id": "mulmanrk-town",
+      "number": "MK09"
+    },
+    {
+      "id": "sirahn-town",
+      "number": "MK08",
+      "status": "deferred"
+    }
+  ],
+  "paths": [
+    [
+      "starland",
+      "kokona",
+      "maki-industrial-park",
+      "green-bridge",
+      "nanan-center",
+      "jade-city",
+      "takamatsu-seaside",
+      "mulmanrk-town"
+    ],
+    [
+      "takamatsu-seaside",
+      "sirahn-town"
+    ]
+  ]
+}

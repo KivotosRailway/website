@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/station.json",
+  "id": "sunset-heights",
+  "name": {
+    "zh-Hans": "日落高地",
+    "zh-Hant": "日落高地",
+    "en": "Auringonlasku Heights",
+    "jp": "日落高地"
+  },
+  "text": {
+    "zh-Hans": "从这里到南岛中央，列车沿原日出平原环线的东半环行驶。",
+    "zh-Hant": "從這裡到南島中央，列車沿原日出平原環線的東半環行駛。",
+    "en": "Trains follow the eastern half of the former Sunrise Plains Loop from here to Eteläinensaari Central.",
+    "jp": "ここから南島中央までは、旧日出平原環状線の東半分を走ります。"
+  }
+}

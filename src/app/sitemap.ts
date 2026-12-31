@@ -1,4 +1,4 @@
-import { lines, stationIds, stationPath } from "@/data/railway";
+import { lines, stationIds, stationPath } from "@/lib/railway";
 import type { MetadataRoute } from "next";
 import { getNewsList } from "@/data/news";
 import { getPolicySlugs } from "@/data/policy";

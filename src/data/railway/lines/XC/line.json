@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/line.json",
+  "id": "XC",
+  "code": "C",
+  "slug": "xc",
+  "operator": "cle",
+  "name": {
+    "zh-Hans": "彗星快线C线",
+    "zh-Hant": "彗星快線C線",
+    "en": "CLE-C Line",
+    "jp": "彗星快速C線"
+  },
+  "badge": {
+    "color": "#ff0000",
+    "shape": "circle"
+  }
+}
