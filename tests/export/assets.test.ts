@@ -83,6 +83,13 @@ test("the exported guides contain local maps, photos and working links in each l
         }
         const hoshino = await readFile(path.join("out", locale, "railway/hh/index.html"), "utf8");
         assert.equal(hoshino.match(/data-station="HH/g)?.length, 31);
+        assert.ok(!hoshino.includes("普通 · 21站"));
+        assert.ok(hoshino.includes('/media/railway/preview/jiuci.webp'));
+        for (const route of lines) {
+          for (const id of [route.coverStation, ...route.gallery]) {
+            await access("out/media/railway/preview/" + (id ?? "railway-hero") + ".webp");
+          }
+        }
         assert.ok(hoshino.includes('href="/media/railway/hh.png"'));
         for (const code of ["HH24", "XA", "MS", "SK"]) {
           assert.ok(hoshino.includes('data-code="' + code + '"'), code);
@@ -96,7 +103,11 @@ test("the exported guides contain local maps, photos and working links in each l
         for (const id of stationIds) {
           assert.ok(stationLinks.has(id));
           const station = await readFile(path.join("out", locale, stationPath(id), "index.html"), "utf8");
-          assert.ok(station.includes('aria-current="page"'));
+          assert.ok(!station.includes("<details"));
+          if (id === "texel") {
+            const codes = [...station.matchAll(/data-code="([^"]+)"/g)].slice(0, 4).map(match => match[1]);
+            assert.deepEqual(codes, ["D07", "HH22", "IW04", "SK20"]);
+          }
           if (id === "starlight-town") {
             for (const route of ["ks", "hh"]) assert.ok(station.includes(withLocale("/railway/" + route + "#" + id, locale)));
           }

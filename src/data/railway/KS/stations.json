@@ -33,7 +33,8 @@
     },
     "transfers": [
       {
-        "line": "BRT"
+        "line": "BRT",
+        "exit": true
       }
     ]
   },

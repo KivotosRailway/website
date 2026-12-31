@@ -17,7 +17,9 @@
 
 按线路顺序排列 stations.json，每站一条记录。id 是稳定标识；number 是本站在线路上的完整站号，可省略。改号只改 number；调整站序移动整条记录。出站提示用 access。名称、介绍等译文使用 zh-Hans、zh-Hant、en、jp。photo 使用站内图片路径。
 
-换乘线路用 transfers 数组，例如 [{"line":"XA"},{"line":"MS"}]。站外换乘可在对应项加 via，按四种语言填写提示。同一 id 在两条已配置站序的线路中会自动显示互相换乘，不要重复添加。线路颜色来自各线 line.json，其他标志在 [shared/symbols.json](shared/symbols.json) 配置，shape 为 circle 时使用圆形，text 可覆盖图标文字。
+更换线路封面或相册照片后，运行 `corepack pnpm exec tsx scripts/railway-previews.mts` 并一并提交 public/media/railway/preview 下的预览图。
+
+换乘线路用 transfers 数组，例如 [{"line":"XA"},{"line":"MS"}]。出站换乘用 {"line":"BRT","exit":true}，前往其他车站用 {"line":"MS","station":"late-pujiang"}，系统会自动生成反向换乘。站外换乘显示在竖线右侧，站内和站外分别按可见线路编号排序。同一 id 在两条已配置站序的线路中会自动显示互相换乘，不要重复添加。线路颜色来自各线 line.json，其他标志在 [shared/symbols.json](shared/symbols.json) 配置，shape 为 circle 时使用圆形，text 可覆盖图标文字。
 
 只有 id 和站号、没有 name 的站是共用站。星光镇、碎云工业园、南岛中央的站名、照片和公共介绍统一在 [shared/stations.json](shared/stations.json) 修改。每条线仍独立维护站号和换乘。新增共站时把基础资料移入 shared，两线使用同一 id。例：星光镇在 HH 是 HH29，在 KS 是 KS03。
 

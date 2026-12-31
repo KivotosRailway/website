@@ -47,22 +47,6 @@ export default async function StationPage({ params }: Props) {
           <h1>{name[locale]}</h1>
           {subtitle !== name[locale] && <span lang={locale === "en" ? "zh-Hans" : "en"}>{subtitle}</span>}
         </div>
-        <details className={styles.picker}>
-          <summary>{labels.otherStations}</summary>
-          <div>
-            {routes.map(({ line }) => (
-              <section key={line.id}>
-                <strong>{line.stories[locale].title}</strong>
-                {line.stations.map(station => (
-                  <Link key={station} prefetch={false} aria-current={station === id ? "page" : undefined}
-                    href={withLocale(stationPath(station), locale)}>
-                    <span>{line.stationNumbers[station]}</span>{getStation(station).name[locale]}
-                  </Link>
-                ))}
-              </section>
-            ))}
-          </div>
-        </details>
       </header>
       {routes.map(({ line, index, deferred, blocked }) => {
         const closed = deferred.has(id);

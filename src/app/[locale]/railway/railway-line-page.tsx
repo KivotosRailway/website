@@ -8,6 +8,8 @@ import type { CSSProperties } from "react";
 import { getLocaleMessages, type Locale, withLocale } from "@/lib/i18n";
 import styles from "./line.module.css";
 
+const preview = (id = "railway-hero") => "/media/railway/preview/" + id + ".webp";
+
 type Props = {
   locale: Locale;
   line: typeof lines[number];
@@ -33,21 +35,26 @@ export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
   }));
   const stats = [
     line.lengthKm && `${line.lengthKm} km`, line.vehicle, line.maxSpeed && `${line.maxSpeed} km/h`,
-    ...services.flatMap(service => service.segments.filter(segment => segment.line.id === line.id && !service.example)
-      .map(segment => `${labels[segment.type]} · ${segment.stops.length}${labels.count}`)),
-  ].filter(Boolean);
+    !active.length && labels.deferred,
+  ].filter((stat): stat is string => typeof stat === "string" && stat.length > 0);
   const { history, routeCard, original, report } = line;
   return (
     <main className={`title-page ${styles.line}`} style={{ "--line-color": active.length ? line.color : "var(--muted)" } as CSSProperties}>
       <div className="masthead">
-        <div className="masthead-media" style={{ backgroundImage: `url("${line.coverStation ? getStation(line.coverStation).photo : "/pages/railway-hero.webp"}")` }} />
+        <div className="masthead-media">
+          <picture>
+            <source media="(max-width: 720px)" srcSet={preview(line.coverStation)} />
+            <Image src={line.coverStation ? getStation(line.coverStation).photo! : "/pages/railway-hero.webp"}
+              fill alt="" unoptimized loading="eager" fetchPriority="high" style={{ objectPosition: "left top" }} />
+          </picture>
+        </div>
         <div className="masthead-copy">
           <PageBreadcrumb ariaLabel={common.pagePosition} items={[
             { label: common.home, href: "/" }, { label: header.nav[2], href: "/railway" }, { label: title },
           ]} />
           <h1><Badge code={line.id} deferred={!active.length} />{title}</h1>
           <p>{routeCard === networkMap ? line.stories[locale].description : <>{endpoints[0].name[locale]} {blocked.size || deferred.size ? "—" : "↔"} {endpoints[endpoints.length - 1].name[locale]}</>}</p>
-          <div className={styles.stats}><span>{stations.length}{labels.count}</span>{!active.length && <span>{labels.deferred}</span>}{stats.map((stat, index) => <span key={index}>{stat}</span>)}</div>
+          {stats.length > 0 && <div className={styles.stats}>{stats.map(stat => <span key={stat}>{stat}</span>)}</div>}
         </div>
       </div>
       <div className="guide">
@@ -94,7 +101,7 @@ export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
                       </td>
                     );
                   })}
-                  <td>{!deferred.has(id) && <Transfers line={line} id={id} locale={locale} compact />}</td>
+                  <td>{!deferred.has(id) && <Transfers line={line} id={id} locale={locale} />}</td>
                 </tr>
               ))}</tbody>
             </table>
@@ -106,9 +113,9 @@ export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
         {gallery.length > 0 && <section>
           <h2>{labels.photos}</h2>
           <div className={styles.gallery}>
-            {gallery.map(({ name, photo }) => (
+            {gallery.map(({ id, name, photo }) => (
               <a key={name.en} href={photo} target="_blank" rel="noreferrer">
-                <Image src={photo!} width={480} height={270} alt="" unoptimized />{name[locale]} ↗
+                <Image src={preview(id)} width={480} height={270} alt="" unoptimized loading="lazy" />{name[locale]} ↗
               </a>
             ))}
           </div>

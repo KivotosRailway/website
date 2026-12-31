@@ -16,7 +16,8 @@ import shared from "./shared/stations.json";
 
 type Translation = Record<Locale, string>;
 type Station = { id: string; name: Translation; text?: Translation; photo?: string };
-type Stop = { id: string; number?: string; transfers?: { line: string; via?: Translation }[]; access?: Translation } & Partial<Station>;
+type Transfer = { line: string; station?: string; exit?: boolean; via?: Translation };
+type Stop = { id: string; number?: string; transfers?: Transfer[]; access?: Translation } & Partial<Station>;
 
 const stations: Station[] = [...shared, ...mapStations];
 
@@ -75,8 +76,11 @@ export const networkLines = network.map(({ id, title, operator, stops, paths, de
     gallery: [], original: null, report: null, exampleNumbers: false, routeCard: networkMap,
   }, stops, []);
 });
-export const lines = [southeastern, hoshino, ...networkLines];
-export const railwayDirectory = [...lines, hm, uw];
+const symbolsByCode: Record<string, { text?: string; color: string }> = symbols;
+const displayCode = (code: string) => symbolsByCode[code]?.text ?? code;
+const alphabetic = (first: { id: string }, second: { id: string }) => displayCode(first.id).localeCompare(displayCode(second.id), "en");
+export const lines = [southeastern, hoshino, ...networkLines].sort(alphabetic);
+export const railwayDirectory = [...lines, hm, uw].sort(alphabetic);
 
 export function linePaths(line: typeof lines[number]) {
   return line.paths ?? [line.stations];
@@ -195,6 +199,44 @@ export function servicesFor(id: string) {
 }
 
 export const stationIds = [...new Set(lines.flatMap(line => line.stations))];
+
+const connections = new Map<string, Transfer[]>();
+function addConnection(id: string, transfer: Transfer) {
+  const entries = connections.get(id) ?? [];
+  entries.push(transfer);
+  connections.set(id, entries);
+}
+
+for (const route of lines) {
+  const { deferred } = openingStatus(route);
+  for (const id of route.stations) {
+    if (deferred.has(id)) continue;
+    addConnection(id, { line: route.id });
+    for (const transfer of route.stationInfo(id).transfers ?? []) {
+      if (transfer.station) {
+        const target = lines.find(item => item.id === transfer.line);
+        if (!target?.stations.includes(transfer.station)) throw new Error("Invalid transfer at " + id);
+        if (openingStatus(target).deferred.has(transfer.station)) continue;
+        addConnection(transfer.station, { line: route.id, station: id });
+      }
+      addConnection(id, transfer);
+    }
+  }
+}
+
+export function transfersFor(id: string, current: string) {
+  const direct = new Map<string, Transfer>();
+  const outside = new Map<string, Transfer>();
+  for (const entry of connections.get(id) ?? []) {
+    if (entry.line === current) continue;
+    const group = entry.station || entry.via || entry.exit ? outside : direct;
+    group.set(entry.line, entry);
+  }
+  for (const code of outside.keys()) direct.delete(code);
+  const sorted = (group: Map<string, Transfer>) => [...group.values()].sort((first, second) =>
+    displayCode(first.line).localeCompare(displayCode(second.line), "en"));
+  return { direct: sorted(direct), outside: sorted(outside) };
+}
 export function stationPath(id: string) {
   return "/railway/stations/" + id;
 }

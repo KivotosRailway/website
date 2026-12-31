@@ -148,21 +148,11 @@
     "transfers": [
       {
         "line": "MS",
-        "via": {
-          "zh-Hans": "浦江末站",
-          "zh-Hant": "浦江末站",
-          "en": "Late Pujiang Station",
-          "jp": "浦江末駅"
-        }
+        "station": "late-pujiang"
       },
       {
         "line": "SK",
-        "via": {
-          "zh-Hans": "埃加克站",
-          "zh-Hant": "埃加克站",
-          "en": "Egack Station",
-          "jp": "埃加克駅"
-        }
+        "station": "egack"
       }
     ]
   },
@@ -188,12 +178,7 @@
     "transfers": [
       {
         "line": "HK",
-        "via": {
-          "zh-Hans": "翠林站",
-          "zh-Hant": "翠林站",
-          "en": "Cuilin Station",
-          "jp": "翠林駅"
-        }
+        "station": "cuilin"
       }
     ]
   },
@@ -218,7 +203,8 @@
     },
     "transfers": [
       {
-        "line": "BRT"
+        "line": "BRT",
+        "exit": true
       }
     ]
   },

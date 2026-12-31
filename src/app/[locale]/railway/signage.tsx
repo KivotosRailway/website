@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { type Locale, withLocale } from "@/lib/i18n";
-import { openingStatus, lines, railwayDirectory, stationNumber } from "@/data/railway";
+import { getStation, transfersFor, lines, railwayDirectory, stationNumber } from "@/data/railway";
 import { lineLabels } from "@/data/railway/shared/labels";
 import symbols from "@/data/railway/shared/symbols.json";
 import styles from "./signage.module.css";
@@ -36,19 +36,23 @@ export function StationBadge({ line, id, deferred, size = 44 }: { line: Route; i
   return <Badge code={line.id} number={number} deferred={deferred} size={size} />;
 }
 
-export function Transfers({ line, id, locale, compact = false }: { line: Route; id: string; locale: Locale; compact?: boolean }) {
-  const shared = lines.filter(item => item.id !== line.id && item.stations.includes(id) && !openingStatus(item).deferred.has(id));
-  const items = [...shared.map(item => ({ line: item.id, via: undefined })), ...(line.stationInfo(id).transfers ?? [])];
-  if (!items.length) return null;
-  return <span className={compact ? styles.icons : styles.list}>
-    {!compact && <strong>{lineLabels(locale).transfers}</strong>}
-    {items.map(({ line: code, via }) => {
-      const destination = railwayDirectory.find(item => item.id === code);
-      const name = destination?.stories[locale].title ?? catalog[code]?.name?.[locale] ?? code;
-      const content = <><Badge code={code} size={compact ? 28 : 34} />
-        {!compact && <span>{name}{via && <small>{via[locale]}</small>}</span>}</>;
-      return destination ? <Link key={code} href={withLocale(destination.href + (via ? "" : "#" + id), locale)} aria-label={name} title={name}>{content}</Link>
-        : <span key={code} title={name}>{content}</span>;
-    })}
+export function Transfers({ line, id, locale }: { line: Route; id: string; locale: Locale }) {
+  const { direct, outside } = transfersFor(id, line.id);
+  if (!direct.length && !outside.length) return null;
+  const exit = lineLabels(locale).exitTransfer;
+  const icon = ({ line: code, station, via, exit: walk }: typeof direct[number]) => {
+    const destination = railwayDirectory.find(item => item.id === code);
+    const name = destination?.stories[locale].title ?? catalog[code]?.name?.[locale] ?? code;
+    const note = station ? getStation(station).name[locale] : via?.[locale] ?? (walk ? exit : undefined);
+    const title = note ? [name, exit, note !== exit && note].filter(Boolean).join(" · ") : name;
+    const content = <><Badge code={code} size={28} />{note && <small>{note}</small>}</>;
+    if (!destination) return <span key={code} title={title}>{content}</span>;
+    const anchor = station ?? (via ? undefined : id);
+    return <Link key={code} href={withLocale(destination.href + (anchor ? "#" + anchor : ""), locale)}
+      aria-label={title} title={title}>{content}</Link>;
+  };
+  return <span className={styles.icons}>
+    {direct.length > 0 && <span>{direct.map(icon)}</span>}
+    {outside.length > 0 && <span className={styles.outside} role="group" aria-label={exit}>{outside.map(icon)}</span>}
   </span>;
 }

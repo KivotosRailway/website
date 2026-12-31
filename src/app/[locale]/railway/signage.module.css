@@ -6,13 +6,16 @@
 }
 
 .badge { font-family: Bahnschrift, "DINish", "DIN Alternate", "Noto Sans", sans-serif; flex: none; vertical-align: middle; }
-.icons { display: flex; flex-wrap: wrap; gap: 5px; margin-left: auto; justify-content: flex-end; max-width: 100px; flex-shrink: 0; }
-.icons > * { display: flex; align-items: center; }
+.icons, .icons > span { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+.icons { padding-block: 4px; }
+.icons > span { flex-wrap: wrap; min-width: 28px; }
+.icons .outside { border-inline-start: 1px solid var(--muted); padding-inline-start: 5px; min-width: 34px; }
+.icons .outside > * { display: grid; justify-items: center; max-width: 100%; min-width: 0; }
+.icons small { color: var(--muted); font-size: 11px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
 .icons a:hover { transform: translateY(-2px); }
-.list { display: block; margin-block: 12px; }
-.list > :not(strong) { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-.list small { display: block; color: var(--muted); margin-top: 3px; }
 @media(max-width: 760px) {
-  .icons { gap: 4px; max-width: 83px; }
-  .icons .badge { width: 25px; height: 25px; }
+  .icons, .icons > span { gap: 3px; }
+  .icons > span { min-width: 24px; }
+  .icons .outside { padding-inline-start: 3px; min-width: 28px; }
+  .icons .badge { width: 24px; height: 24px; }
 }
