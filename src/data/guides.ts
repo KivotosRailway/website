@@ -15,6 +15,7 @@ type Guides = {
   railway: Story & {
     openMap: string;
     stories: string;
+    articles: string;
   };
   city: Story & { places: Record<keyof typeof cityPhotos, Story> };
   join: Story & {
@@ -34,6 +35,7 @@ export const guides: Record<Locale, Guides> = {
       description: "KR 服务器主世界线路图。选择线路查看站号、沿途车站和换乘信息，灰色标识表示暂缓开通。",
       openMap: "查看高清线路图",
       stories: "线路一览",
+      articles: "往期线路报道",
     },
     city: {
       title: "走出车站，看看沿途风景",
@@ -62,6 +64,7 @@ export const guides: Record<Locale, Guides> = {
       description: "KR 伺服器主世界路線圖。選擇路線查看站號、沿途車站和轉乘資訊，灰色標記表示暫緩開通。",
       openMap: "查看高畫質路線圖",
       stories: "路線一覽",
+      articles: "過往路線報導",
     },
     city: {
       title: "走出車站，看看沿途風景",
@@ -90,6 +93,7 @@ export const guides: Record<Locale, Guides> = {
       description: "Explore the KR Overworld network. Select a line for station numbers and transfers. Grey marks stations and sections not yet open.",
       openMap: "Open full-size map",
       stories: "Railway lines",
+      articles: "Past railway reports",
     },
     city: {
       title: "Beyond the station",
@@ -118,6 +122,7 @@ export const guides: Record<Locale, Guides> = {
       description: "KR サーバーのメインワールド路線図です。路線を選ぶと駅番号や乗換案内を確認できます。グレーは未開業の駅・区間です。",
       openMap: "路線図を原寸で見る",
       stories: "路線一覧",
+      articles: "過去の路線記事",
     },
     city: {
       title: "駅を出て、沿線の街へ",

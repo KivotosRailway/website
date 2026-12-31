@@ -1,4 +1,11 @@
-.line h1 { display: flex; align-items: center; gap: 16px; }
+.line h1 { display: flex; align-items: center; gap: 16px; text-wrap: balance; overflow-wrap: anywhere; }
+.line :global(.page-breadcrumb) { flex-wrap: wrap; }
+.line :global(.masthead) h1:lang(en) { font-size: clamp(26px, 3vw, 42px); gap: 10px; }
+@media (min-width: 721px) and (max-width: 1050px) {
+  .line :global(.masthead .masthead-copy) { width: 40%; }
+  .line :global(.masthead-media) { left: 44%; }
+  .line :global(.masthead) h1 { font-size: 30px; }
+}
 .line :global(.guide) { gap: clamp(36px, 5vw, 72px); grid-template-columns: minmax(0, 1fr); }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font-size: 14px; color: var(--muted); }
 .line img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 14px; }
@@ -42,10 +49,14 @@
 @media (max-width: 760px) {
   .route { font-size: 14px; }
   .route thead th { font-size: 12px; }
-  .route thead th:first-child { width: 46%; padding-left: 5px; }
-  .route thead th:last-child { width: 28%; padding-right: 0; }
+  .route thead th:first-child { width: auto; padding-left: 5px; }
+  .route thead th[data-service] { width: clamp(38px, 11vw, 60px); }
+  .route thead th:last-child { width: clamp(66px, 21vw, 140px); padding-right: 0; }
+  .route thead th:first-child:nth-last-child(2) { width: 65%; }
   .route td:last-child { padding-right: 0; }
   .stop { min-height: 50px; gap: 7px; padding-left: 3px; }
+  .stop > span:last-child { padding-block: 6px; text-wrap: pretty; }
+  .stop:lang(en) { font-size: clamp(13px, 3.6vw, 14px); }
   .track, .track svg { width: 34px; }
   .track svg { height: 34px; }
   .gallery, .history li { grid-template-columns: 1fr; }

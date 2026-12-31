@@ -1,5 +1,5 @@
 import { Badge } from "./signage";
-import { networkMap, railwayDirectory } from "@/data/railway";
+import { networkMap, railwayArticles, railwayDirectory } from "@/data/railway";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,6 +45,12 @@ export default async function RailwayPage({ params }: { params: Promise<{ locale
             </Link>
           ))}
         </div>
+      </section>
+      <section aria-labelledby="railway-articles">
+        <div className="guide-heading"><h2 id="railway-articles">{railway.articles}</h2></div>
+        {railwayArticles.map(({ id, href, stories }) => (
+          <p key={id}><Link className="guide-link" href={withLocale(href, locale)}>{stories[locale].title} →</Link></p>
+        ))}
       </section>
     </SimpleTitlePage>
   );

@@ -78,9 +78,16 @@ export const networkLines = network.map(({ id, title, operator, stops, paths, de
 });
 const symbolsByCode: Record<string, { text?: string; color: string }> = symbols;
 const displayCode = (code: string) => symbolsByCode[code]?.text ?? code;
-const alphabetic = (first: { id: string }, second: { id: string }) => displayCode(first.id).localeCompare(displayCode(second.id), "en");
+function compareCodes(first: string, second: string) {
+  const left = displayCode(first);
+  const right = displayCode(second);
+  const priority = Number(/^[a-z]$/i.test(right)) - Number(/^[a-z]$/i.test(left));
+  return priority || left.localeCompare(right, "en");
+}
+const alphabetic = (first: { id: string }, second: { id: string }) => compareCodes(first.id, second.id);
 export const lines = [southeastern, hoshino, ...networkLines].sort(alphabetic);
-export const railwayDirectory = [...lines, hm, uw].sort(alphabetic);
+export const railwayDirectory = lines;
+export const railwayArticles = [hm, uw];
 
 export function linePaths(line: typeof lines[number]) {
   return line.paths ?? [line.stations];
@@ -234,7 +241,7 @@ export function transfersFor(id: string, current: string) {
   }
   for (const code of outside.keys()) direct.delete(code);
   const sorted = (group: Map<string, Transfer>) => [...group.values()].sort((first, second) =>
-    displayCode(first.line).localeCompare(displayCode(second.line), "en"));
+    compareCodes(first.line, second.line));
   return { direct: sorted(direct), outside: sorted(outside) };
 }
 export function stationPath(id: string) {

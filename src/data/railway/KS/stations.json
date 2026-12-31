@@ -5,13 +5,13 @@
     "name": {
       "zh-Hans": "绿桥",
       "zh-Hant": "綠橋",
-      "en": "Green Bridge",
+      "en": "Greenbridge Rift",
       "jp": "グリーンブリッジ"
     },
     "text": {
       "zh-Hans": "从绿桥社区西侧出发。车站位于 KR 总部东南方，可换乘雪菲缓行线。",
       "zh-Hant": "從綠橋社區西側出發。車站位於 KR 總部東南方，可轉乘雪菲緩行線。",
-      "en": "The line starts west of Green Bridge, southeast of KR headquarters. Change here for the Xuefei Local Line.",
+      "en": "The line starts west of Greenbridge Rift, southeast of KR headquarters. Change here for the Sheffy Local Line.",
       "jp": "KR 本部の南東、グリーンブリッジ地区の西側が起点です。雪菲緩行線に乗り換えられます。"
     },
     "photo": "/media/news/1494330dcb1c3239.webp"
@@ -22,13 +22,13 @@
     "name": {
       "zh-Hans": "滨江",
       "zh-Hant": "濱江",
-      "en": "Binjiang",
+      "en": "Riverside",
       "jp": "浜江"
     },
     "text": {
       "zh-Hans": "车站位于滨江社区南侧，可在这里换乘快速公交（BRT）。",
       "zh-Hant": "車站位於濱江社區南側，可在這裡轉乘快捷公車（BRT）。",
-      "en": "On the south side of Binjiang, change here for bus rapid transit (BRT).",
+      "en": "On the south side of Riverside, change here for bus rapid transit (BRT).",
       "jp": "浜江地区の南側にあり、BRT に乗り換えられます。"
     },
     "transfers": [
@@ -48,7 +48,7 @@
     "name": {
       "zh-Hans": "大针叶树岛",
       "zh-Hant": "大針葉樹島",
-      "en": "Great Conifer Island",
+      "en": "Great Kuusen Saari",
       "jp": "大針葉樹島"
     },
     "text": {
@@ -65,7 +65,7 @@
     "name": {
       "zh-Hans": "小针叶树岛",
       "zh-Hant": "小針葉樹島",
-      "en": "Little Conifer Island",
+      "en": "Small Kuusen Saari",
       "jp": "小針葉樹島"
     },
     "text": {
@@ -82,13 +82,13 @@
     "name": {
       "zh-Hans": "日落高地",
       "zh-Hant": "日落高地",
-      "en": "Sunset Heights",
+      "en": "Auringonlasku Heights",
       "jp": "日落高地"
     },
     "text": {
       "zh-Hans": "从这里到南岛中央，列车沿原日出平原环线的东半环行驶。",
       "zh-Hant": "從這裡到南島中央，列車沿原日出平原環線的東半環行駛。",
-      "en": "Trains follow the eastern half of the former Sunrise Plains Loop from here to South Island Central.",
+      "en": "Trains follow the eastern half of the former Sunrise Plains Loop from here to Eteläinensaari Central.",
       "jp": "ここから南島中央までは、旧日出平原環状線の東半分を走ります。"
     }
   },
@@ -98,13 +98,13 @@
     "name": {
       "zh-Hans": "霜星·海兰德米花分校",
       "zh-Hant": "霜星·海蘭德米花分校",
-      "en": "Froststar · Highland Beika Campus",
+      "en": "Frostnova · Highland Railway Academy Beika Branch",
       "jp": "霜星・ハイランダー米花分校"
     },
     "text": {
       "zh-Hans": "地面的站厅连接霜星镇和米花，站台藏在地下。无障碍电梯位于车站南侧。",
       "zh-Hant": "地面的站廳連接霜星鎮和米花，月台藏在地下。無障礙電梯位於車站南側。",
-      "en": "A street-level concourse connects Froststar and Beika above the underground platforms. The lift is on the south side.",
+      "en": "A street-level concourse connects Frostnova and Beika above the underground platforms. The lift is on the south side.",
       "jp": "霜星鎮と米花を結ぶ地上のコンコースから地下ホームへ。エレベーターは駅の南側にあります。"
     },
     "photo": "/media/news/536e1287cef48880.webp"
@@ -123,10 +123,10 @@
       "jp": "青崖"
     },
     "text": {
-      "zh-Hans": "前往橡子岛前的换乘站，可在这里转乘新港线或冬青线。",
-      "zh-Hant": "前往橡子島前的轉乘站，可在這裡轉乘新港線或冬青線。",
-      "en": "Change for the Xingang or Dongqing line before continuing to Acorn Island.",
-      "jp": "橡子島の手前にある乗換駅です。新港線と冬青線に接続します。"
+      "zh-Hans": "前往橡子岛前的换乘站，可在这里转乘新港线。冬青线暂缓开通。",
+      "zh-Hant": "前往橡子島前的轉乘站，可在這裡轉乘新港線。冬青線暫緩開通。",
+      "en": "Change for the San Kong Line here before continuing to Tammenterhosaari. The Holly Line is not yet open.",
+      "jp": "橡子島の手前にある乗換駅です。新港線に乗り換えられます。冬青線は未開通です。"
     }
   },
   {
@@ -135,7 +135,7 @@
     "name": {
       "zh-Hans": "橡子岛",
       "zh-Hant": "橡子島",
-      "en": "Acorn Island",
+      "en": "Tammenterhosaari",
       "jp": "橡子島"
     },
     "text": {
@@ -152,7 +152,7 @@
     "name": {
       "zh-Hans": "南岛东",
       "zh-Hant": "南島東",
-      "en": "South Island East",
+      "en": "Eteläinensaari East",
       "jp": "南島東"
     },
     "text": {

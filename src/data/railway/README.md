@@ -2,7 +2,7 @@
 
 主世界图来自 Figma Route Map 节点 14880:1101，版本 2438380503627777868。原图 public/media/railway/network.png，缩略图 public/pages/railway-map.webp。
 
-图例中的新增线路由 network.ts 注册，各线维护 line.json 和 stations.json。共用站名见 shared/map-stations.json 和既有车站资料。paths 按区段列出站点 ID，支线共用分岔站，环线首尾重复同一 ID，独立区段不得拼接。无编号时省略 number；灰色站点按该线路暂缓开通处理。图中无交路资料时不生成班次。
+线路名、运营方、站名和站号以网站当前主世界线路图的可见标注为准，更新时核对中英文。旧新闻不作为现行线路名的依据。图例中的新增线路由 network.ts 注册，各线维护 line.json 和 stations.json。共用站名见 shared/map-stations.json 和既有车站资料。paths 按区段列出站点 ID，支线共用分岔站，环线首尾重复同一 ID，独立区段不得拼接。无编号时省略 number；灰色站点按该线路暂缓开通处理。图中无交路资料时不生成班次。
 
 先找线路目录：[KS 东南主线](KS/) · [HH 星野本线](HH/) · [HM 海兰德本线](HM/) · [UW 地道西线](UW/)。HM、UW 目前只有铁路首页介绍，正文仍是原新闻。
 

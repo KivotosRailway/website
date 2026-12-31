@@ -140,10 +140,10 @@
     "id": "rokko-east",
     "number": "HH24",
     "name": {
-      "zh-Hans": "六甲东（新门）",
-      "zh-Hant": "六甲東（新門）",
-      "en": "Rokko (Nieuwpoort)",
-      "jp": "六甲東（新門）"
+      "zh-Hans": "新门",
+      "zh-Hant": "新門",
+      "en": "Nieuwpoort",
+      "jp": "新門"
     },
     "transfers": [
       {

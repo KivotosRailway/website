@@ -28,11 +28,15 @@ export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
   const paths = linePaths(line);
   const gallery = line.gallery.map(getStation);
   const services = servicesFor(line.id);
-  const columns = services.flatMap(service => service.segments.filter(segment => segment.line.id === line.id).map(segment => {
+  const segments = services.flatMap(service => service.segments
+    .filter(segment => segment.line.id === line.id)
+    .map(segment => ({ service, segment })));
+  const compareStops = new Set(segments.map(({ segment }) => segment.type)).size > 1;
+  const columns = !compareStops ? [] : segments.map(({ service, segment }) => {
     const first = line.stations.indexOf(segment.stops[0]);
     const last = line.stations.indexOf(segment.stops.at(-1)!);
     return { service, segment, start: Math.min(first, last), end: Math.max(first, last) };
-  }));
+  });
   const stats = [
     line.lengthKm && `${line.lengthKm} km`, line.vehicle, line.maxSpeed && `${line.maxSpeed} km/h`,
     !active.length && labels.deferred,
@@ -64,7 +68,7 @@ export function RailwayLinePage({ locale, line, diagramTitle }: Props) {
             <a className="guide-link" href={routeCard} target="_blank" rel="noreferrer">{routeCard === networkMap ? labels.network : diagramTitle ?? labels.card}{line.asOf && " · " + line.asOf.replaceAll("-", ".")} ↗</a>
           </div>
           {line.exampleNumbers && <p className={styles.note}>{labels.sampleNumbers}</p>}
-          {services.some(service => service.example) && <p className={styles.note}>{labels.example}</p>}
+          {services.some(service => service.example && (compareStops || service.segments.length > 1)) && <p className={styles.note}>{labels.example}</p>}
           {paths.map((path, part) => (
             <table key={part} className={styles.route} aria-labelledby="route-title">
               {paths.length > 1 && <caption>{getStation(path[0]).name[locale]} — {getStation(path.at(-1)!).name[locale]}</caption>}

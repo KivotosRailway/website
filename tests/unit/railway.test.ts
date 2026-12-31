@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { hoshino, stationNumber, validateNumbers, openingStatus, resolveServices, servicesFor, southeastern } from "../../src/data/railway";
+import { hoshino, railwayDirectory, stationNumber, validateNumbers, openingStatus, resolveServices, servicesFor, southeastern } from "../../src/data/railway";
+
+test("single-letter badges precede multi-character line codes", () => {
+  assert.deepEqual(railwayDirectory.slice(0, 5).map(line => line.id), ["XA", "XB", "XC", "XD", "AO"]);
+});
 
 const lines = [{ id: "A", stations: ["a", "b", "c", "d"] }, { id: "B", stations: ["f", "e", "d"] }];
 const rapid = { line: "A", from: "a", to: "d", type: "rapid", stops: ["a", "c", "d"] };

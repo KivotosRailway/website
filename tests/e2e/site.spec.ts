@@ -7,6 +7,18 @@ test.beforeEach(async ({ page }) => {
   await page.route(/^https?:\/\/(?!127\.0\.0\.1:4173)/, (route) => route.abort());
 });
 
+test("station badges and localised railway headings fit narrow screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const locale of locales) {
+    for (const path of ["/railway/stations/kr-headquarter", "/railway/hh", "/railway/ks"]) {
+      await page.goto(withLocale(path, locale));
+      const headings = page.locator("main header, main h1, main thead th");
+      await expect(page.locator("main h1")).toBeVisible();
+      expect(await headings.evaluateAll(items => items.every(item => item.scrollWidth <= item.clientWidth + 1))).toBe(true);
+    }
+  }
+});
+
 test("service preview is localized, clearly marked and usable on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   for (const locale of locales) {

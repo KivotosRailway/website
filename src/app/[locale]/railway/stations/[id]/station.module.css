@@ -1,7 +1,9 @@
 .station { padding: 26px var(--gutter) 64px; overflow-wrap: anywhere; }
 .station :global(.page-breadcrumb) { flex-wrap: wrap; }
 .heading, .numbers, .bar, .bar h2, .calls, .track a, .here { display: flex; align-items: center; gap: 12px; }
-.heading { gap: 20px; margin: 24px 0 32px; }
+.heading { gap: 20px; margin: 24px 0 32px; flex-wrap: wrap; }
+.numbers { max-width: 100%; flex-wrap: wrap; }
+.heading h1, .track a span { text-wrap: balance; }
 .heading h1 { font-size: clamp(27px, 4vw, 42px); line-height: 1.25; margin: 0 0 4px; }
 .heading span, .station small, .track [data-closed] { color: var(--muted); }
 .route { margin-bottom: 28px; border-bottom: 1px solid var(--rule); }
@@ -25,17 +27,19 @@
 .about a { flex: 0 0 58%; }
 .about img { display: block; width: 100%; height: auto; }
 @media(max-width: 760px) {
-  .heading { flex-wrap: wrap; gap: 12px; margin-block: 18px; }
+  .heading { gap: 12px; margin-block: 18px; }
   .numbers { gap: 5px; }
-  .numbers svg { width: 45px; height: 45px; }
+  .numbers svg { width: min(12.5vw, 45px); height: auto; }
   .bar { padding: 10px; flex-wrap: wrap; }
   .bar h2 { font-size: 17px; gap: 6px; }
   .bar a { margin-left: auto; font-size: 13px; }
   .track { grid-template-columns: minmax(0, 1fr) 26% minmax(0, 1fr); }
   .track a, .adjacent:last-child a { display: grid; grid-template-columns: 12px 1fr; font-size: 14px; gap: 5px; justify-items: center; text-align: center; }
   .adjacent:last-child a { grid-template-columns: 1fr 12px; }
-  .track b { grid-row: 1 / 3; }
+  .track b { grid-row: 1; }
   .adjacent:last-child a b { grid-column: 2; }
+  .track a span { grid-column: 1 / -1; }
+  .track a:lang(en) { font-size: clamp(13px, 3.6vw, 14px); }
   .here svg { width: 42px; height: 42px; }
   .calls { padding-top: 12px; }
   .about { display: block; }

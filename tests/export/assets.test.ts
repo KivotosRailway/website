@@ -3,7 +3,7 @@ import { readdir, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
-import { lines, networkMap, servicesFor, southeastern, stationIds, stationPath } from "../../src/data/railway";
+import { lines, networkMap, southeastern, stationIds, stationPath } from "../../src/data/railway";
 import { guides } from "../../src/data/guides";
 import { localeLanguageTags, locales, withLocale } from "../../src/lib/i18n";
 
@@ -112,7 +112,8 @@ test("the exported guides contain local maps, photos and working links in each l
             for (const route of ["ks", "hh"]) assert.ok(station.includes(withLocale("/railway/" + route + "#" + id, locale)));
           }
         }
-        assert.equal(line.match(/data-service="/g)?.length ?? 0, servicesFor("KS").length);
+        assert.ok(!line.includes("data-service="));
+        assert.ok(!line.includes('data-type="local"'));
         assert.equal(line.match(/data-station=/g)?.length, southeastern.stations.length);
         assert.ok(line.includes(`href="${withLocale("/news/Line-KS", locale)}"`));
         for (const code of ["HM", "UW"]) assert.ok(links.includes(withLocale(`/news/Line-${code}`, locale)));
