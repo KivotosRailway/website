@@ -7,6 +7,15 @@ test.beforeEach(async ({ page }) => {
   await page.route(/^https?:\/\/(?!127\.0\.0\.1:4173)/, (route) => route.abort());
 });
 
+test("footer copyright follows the visitor's current year", async ({ page }) => {
+  await page.clock.install({ time: new Date("2031-12-31T00:00:00Z") });
+  await page.goto(withLocale("/", "en"));
+  const copyright = page.locator(".site-footer-copyright-row span");
+  await expect(copyright).toHaveText("© 2024 - 2031 KivotosRailway");
+  await page.clock.runFor(48 * 60 * 60 * 1000);
+  await expect(copyright).toHaveText("© 2024 - 2032 KivotosRailway");
+});
+
 test("content images and full-size maps open without leaving the page", async ({ page, context }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(withLocale("/railway/", "en"));

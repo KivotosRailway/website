@@ -11,7 +11,7 @@ export function SiteShell({ children, locale }: { children: React.ReactNode; loc
   return (
     <LocaleProvider locale={locale}>
       <Suspense fallback={null}><LocaleUrlSync /></Suspense>
-      <SiteHeader />{children}<SiteFooter />
+      <SiteHeader />{children}<SiteFooter buildYear={new Date().getFullYear()} />
       <PageTransition />
       <ImageViewer />
     </LocaleProvider>

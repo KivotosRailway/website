@@ -4,7 +4,7 @@ import { useRouteLocale } from "@/components/layout/locale-context";
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { withLocale, getLocaleMessages } from "@/lib/i18n";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
@@ -34,9 +34,17 @@ const getServerIcpDomainSnapshot = () => null;
 const ccIcpNumber = "桂ICP备2025054269号-5";
 const netCnIcpNumber = "桂ICP备2025054269号-7";
 
-export function SiteFooter() {
+export function SiteFooter({ buildYear }: { buildYear: number }) {
   const locale = useRouteLocale();
   const icpDomain = useSyncExternalStore(subscribeToHost, getIcpDomainSnapshot, getServerIcpDomainSnapshot);
+  const [copyrightYear, setCopyrightYear] = useState(buildYear);
+
+  useEffect(() => {
+    const updateYear = () => setCopyrightYear(new Date().getFullYear());
+    updateYear();
+    const interval = window.setInterval(updateYear, 60 * 60 * 1000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   const messages = getLocaleMessages(locale);
   const icpNumber = icpDomain === "net-cn" ? netCnIcpNumber : icpDomain === "cc" ? ccIcpNumber : null;
@@ -103,7 +111,7 @@ export function SiteFooter() {
           </div>
           <p className="site-footer-description">{messages.footer.description}</p>
           <div className="site-footer-copyright-row">
-            <span>{messages.footer.copyright}</span>
+            <span>{messages.footer.copyright.replace("{year}", String(copyrightYear))}</span>
             {icpNumber && (
               <a
                 className="site-footer-icp"

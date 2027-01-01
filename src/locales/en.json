@@ -54,6 +54,6 @@
     ],
     "legal": ["KR Wiki", "Service status", "Links"],
     "description": "Minecraft is a registered trademark of Mojang Studios. Kivotos Railway Park is not affiliated with, authorized by, or partnered with Mojang Studios, Microsoft Corporation, or NetEase. Unless otherwise stated, all cities, regions, organizations, brands, and related settings mentioned on this website are fictional and do not refer to any real-world institutions or commercial entities.",
-    "copyright": "© 2024 - 2026 KivotosRailway"
+    "copyright": "© 2024 - {year} KivotosRailway"
   }
 }

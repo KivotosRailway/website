@@ -54,6 +54,6 @@
     ],
     "legal": ["KR Wiki", "服務狀態", "友情鏈接"],
     "description": "Minecraft 是 Mojang Studios 的註冊商標，基沃托斯鐵道公團與 Mojang Studios、微軟公司及網易公司沒有從屬、授權或合作關係。站內提及的城市、地區、組織、品牌及相關設定，除特別說明外，均為虛構內容，不指向任何現實機構或商業實體。",
-    "copyright": "© 2024 - 2026 基沃托斯鐵道公團 KivotosRailway"
+    "copyright": "© 2024 - {year} 基沃托斯鐵道公團 KivotosRailway"
   }
 }
