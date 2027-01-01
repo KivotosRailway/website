@@ -7,7 +7,7 @@
     "node": ">=24.18.0 <25"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "studio": "tsx tools/kr-studio/server.mts",
     "cache-images": "node scripts/cache-images.mjs",
     "railway:check": "tsx scripts/railway-check.mts",

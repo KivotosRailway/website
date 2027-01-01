@@ -18,6 +18,8 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
+开发服务器从 `3000` 开始，端口占用时逐个向后查找，实际地址见终端。可用 `corepack pnpm dev --port 3100` 或 `PORT` 环境变量指定起始端口，命令行优先。
+
 ## 常用命令
 
 ```bash
