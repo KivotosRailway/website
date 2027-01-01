@@ -45,3 +45,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - EdgeOne 静态构建命令：`pnpm run build`；发布由平台执行。其配置在 `edgeone.json`，其中 Node.js 版本必须为 `24.18.0`。
 - Cloudflare 静态资源配置位于 `wrangler.jsonc`，目标目录是 `./out`。部署使用 `pnpm run deploy`，本地 Worker 预览使用 `pnpm run preview`。
 - 不要提交 `.next/`、`out/` 或 `node_modules/`。若静态导出页面数量或产物显著增大，先检查重复的 legacy 路由和传到客户端的数据量，以免耗尽 EdgeOne 构建内存盘。
+
+## 项目守则
+
+- 安全底线：`docs/SECURITY.md`（动手前先读）
+- 验收步骤：`.agents/skills/verify/SKILL.md`（改完照着验）
