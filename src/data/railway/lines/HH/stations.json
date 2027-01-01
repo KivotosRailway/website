@@ -3,37 +3,37 @@
   "stations": [
     {
       "id": "izuminohara",
-      "number": "HH11"
+      "number": "HH11",
+      "status": "planned"
     },
     {
       "id": "south-izuminohara",
-      "number": "HH12"
+      "number": "HH12",
+      "status": "planned"
     },
     {
       "id": "kitakami",
-      "number": "HH13"
+      "number": "HH13",
+      "status": "planned"
     },
     {
       "id": "machida",
-      "number": "HH14"
+      "number": "HH14",
+      "status": "planned"
     },
     {
       "id": "vina",
-      "number": "HH15"
+      "number": "HH15",
+      "status": "deferred"
     },
     {
       "id": "nephthys",
-      "number": "HH16"
+      "number": "HH16",
+      "status": "deferred"
     },
     {
       "id": "abydos",
-      "number": "HH17",
-      "access": {
-        "zh-Hans": "前往阿拜多斯会展中心北区，请在阿拜多斯站下车。前往南区，请在此换乘奥空线。",
-        "zh-Hant": "前往阿拜多斯會展中心北區，請在阿拜多斯站下車。前往南區，請在此轉乘奧空線。",
-        "en": "For the north area of Abydos Convention and Exhibition Center, alight at Abydos. For the south area, change here for the Okusora Line.",
-        "jp": "アビドス展示場北エリアへはアビドス駅で下車。南エリアへは奥空線にお乗り換えください。"
-      }
+      "number": "HH17"
     },
     {
       "id": "chitose",
@@ -117,19 +117,23 @@
     },
     {
       "id": "kugenuma",
-      "number": "HH38"
+      "number": "HH38",
+      "status": "planned"
     },
     {
       "id": "buyao",
-      "number": "HH39"
+      "number": "HH39",
+      "status": "planned"
     },
     {
       "id": "dongtong",
-      "number": "HH40"
+      "number": "HH40",
+      "status": "planned"
     },
     {
       "id": "akitsu",
-      "number": "HH41"
+      "number": "HH41",
+      "status": "planned"
     }
   ],
   "sections": [
