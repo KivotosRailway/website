@@ -19,7 +19,7 @@ const record = details.extend({ url: z.string(), original: z.string().optional()
 type RecordData = z.output<typeof record>;
 const validUrl = /^\/(?:media|pages)\/(?:[\w-]+\/)*[\w.-]+\.(?:png|webp|jpe?g|avif|svg)$/i;
 
-async function atomic(file: string, data: string | Buffer) {
+export async function atomic(file: string, data: string | Buffer) {
   await mkdir(path.dirname(file), { recursive: true });
   const temp = file + "." + randomUUID() + ".tmp";
   try {
@@ -90,6 +90,7 @@ export function library(root = process.cwd()) {
       .webp({ quality: 90 }).toBuffer().catch(() => { throw new InputError("图片解码失败"); });
     if (!existsSync(path.join(originals, original))) await atomic(path.join(originals, original), input);
     if (!existsSync(file(url))) await atomic(file(url), output);
+    if (name === "链接图片") name += " · " + hash.slice(0, 8);
     if (!duplicate) await atomic(meta(url), json(record.parse({ url, original, kind: "车站照片",
       title: path.parse(name).name.trim().slice(0, 120) || "未命名图片" })));
     return { url, duplicate };

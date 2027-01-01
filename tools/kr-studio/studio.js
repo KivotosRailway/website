@@ -122,6 +122,10 @@ async function upload(files) {
   } catch (error) { notify(error.message); }
   finally { byId("upload").disabled = false; }
 }
+byId("files").after(window.imageLinkForm(async url => {
+  for (const key of ["category", "usage", "search"]) byId(key).value = "";
+  await refresh(url);
+}, notify));
 byId("upload").onclick = () => byId("files").click();
 byId("files").onchange = event => {
   upload([...event.target.files]);

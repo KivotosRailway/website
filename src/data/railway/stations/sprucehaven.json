@@ -6,5 +6,11 @@
     "zh-Hant": "針林碼頭",
     "en": "Sprucehaven",
     "jp": "針林埠頭"
+  },
+  "access": {
+    "zh-Hans": "远郊线乘客请在本站换乘。",
+    "zh-Hant": "遠郊線乘客請在本站轉乘。",
+    "en": "Change here for the Exurban Line.",
+    "jp": "遠郊線は当駅でお乗り換えください。"
   }
 }

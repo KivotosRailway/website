@@ -56,39 +56,6 @@
             }
           ]
         },
-        "access": {
-          "type": "object",
-          "properties": {
-            "zh-Hans": {
-              "$ref": "#/definitions/__schema0"
-            },
-            "zh-Hant": {
-              "allOf": [
-                {
-                  "$ref": "#/definitions/__schema0"
-                }
-              ]
-            },
-            "en": {
-              "allOf": [
-                {
-                  "$ref": "#/definitions/__schema0"
-                }
-              ]
-            },
-            "jp": {
-              "allOf": [
-                {
-                  "$ref": "#/definitions/__schema0"
-                }
-              ]
-            }
-          },
-          "required": [
-            "zh-Hans"
-          ],
-          "additionalProperties": false
-        },
         "status": {
           "default": "open",
           "description": "车站状态，不影响列车通过",

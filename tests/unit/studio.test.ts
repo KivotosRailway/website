@@ -5,6 +5,14 @@ import path from "node:path";
 import test from "node:test";
 import sharp from "sharp";
 import { library } from "../../tools/kr-studio/library.mjs";
+import { downloadImage } from "../../tools/kr-studio/remote-image.mjs";
+
+test("图片直链拒绝本机、内网、凭据和非标准协议", async () => {
+  for (const url of ["http://127.1/a.png", "https://192.168.1.1/image", "http://[::1]/",
+    "https://user:pass@example.org/a.jpg", "file:///image.png", "https://example.org:8888/image"]) {
+    await assert.rejects(downloadImage(url), /仅支持公网|请填写公开/);
+  }
+});
 
 test("Studio imports, deduplicates and links an image without changing translations", async context => {
   const root = await mkdtemp(path.join(tmpdir(), "kr-media-"));

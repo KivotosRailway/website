@@ -7,6 +7,7 @@ import { openingStatus, getStation, linePaths, networkMap, type lines, servicesF
 import type { CSSProperties } from "react";
 import { getLocaleMessages, type Locale, withLocale } from "@/lib/i18n";
 import styles from "./line.module.css";
+import { stationNumber } from "@/lib/railway";
 
 const preview = (id = "railway-hero") => "/media/railway/preview/" + id + ".webp";
 
@@ -26,7 +27,7 @@ export function RailwayLinePage({ locale, line }: Props) {
 
   const paths = linePaths(line);
   const gallery = line.gallery.map(getStation);
-  const services = servicesFor(line.id);
+  const services = servicesFor(line.id).filter(service => !service.example);
   const segments = services.flatMap(service => service.segments
     .filter(segment => segment.line.id === line.id)
     .map(segment => ({ service, segment })));
@@ -63,7 +64,6 @@ export function RailwayLinePage({ locale, line }: Props) {
             <a className="guide-link" href={routeCard} target="_blank" rel="noreferrer">{routeCard === networkMap ? labels.network : line.links?.diagramTitle?.[locale] ?? labels.card}{line.asOf && " · " + line.asOf.replaceAll("-", ".")} ↗</a>
           </div>
           {line.exampleNumbers && <p className={styles.note}>{labels.sampleNumbers}</p>}
-          {services.some(service => service.example && (compareStops || service.segments.length > 1)) && <p className={styles.note}>{labels.example}</p>}
           {paths.map((path, part) => (
             <table key={part} className={styles.route} aria-labelledby="route-title">
               {paths.length > 1 && <caption>{getStation(path[0]).name[locale]} — {getStation(path.at(-1)!).name[locale]}</caption>}
@@ -78,7 +78,7 @@ export function RailwayLinePage({ locale, line }: Props) {
                 <th scope="col">{labels.transfers}</th>
               </tr></thead>
               <tbody>{path.map((id, index) => (
-                <tr key={index} id={part === paths.findIndex(items => items.includes(id)) && index === path.indexOf(id) ? id : undefined} data-station={line.stationNumbers[id] ?? id} data-deferred={deferred.has(id) || undefined}>
+                <tr key={index} id={part === paths.findIndex(items => items.includes(id)) && index === path.indexOf(id) ? id : undefined} data-station={stationNumber(line, id) ?? id} data-deferred={deferred.has(id) || undefined}>
                   <th scope="row">
                     <Link prefetch={false} href={withLocale(stationPath(id), locale)} className={styles.stop}>
                       <span className={styles.track}>
@@ -109,6 +109,8 @@ export function RailwayLinePage({ locale, line }: Props) {
             <p key={service.id}>{service.segments.map(segment => segment.line.stories[locale].title + " · " + labels[segment.type]).join(" → ")}</p>
           ))}
         </section>
+        {(gallery.length > 0 || history.length > 0 || (line.description && routeCard !== networkMap)) && <div className={styles.details}>
+        {line.description && routeCard !== networkMap && <p>{line.description[locale]}</p>}
         {gallery.length > 0 && <section>
           <h2>{labels.photos}</h2>
           <div className={styles.gallery}>
@@ -127,6 +129,7 @@ export function RailwayLinePage({ locale, line }: Props) {
             {report && <Link className="guide-link" href={withLocale(report, locale)}>{labels.report} →</Link>}
           </div>
         </section>}
+        </div>}
       </div>
     </main>
   );

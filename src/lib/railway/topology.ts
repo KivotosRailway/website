@@ -79,18 +79,20 @@ export function validatePaths(id: string, stops: Config<"stations">) {
   }
 }
 
-type NumberedLine = Pick<Route, "id" | "stations"> & { stationNumbers?: Partial<Record<string, string>> };
+type NumberedLine = Pick<Route, "id" | "stations"> & { code?: string; stationNumbers?: Partial<Record<string, string>> };
 
 export function stationNumber(line: NumberedLine, id: string) {
-  return line.stationNumbers?.[id];
+  const value = line.stationNumbers?.[id];
+  return value && /^\d/.test(value) ? (line.code ?? line.id) + value : value;
 }
 
 export function validateNumbers(line: NumberedLine) {
   const seen = new Set<string>();
   for (const [id, code] of Object.entries(line.stationNumbers ?? {})) {
-    if (!line.stations.includes(id) || typeof code !== "string" || !code || code !== code.trim() || seen.has(code)) {
+    const full = stationNumber(line, id);
+    if (!line.stations.includes(id) || typeof code !== "string" || !full || code !== code.trim() || seen.has(full)) {
       throw new Error(`Invalid or duplicate station number: ${line.id}/${id}`);
     }
-    seen.add(code);
+    seen.add(full);
   }
 }

@@ -15,7 +15,7 @@ export function lineLabels(locale: Locale) {
     transfers: translate("换乘线路", "轉乘路線", "Transfers", "乗り換え")[locale],
     exitTransfer: translate("出站换乘", "出站轉乘", "Out-of-station transfer", "改札外乗換")[locale],
     aboutStation: translate("车站介绍", "車站介紹", "About the station", "駅の紹介")[locale],
-    access: translate("出站指南", "出站指南", "Exit guide", "出口案内")[locale],
+    access: translate("说明", "說明", "Notes", "ご案内")[locale],
     stations: translate("车站", "車站", "Stations", "駅一覧")[locale],
     call: translate("停靠", "停靠", "Stops", "停車")[locale],
     pass: translate("通过", "通過", "Passes", "通過")[locale],

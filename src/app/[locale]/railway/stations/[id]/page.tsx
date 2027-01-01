@@ -27,7 +27,7 @@ export default async function StationPage({ params }: Props) {
   if (!isLocale(locale) || !stationIds.includes(id)) notFound();
   const { common, header } = getLocaleMessages(locale);
   const labels = lineLabels(locale);
-  const { name, photo, text } = getStation(id);
+  const { name, photo, text, access } = getStation(id);
   const routes = lines.filter(line => line.stations.includes(id)).map(line => ({
     line, ...openingStatus(line),
   }));
@@ -48,12 +48,13 @@ export default async function StationPage({ params }: Props) {
           {subtitle !== name[locale] && <span lang={locale === "en" ? "zh-Hans" : "en"}>{subtitle}</span>}
         </div>
       </header>
+      <div className={styles.layout}>
+      <div className={styles.routes}>
       {routes.map(({ line, deferred, blockedAt, reason }) => {
         const closed = deferred.has(id);
-        const access = line.stationInfo(id).access;
-        const calls = servicesFor(line.id).flatMap(service => service.segments
+        const calls = servicesFor(line.id).filter(service => !service.example).flatMap(service => service.segments
           .filter(segment => segment.line.id === line.id && segment.stops.includes(id))
-          .map(segment => ({ type: segment.type, example: service.example })));
+          .map(segment => segment.type));
         const neighbour = (offset: number) => {
           const adjacent = neighbours(line, id, offset);
           if (!adjacent.length) return <span />;
@@ -83,19 +84,20 @@ export default async function StationPage({ params }: Props) {
             <div className={styles.calls}>
               {closed ? labels[reason(id)] : calls.length > 0 && <>
                 {labels.call}
-                {calls.map(({ type }, position) => <strong key={position} data-type={type}>{labels[type]}</strong>)}
+                {[...new Set(calls)].map(type => <strong key={type} data-type={type}>{labels[type]}</strong>)}
               </>}
               {line.exampleNumbers && <small>{labels.sampleNumbers}</small>}
-              {calls.some(service => service.example) && <small>{labels.example}</small>}
             </div>
-            {access && <p><strong>{labels.access}</strong>　{access[locale]}</p>}
           </section>
         );
       })}
-      {(photo || text) && <section className={styles.about}>
-        <div><h2>{labels.aboutStation}</h2>{text && <p>{text[locale]}</p>}</div>
+      </div>
+      {(photo || text || access) && <section className={styles.about}>
+        {text && <div><h2>{labels.aboutStation}</h2><p>{text[locale]}</p></div>}
+        {access && <div><h2>{labels.access}</h2><p>{access[locale]}</p></div>}
         {photo && <a href={photo}><Image src={photo} width={960} height={540} alt={name[locale]} unoptimized /></a>}
       </section>}
+      </div>
     </main>
   );
 }

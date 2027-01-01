@@ -23,7 +23,7 @@ export type Service = z.output<typeof service>;
 
 export const schemas = {
   operator: z.strictObject({ ...header, id: slug, name: translation, logo: text.optional() }),
-  station: z.strictObject({ ...header, id: slug, name: translation, text: translation.optional(), photo: text.optional() }),
+  station: z.strictObject({ ...header, id: slug, name: translation, text: translation.optional(), access: translation.optional(), photo: text.optional() }),
   line: z.strictObject({
     ...header, id: code.describe("内部线路标识，与目录名一致"), code: code.describe("图标显示编号"),
     slug: slug.describe("网址中的线路标识，改名时保持不变"), operator: slug, name: translation,
@@ -34,7 +34,7 @@ export const schemas = {
       report: text.optional(), original: text.optional() }).optional(),
   }),
   stations: z.strictObject({
-    ...header, stations: z.array(z.strictObject({ id: slug, number: text.optional(), access: translation.optional(),
+    ...header, stations: z.array(z.strictObject({ id: slug, number: text.optional(),
       status: status.default("open").describe("车站状态，不影响列车通过") })).min(2),
     paths: z.array(z.array(slug).min(2)).min(1).optional().describe("支线、独立区段或环线的站序"),
     sections: z.array(z.strictObject({ ...endpoints, status })).default([]).describe("区间状态，双向生效"),

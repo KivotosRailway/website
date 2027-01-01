@@ -23,6 +23,13 @@
         }
       ]
     },
+    "access": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/__schema1"
+        }
+      ]
+    },
     "photo": {
       "allOf": [
         {

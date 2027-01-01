@@ -1,3 +1,7 @@
+.image-link { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.image-link input { flex: 1 1 240px; }
+header a.secondary { padding: 6px 10px; border-radius: 6px; text-decoration: none; }
+@media(max-width:540px) { header small { display: none; } }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.6 system-ui, sans-serif; color: #172d40; background: #f5f7fa; }

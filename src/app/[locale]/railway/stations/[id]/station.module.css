@@ -23,8 +23,20 @@
 .calls { justify-content: center; flex-wrap: wrap; gap: 8px; padding: 8px 0 20px; font-size: 14px; }
 .calls strong { padding: 2px 9px; background: var(--panel); }
 .calls [data-type=rapid] { color: color-mix(in srgb, #0085dc 75%, var(--ink)); }
-.about { display: flex; gap: 32px; justify-content: space-between; line-height: 1.8; }
-.about a { flex: 0 0 58%; }
+.about { display: grid; gap: 24px; line-height: 1.8; }
+.about p { margin: 6px 0 0; white-space: pre-line; }
+.routes { container-type: inline-size; }
+@media (min-width: 1150px) {
+  .layout:has(.about) { display: grid; grid-template-columns: minmax(270px, 1fr) minmax(0, 3fr); align-items: start; gap: 3vw; }
+}
+@container (max-width: 520px) {
+  .bar { flex-wrap: wrap; padding: 12px; gap: 6px; }
+  .bar h2 { font-size: 17px; }
+  .bar a { margin-left: auto; }
+  .track { grid-template-columns: minmax(0, 1fr) 24% minmax(0, 1fr); }
+  .track a, .adjacent:last-child a { flex-direction: column; gap: 4px; text-align: center; font-size: 14px; }
+  .track b { display: none; }
+}
 .about img { display: block; width: 100%; height: auto; }
 @media(max-width: 760px) {
   .heading { gap: 12px; margin-block: 18px; }
@@ -42,8 +54,6 @@
   .track a:lang(en) { font-size: clamp(13px, 3.6vw, 14px); }
   .here svg { width: 42px; height: 42px; }
   .calls { padding-top: 12px; }
-  .about { display: block; }
-  .about a { display: block; margin-top: 12px; }
 }
 
 .adjacent { display: grid; gap: 10px; }

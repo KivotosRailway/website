@@ -7,6 +7,13 @@
   .line :global(.masthead) h1 { font-size: 30px; }
 }
 .line :global(.guide) { gap: clamp(36px, 5vw, 72px); grid-template-columns: minmax(0, 1fr); }
+.details { display: grid; gap: 32px; overflow-wrap: anywhere; }
+.details > p { line-height: 1.8; white-space: pre-line; margin: 0; }
+@media (min-width: 1150px) {
+  .line :global(.guide):has(.details) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 3vw; }
+  .details .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .details .history li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
 .stats { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font-size: 14px; color: var(--muted); }
 .line img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 14px; }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; font-weight: 600; }

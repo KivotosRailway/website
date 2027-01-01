@@ -37,7 +37,7 @@ export const lines = data.routes.map(({ line, stops, history, gallery, services 
   const stations = stops.stations.map(stop => stop.id);
   const stationInfo = byId(stops.stations, id + " station");
   const stationNumbers = Object.fromEntries(stops.stations.flatMap(stop => stop.number ? [[stop.id, stop.number]] : []));
-  validateNumbers({ id, stations, stationNumbers });
+  validateNumbers({ id, code: line.code, stations, stationNumbers });
   stations.forEach(getStation);
   for (const station of line.coverStation ? [line.coverStation, ...gallery] : gallery) {
     if (!stations.includes(station) || !getStation(station).photo) throw new Error("Invalid photo: " + id + "/" + station);

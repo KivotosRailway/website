@@ -5,7 +5,8 @@
 | 内容 | 示例 |
 | --- | --- |
 | 名称、编号、颜色、封面、原图和新闻链接 | [lines/HH/line.json](lines/HH/line.json) |
-| 站序、站号、开通状态、出站提示 | [lines/HH/stations.json](lines/HH/stations.json) |
+| 站序、站号、开通状态 | [lines/HH/stations.json](lines/HH/stations.json) |
+| 全站共用的说明（access） | [stations/sprucehaven.json](stations/sprucehaven.json) |
 | 站名、照片、介绍 | [stations/texel.json](stations/texel.json) |
 | 运营方 | [operators/hoshino.json](operators/hoshino.json) |
 | 特殊换乘 | [transfers/rokko-east.json](transfers/rokko-east.json) |

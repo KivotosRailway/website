@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铁路编辑器 · KR Studio</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="editor.css">
+<script src="image-link.js" defer></script>
+<script src="editor.js" defer></script>
+</head>
+<body>
+<header><strong>KR Studio</strong><a href="/" target="_blank" rel="noopener">媒体资源库 ↗</a><small>● 本地工作区</small></header>
+<main>
+<div class="row"><h1>铁路编辑器</h1><div class="actions"><span id="count"></span><button class="secondary" id="reset">放弃修改</button><button id="check">检查与保存</button></div></div>
+<nav aria-label="编辑内容" id="tabs"></nav>
+<div class="workspace"><aside><input type="search" id="filter" placeholder="查找名称或编号" aria-label="查找名称或编号"><div id="list"></div><button id="create"></button></aside>
+<section id="panel">正在读取铁路资料…</section></div>
+</main>
+<dialog id="review"><h2>确认本地更改</h2><p>保存前自动备份至 .kr-studio/backups，不会提交或发布。</p><div id="summary"></div><div class="row"><button id="cancel" class="secondary">返回编辑</button><button id="save">确认保存</button></div></dialog>
+<output id="message" role="status" hidden></output>
+</body></html>

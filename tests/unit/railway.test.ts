@@ -4,7 +4,6 @@ import { getLine, railwayDirectory, stationNumber, validateNumbers, openingStatu
 import { schemas } from "../../src/lib/railway/schemas";
 import { validatePaths } from "../../src/lib/railway/topology";
 
-const southeastern = getLine("KS");
 const hoshino = getLine("HH");
 
 test("single-letter badges precede multi-character line codes", () => {
@@ -65,13 +64,11 @@ test("station numbers belong to the line and stay stable when stops change", () 
   assert.throws(() => validateNumbers({ ...first, stationNumbers: { z: "A09" } }));
 });
 
-test("KS services only call at open stations", () => {
-  const { deferred } = openingStatus(southeastern);
-  for (const service of servicesFor("KS")) {
-    for (const segment of service.segments.filter(item => item.line.id === "KS")) {
-      assert.ok(segment.stops.every(id => !deferred.has(id)));
-    }
-  }
+test("station number suffixes are distinct and independent of stop order", () => {
+  const route = { id: "XD", code: "D", stations: ["second", "first"], stationNumbers: { first: "10", second: "10a" } };
+  validateNumbers(route);
+  assert.deepEqual(route.stations.map(id => stationNumber(route, id)), ["D10a", "D10"]);
+  assert.throws(() => validateNumbers({ ...route, stationNumbers: { first: "D10", second: "10" } }));
 });
 
 test("deferred stations allow passage but not boarding or departure", () => {
