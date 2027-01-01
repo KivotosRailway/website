@@ -1,0 +1,35 @@
+.trigger, .trigger img { cursor: zoom-in; }
+:global(html):has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+}
+.viewer::backdrop { background: rgb(9 12 19 / 92%); }
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+.viewer p { place-self: center; }
+.tools { display: flex; justify-content: flex-end; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 16px 10px; pointer-events: none; }
+.tools button {
+  pointer-events: auto;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 24px;
+  background: #34373e;
+  color: white;
+  cursor: pointer;
+}
+.tools button:last-child { width: 44px; padding: 0; font-size: 28px; }
+.tools button:hover { background: #50545d; }
+.frame { display: flex; overflow: auto; overscroll-behavior: contain; }
+.frame picture { display: contents; }
+.frame img { margin: auto; flex: none; max-width: 100%; max-height: 100%; height: auto; cursor: zoom-in; }
+.frame[data-zoom=true] img { max-width: none; max-height: none; cursor: zoom-out; }

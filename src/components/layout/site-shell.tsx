@@ -5,6 +5,7 @@ import { LocaleUrlSync } from "@/components/layout/locale-url-sync";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PageTransition } from "@/components/layout/page-transition";
+import { ImageViewer } from "./image-viewer";
 
 export function SiteShell({ children, locale }: { children: React.ReactNode; locale: Locale }) {
   return (
@@ -12,6 +13,7 @@ export function SiteShell({ children, locale }: { children: React.ReactNode; loc
       <Suspense fallback={null}><LocaleUrlSync /></Suspense>
       <SiteHeader />{children}<SiteFooter />
       <PageTransition />
+      <ImageViewer />
     </LocaleProvider>
   );
 }

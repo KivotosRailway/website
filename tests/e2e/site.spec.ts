@@ -7,6 +7,28 @@ test.beforeEach(async ({ page }) => {
   await page.route(/^https?:\/\/(?!127\.0\.0\.1:4173)/, (route) => route.abort());
 });
 
+test("content images and full-size maps open without leaving the page", async ({ page, context }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(withLocale("/railway/", "en"));
+  const url = page.url();
+  const map = page.locator("#network-map");
+  await expect(map).toHaveAttribute("aria-haspopup", "dialog");
+  await map.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator("img")).toHaveAttribute("src", /network.png$/);
+  await expect.poll(() => dialog.locator("img").evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(375);
+  await dialog.getByText("Actual size").click();
+  await expect(dialog.locator("img")).toHaveJSProperty("width", await dialog.locator("img").evaluate(image => (image as HTMLImageElement).naturalWidth));
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  expect(page.url()).toBe(url);
+  expect(context.pages()).toHaveLength(1);
+  await page.goto(withLocale("/news/mc-intro/", "zh-Hans"));
+  await page.locator('.news-detail-body img[aria-haspopup="dialog"]').first().click();
+  await dialog.getByRole("button", { name: "关闭" }).click();
+  await expect(dialog).toBeHidden();
+});
+
 test("navigation keeps the document and respects reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(withLocale("/", "en"));
