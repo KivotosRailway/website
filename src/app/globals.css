@@ -1,7 +1,7 @@
 @import "@fontsource-variable/noto-sans/wght.css";
 @import "@fontsource-variable/noto-sans-sc/wght.css";
 
-:root { --ink: #1b1b29; --blue: #1267d8; --paper: #ffffff; --soft: #f5f7f9; --muted: #626976; --panel: #f7f6fa; --brand: #824597; --wash: #f4f1f8; --rule: color-mix(in srgb, var(--ink) 14%, transparent); --gutter: max(24px, (100% - 1220px) / 2); color-scheme: light dark; }
+:root { --ink: #1b1b29; --blue: #1267d8; --paper: #ffffff; --soft: #f5f7f9; --muted: #626976; --panel: #f7f6fa; --brand: #824597; --wash: #f4f1f8; --rule: color-mix(in srgb, var(--ink) 14%, transparent); --gutter: max(24px, (100% - clamp(1220px, 55% + 520px, 1680px)) / 2); color-scheme: light dark; }
 * { box-sizing: border-box; }
 html, body { min-height: 100%; margin: 0; }
 html { overflow-x: hidden; background: #fff; }
@@ -46,15 +46,19 @@ button { cursor: pointer; font: inherit; color: inherit; }
 .railway-page .masthead { min-height: 254px; }
 .city-page .masthead { min-height: 355px; }
 .about-page .masthead { min-height: 320px; }
-.masthead-media { position: absolute; inset: 0 0 0 max(35%, 50% - 216px); background-size: cover; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
-.home-hero .masthead-media { left: max(37%, 50% - 187px); }
+.masthead-media { position: absolute; inset: 0 0 0 max(35%, 50% - 280px); background-size: cover; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
+.home-hero .masthead-media { left: max(37%, 50% - 260px); }
 .masthead-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 52%, #824597 100%); clip-path: polygon(var(--cut) 0, calc(var(--cut) + 10px) 0, 10px 100%, 0 100%); }
 .masthead-media img { object-fit: cover; }
 .news-list-cover img, .news-detail-cover img { object-fit: contain; background: var(--panel); }
 .masthead .masthead-copy { margin-left: var(--gutter); width: min(380px, 32%); padding-block: 40px; }
 .masthead h1 { font-size: clamp(36px, 3.4vw, 48px); }
 .home-hero h1 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.22; letter-spacing: -.04em; text-wrap: balance; }
-.home-hero p { text-wrap: balance; }
+.home-hero .masthead-copy p { text-wrap: balance; }
+@media (min-width: 1268px) {
+  .masthead .masthead-copy { width: min(450px, 29%); }
+  .home-hero .masthead-copy { width: min(480px, 32%); }
+}
 .home-hero h1 span { display: block; color: var(--brand); }
 .masthead-copy p, .guide-copy p, .about-introduction p { text-wrap: pretty; line-height: 1.85; margin: 18px 0 0; }
 .page-breadcrumb, .page-breadcrumb-item { display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
@@ -150,7 +154,7 @@ a.member-card::after, a.friendly-link-card::after { content: '↗'; margin-left:
 .news-list-tag, .news-detail-tag { color: var(--brand); font-weight: 700; font-size: 14px; display: inline-block; margin: 0 16px 16px 0; }
 .news-list-tag { margin-bottom: 0; }
 .sidebar-layout, .news-detail-inner { align-items: start; grid-template-columns: minmax(180px, 21%) minmax(0, 1fr); gap: 32px 4%; padding-block: 36px 72px; }
-.news-detail-inner { grid-template-columns: 17% minmax(0, 1fr) 17%; }
+.news-detail-inner { grid-template-columns: minmax(0, 1fr) min(58%, 840px) minmax(0, 1fr); }
 .side-links { border-top: 2px solid var(--brand); display: grid; font-size: 15px; }
 .side-links > * { padding: 14px 12px; border-bottom: 1px solid var(--rule); }
 .side-links h2 { font-size: 18px; }
